@@ -219,7 +219,7 @@
       <div class="card glow">
         <div id="startBox" style="display:flex;flex-direction:column;gap:12px;text-align:center;padding:8px 0;">
           <div class="title" id="startTitle">Готовы решать капчи?</div>
-          <div class="sub" id="startSub">Нажмите кнопку. По ссылке друга начисляется бонус +100 ₽.</div>
+          <div class="sub" id="startSub">Нажмите кнопку. По ссылке друга начисляется бонус +200 ₽.</div>
           <button class="btn btn-primary" id="startBtn" onclick="startWork()">Начать работу</button>
         </div>
 
@@ -324,11 +324,11 @@
       <div class="card">
         <div class="row">
           <div class="label" id="refLabel">ПРИГЛАСИ ДРУГА</div>
-          <span class="badge">+100 ₽</span>
+          <span class="badge">+200 ₽</span>
         </div>
-        <div class="sub" id="refSub">Если друг перейдёт по ссылке и нажмёт «Начать работу», начисляется бонус 100 ₽.</div>
+        <div class="sub" id="refSub">Если друг перейдёт по ссылке и нажмёт «Начать работу», начисляется бонус 200 ₽.</div>
         <div class="pill-input" style="padding:6px 6px 6px 14px;">
-          <input id="refInput" type="text" readonly value="https://t.me/your_bot?start=ref_1001" />
+          <input id="refInput" type="text" readonly value="https://t.me/CaptchaCashRobot_bot?startapp=ref_1001" />
           <button class="round-btn hit" onclick="copyRef()">
             <svg class="svg-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
@@ -425,11 +425,12 @@
 
   <script>
     const FIREBASE_DB_URL = "";
+    const BOT_USERNAME = "CaptchaCashRobot_bot";
     const VALID_API_KEY = "KCH8-94M2-7X1P-4Q6Z";
     const COOLDOWN_MS = 3 * 60 * 60 * 1000;
     const PAYOUT_DELAY_MS = 60 * 1000;
     const REWARD = 0.02;
-    const REF_BONUS = 100;
+    const REF_BONUS = 200;
     const PROMO_CODE = "IMV_CX7";
     const PROMO_BONUS = 5340;
     const MIN_WITHDRAW = 6900;
@@ -440,12 +441,12 @@
     const I18N = {
       ru: {
         promo: "Промокод", series: "СЕРИЯ", startTitle: "Готовы решать капчи?",
-        startSub: "Нажмите кнопку. По ссылке друга начисляется бонус +100 ₽.", startBtn: "Начать работу",
+        startSub: "Нажмите кнопку. По ссылке друга начисляется бонус +200 ₽.", startBtn: "Начать работу",
         reward: "НАГРАДА", answerPh: "Введите ответ", apiSub: "Подключи ключ в кабинете",
         profile: "ПРОФИЛЬ TELEGRAM", balance: "БАЛАНС", minW: "Минимум для вывода: <b>6900 ₽</b>",
         net: "Криптовалюта и сеть", wallet: "Адрес криптокошелька", amount: "Сумма вывода (₽)",
         withdraw: "Вывести", history: "ИСТОРИЯ ВЫВОДОВ", ref: "ПРИГЛАСИ ДРУГА",
-        refSub: "Бонус +100 ₽ за приглашение друга.", invited: "приглашено", credited: "засчитано", earned: "бонусов",
+        refSub: "Бонус +200 ₽ за приглашение друга.", invited: "приглашено", credited: "засчитано", earned: "бонусов",
         apiDesc: "Авто-режим до 100 капч. Перезапуск через 3 часа.", rules: "ПРАВИЛА",
         solved: "решено", errors: "ошибок", acc: "точность", main: "Главная", cabinet: "Кабинет",
         promoTitle: "Промокод", promoSub: "Введите код.", promoApply: "Активировать", rcTitle: "Чек",
@@ -454,12 +455,12 @@
       },
       tj: {
         promo: "Промокод", series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
-        startSub: "Тугмаро пахш кун. Бо ссылкаи дӯст +100 ₽ бонус мешавад.", startBtn: "Начать работу",
+        startSub: "Тугмаро пахш кун. Бо ссылкаи дӯст +200 ₽ бонус мешавад.", startBtn: "Начать работу",
         reward: "МУКОФОТ", answerPh: "Ҷавобро ворид кун", apiSub: "Калидро дар кабинет пайваст кун",
         profile: "ПРОФИЛИ TELEGRAM", balance: "БАЛАНС", minW: "Ҳадди ақали баровард: <b>6900 ₽</b>",
         net: "Асъор ва шабака", wallet: "Суроғаи ҳамёни крипто", amount: "Маблағи баровард (₽)",
         withdraw: "Вывести", history: "ТАЪРИХИ БАРОВАРД", ref: "ДӮСТРО ДАЪВАТ КУН",
-        refSub: "Бонуси +100 ₽ барои даъвати дӯст.", invited: "даъватшуда", credited: "тасдиқшуда", earned: "бонус",
+        refSub: "Бонуси +200 ₽ барои даъвати дӯст.", invited: "даъватшуда", credited: "тасдиқшуда", earned: "бонус",
         apiDesc: "Авто-режим то 100 капча. Баъд аз 3 соат боз фаъол мешавад.", rules: "ҚОИДАҲО",
         solved: "ҳалшуда", errors: "хато", acc: "дақиқӣ", main: "Асосӣ", cabinet: "Кабинет",
         promoTitle: "Промокод", promoSub: "Рамзро ворид кун.", promoApply: "Фаъол кардан", rcTitle: "Чек",
@@ -468,12 +469,12 @@
       },
       uz: {
         promo: "Promokod", series: "SERIYA", startTitle: "Kapcha yechishga tayyormisiz?",
-        startSub: "Tugmani bosing. Do‘st havolasi uchun +100 ₽ bonus.", startBtn: "Ishni boshlash",
+        startSub: "Tugmani bosing. Do‘st havolasi uchun +200 ₽ bonus.", startBtn: "Ishni boshlash",
         reward: "MUKOFOT", answerPh: "Javobni kiriting", apiSub: "Kalitni kabinetda ulang",
         profile: "TELEGRAM PROFIL", balance: "BALANS", minW: "Minimal yechish: <b>6900 ₽</b>",
         net: "Kriptovalyuta va tarmoq", wallet: "Hamyon manzili", amount: "Summa (₽)",
         withdraw: "Yechish", history: "TARIX", ref: "DO‘STNI CHAQIRING",
-        refSub: "Do‘st taklifi uchun +100 ₽ bonus.", invited: "taklif", credited: "tasdiq", earned: "bonus",
+        refSub: "Do‘st taklifi uchun +200 ₽ bonus.", invited: "taklif", credited: "tasdiq", earned: "bonus",
         apiDesc: "Avto rejim 100 kapchagacha. 3 soatdan keyin qayta yonadi.", rules: "QOIDALAR",
         solved: "yechildi", errors: "xato", acc: "aniqlik", main: "Asosiy", cabinet: "Kabinet",
         promoTitle: "Promokod", promoSub: "Kodni kiriting.", promoApply: "Faollashtirish", rcTitle: "Chek",
@@ -482,12 +483,12 @@
       },
       ky: {
         promo: "Промокод", series: "СЕРИЯ", startTitle: "Капча чыгарууга даярсызбы?",
-        startSub: "Баскычты басыңыз. Достун шилтемеси менен +100 ₽.", startBtn: "Баштоо",
+        startSub: "Баскычты басыңыз. Достун шилтемеси менен +200 ₽.", startBtn: "Баштоо",
         reward: "СЫЙЛЫК", answerPh: "Жоопту жазыңыз", apiSub: "Ачкычты кабинеттен туташтырыңыз",
         profile: "TELEGRAM ПРОФИЛИ", balance: "БАЛАНС", minW: "Минималдуу чыгаруу: <b>6900 ₽</b>",
         net: "Криптовалюта жана тармак", wallet: "Капчык дареги", amount: "Сумма (₽)",
         withdraw: "Чыгаруу", history: "ТАРЫХ", ref: "ДОС ЧАКЫРУУ",
-        refSub: "Дос чакырганы үчүн +100 ₽.", invited: "чакырылды", credited: "эсептелди", earned: "бонус",
+        refSub: "Дос чакырганы үчүн +200 ₽.", invited: "чакырылды", credited: "эсептелди", earned: "бонус",
         apiDesc: "Авто-режим 100 капчага чейин. 3 сааттан кийин кайра күйөт.", rules: "ЭРЕЖЕЛЕР",
         solved: "чыгарылды", errors: "ката", acc: "тактык", main: "Башкы", cabinet: "Кабинет",
         promoTitle: "Промокод", promoSub: "Кодду жазыңыз.", promoApply: "Активдештирүү", rcTitle: "Чек",
@@ -496,12 +497,12 @@
       },
       en: {
         promo: "Promo", series: "STREAK", startTitle: "Ready to solve captchas?",
-        startSub: "Press start. Referral bonus is +100 ₽.", startBtn: "Start Work",
+        startSub: "Press start. Referral bonus is +200 ₽.", startBtn: "Start Work",
         reward: "REWARD", answerPh: "Enter answer", apiSub: "Connect API key in cabinet",
         profile: "TELEGRAM PROFILE", balance: "BALANCE", minW: "Min withdrawal: <b>6900 ₽</b>",
         net: "Crypto & Network", wallet: "Wallet address", amount: "Amount (₽)",
         withdraw: "Withdraw", history: "PAYOUT HISTORY", ref: "INVITE A FRIEND",
-        refSub: "Earn +100 ₽ referral bonus.", invited: "invited", credited: "credited", earned: "bonus",
+        refSub: "Earn +200 ₽ referral bonus.", invited: "invited", credited: "credited", earned: "bonus",
         apiDesc: "Auto mode up to 100 captchas. Cooldown: 3 hours.", rules: "RULES",
         solved: "solved", errors: "errors", acc: "accuracy", main: "Home", cabinet: "Cabinet",
         promoTitle: "Promo Code", promoSub: "Enter code.", promoApply: "Apply", rcTitle: "Receipt",
@@ -510,12 +511,12 @@
       },
       de: {
         promo: "Promo", series: "SERIE", startTitle: "Bereit für Captchas?",
-        startSub: "Start drücken. Empfehlungsbonus: +100 ₽.", startBtn: "Starten",
+        startSub: "Start drücken. Empfehlungsbonus: +200 ₽.", startBtn: "Starten",
         reward: "BELOHNUNG", answerPh: "Antwort eingeben", apiSub: "API-Schlüssel im Bereich verbinden",
         profile: "TELEGRAM-PROFIL", balance: "GUTHABEN", minW: "Min. Auszahlung: <b>6900 ₽</b>",
         net: "Krypto & Netzwerk", wallet: "Wallet-Adresse", amount: "Betrag (₽)",
         withdraw: "Auszahlen", history: "AUSZAHLUNGEN", ref: "FREUND EINLADEN",
-        refSub: "+100 ₽ Bonus pro Einladung.", invited: "eingeladen", credited: "gutgeschrieben", earned: "bonus",
+        refSub: "+200 ₽ Bonus pro Einladung.", invited: "eingeladen", credited: "gutgeschrieben", earned: "bonus",
         apiDesc: "Auto-Modus bis 100 Captchas. 3 Std. Pause.", rules: "REGELN",
         solved: "gelöst", errors: "fehler", acc: "genauigkeit", main: "Start", cabinet: "Profil",
         promoTitle: "Promo-Code", promoSub: "Code eingeben.", promoApply: "Aktivieren", rcTitle: "Beleg",
@@ -524,12 +525,12 @@
       },
       fa: {
         promo: "کد تخفیف", series: "روند", startTitle: "آماده حل کپچا هستید؟",
-        startSub: "شروع را بزنید. پاداش دعوت +100 ₽.", startBtn: "شروع کار",
+        startSub: "شروع را بزنید. پاداش دعوت +200 ₽.", startBtn: "شروع کار",
         reward: "پاداش", answerPh: "پاسخ را وارد کنید", apiSub: "کلید API را متصل کنید",
         profile: "پروفایل تلگرام", balance: "موجودی", minW: "حداقل برداشت: <b>6900 ₽</b>",
         net: "ارز و شبکه", wallet: "آدرس کیف‌پول", amount: "مبلغ (₽)",
         withdraw: "برداشت", history: "تاریخچه برداشت", ref: "دعوت از دوست",
-        refSub: "پاداش +100 ₽ برای دعوت.", invited: "دعوت", credited: "تایید", earned: "پاداش",
+        refSub: "پاداش +200 ₽ برای دعوت.", invited: "دعوت", credited: "تایید", earned: "پاداش",
         apiDesc: "حالت خودکار تا ۱۰۰ کپچا. استراحت ۳ ساعته.", rules: "قوانین",
         solved: "حل‌شده", errors: "خطا", acc: "دقت", main: "خانه", cabinet: "حساب",
         promoTitle: "کد هدیه", promoSub: "کد را بزنید.", promoApply: "فعال‌سازی", rcTitle: "رسید",
@@ -538,12 +539,12 @@
       },
       tr: {
         promo: "Promosyon", series: "SERİ", startTitle: "Captcha çözmeye hazır mısın?",
-        startSub: "Başlat'a bas. Davet bonusu +100 ₽.", startBtn: "Başla",
+        startSub: "Başlat'a bas. Davet bonusu +200 ₽.", startBtn: "Başla",
         reward: "ÖDÜL", answerPh: "Cevabı girin", apiSub: "API anahtarını bağlayın",
         profile: "TELEGRAM PROFİLİ", balance: "BAKİYE", minW: "Min. çekim: <b>6900 ₽</b>",
         net: "Kripto ve Ağ", wallet: "Cüzdan adresi", amount: "Tutar (₽)",
         withdraw: "Çek", history: "GEÇMİŞ", ref: "ARKADAŞ DAVET ET",
-        refSub: "Davet başına +100 ₽.", invited: "davet", credited: "onaylı", earned: "bonus",
+        refSub: "Davet başına +200 ₽.", invited: "davet", credited: "onaylı", earned: "bonus",
         apiDesc: "Oto mod 100 captcha. 3 saat bekleme.", rules: "KURALLAR",
         solved: "çözüldü", errors: "hata", acc: "doğruluk", main: "Ana", cabinet: "Hesap",
         promoTitle: "Promosyon Kodu", promoSub: "Kodu girin.", promoApply: "Etkinleştir", rcTitle: "Makbuz",
@@ -552,12 +553,12 @@
       },
       ar: {
         promo: "رمز ترويجي", series: "السلسلة", startTitle: "هل أنت مستعد لحل الكابتشا؟",
-        startSub: "اضغط للبدء. مكافأة الدعوة +100 ₽.", startBtn: "ابدأ العمل",
+        startSub: "اضغط للبدء. مكافأة الدعوة +200 ₽.", startBtn: "ابدأ العمل",
         reward: "المكافأة", answerPh: "أدخل الإجابة", apiSub: "اربط مفتاح API",
         profile: "ملف تيليجرام", balance: "الرصيد", minW: "الحد الأدنى للسحب: <b>6900 ₽</b>",
         net: "العملة والشبكة", wallet: "عنوان المحفظة", amount: "المبلغ (₽)",
         withdraw: "سحب", history: "السجل", ref: "ادعُ صديقًا",
-        refSub: "مكافأة +100 ₽ للدعوة.", invited: "مدعو", credited: "مقبول", earned: "مكافأة",
+        refSub: "مكافأة +200 ₽ للدعوة.", invited: "مدعو", credited: "مقبول", earned: "مكافأة",
         apiDesc: "تلقائي حتى 100 كابتشا. راحة 3 ساعات.", rules: "القواعد",
         solved: "محلول", errors: "أخطاء", acc: "الدقة", main: "الرئيسية", cabinet: "الحساب",
         promoTitle: "رمز ترويجي", promoSub: "أدخل الرمز.", promoApply: "تفعيل", rcTitle: "إيصال",
@@ -566,12 +567,12 @@
       },
       fr: {
         promo: "Promo", series: "SÉRIE", startTitle: "Prêt pour les captchas ?",
-        startSub: "Appuyez pour démarrer. Bonus +100 ₽.", startBtn: "Commencer",
+        startSub: "Appuyez pour démarrer. Bonus +200 ₽.", startBtn: "Commencer",
         reward: "RÉCOMPENSE", answerPh: "Entrez la réponse", apiSub: "Connectez la clé API",
         profile: "PROFIL TELEGRAM", balance: "SOLDE", minW: "Retrait min. : <b>6900 ₽</b>",
         net: "Crypto & Réseau", wallet: "Adresse portefeuille", amount: "Montant (₽)",
         withdraw: "Retirer", history: "HISTORIQUE", ref: "INVITER UN AMI",
-        refSub: "Bonus +100 ₽ par ami.", invited: "invités", credited: "validés", earned: "bonus",
+        refSub: "Bonus +200 ₽ par ami.", invited: "invités", credited: "validés", earned: "bonus",
         apiDesc: "Auto jusqu'à 100 captchas. Pause 3 h.", rules: "RÈGLES",
         solved: "résolus", errors: "erreurs", acc: "précision", main: "Accueil", cabinet: "Profil",
         promoTitle: "Code promo", promoSub: "Entrez le code.", promoApply: "Activer", rcTitle: "Reçu",
@@ -580,12 +581,12 @@
       },
       es: {
         promo: "Promo", series: "RACHA", startTitle: "¿Listo para resolver captchas?",
-        startSub: "Pulsa iniciar. Bono +100 ₽.", startBtn: "Empezar",
+        startSub: "Pulsa iniciar. Bono +200 ₽.", startBtn: "Empezar",
         reward: "PREMIO", answerPh: "Escribe la respuesta", apiSub: "Conecta clave API",
         profile: "PERFIL TELEGRAM", balance: "SALDO", minW: "Retiro mín.: <b>6900 ₽</b>",
         net: "Cripto y Red", wallet: "Dirección de billetera", amount: "Monto (₽)",
         withdraw: "Retirar", history: "HISTORIAL", ref: "INVITAR AMIGO",
-        refSub: "Bono +100 ₽ por amigo.", invited: "invitados", credited: "válidos", earned: "bono",
+        refSub: "Bono +200 ₽ por amigo.", invited: "invitados", credited: "válidos", earned: "bono",
         apiDesc: "Auto hasta 100 captchas. Pausa 3 h.", rules: "REGLAS",
         solved: "resueltos", errors: "errores", acc: "precisión", main: "Inicio", cabinet: "Cuenta",
         promoTitle: "Código promo", promoSub: "Ingresa el código.", promoApply: "Activar", rcTitle: "Recibo",
@@ -594,12 +595,12 @@
       },
       zh: {
         promo: "优惠码", series: "连续", startTitle: "准备解验证码了吗？",
-        startSub: "点击开始。邀请奖励 +100 ₽。", startBtn: "开始工作",
+        startSub: "点击开始。邀请奖励 +200 ₽。", startBtn: "开始工作",
         reward: "奖励", answerPh: "输入答案", apiSub: "在个人中心连接 API",
         profile: "TELEGRAM 资料", balance: "余额", minW: "最低提现：<b>6900 ₽</b>",
         net: "币种与网络", wallet: "钱包地址", amount: "金额 (₽)",
         withdraw: "提现", history: "提现记录", ref: "邀请好友",
-        refSub: "邀请奖励 +100 ₽。", invited: "已邀请", credited: "已计入", earned: "奖金",
+        refSub: "邀请奖励 +200 ₽。", invited: "已邀请", credited: "已计入", earned: "奖金",
         apiDesc: "自动模式最多100次，冷却3小时。", rules: "规则",
         solved: "已解决", errors: "错误", acc: "准确率", main: "主页", cabinet: "我的",
         promoTitle: "优惠码", promoSub: "输入优惠码。", promoApply: "激活", rcTitle: "凭证",
@@ -615,7 +616,10 @@
     tg?.ready(); tg?.expand();
     const tgUser = tg?.initDataUnsafe?.user;
     const userId = tgUser?.id || 1001;
-    const startParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get("start") || "";
+    const startParam = tg?.initDataUnsafe?.start_param
+      || new URLSearchParams(location.search).get("startapp")
+      || new URLSearchParams(location.search).get("start")
+      || "";
 
     const fullName = [tgUser?.first_name, tgUser?.last_name].filter(Boolean).join(" ").trim()
       || (tgUser?.username ? `@${tgUser.username}` : "Telegram User");
@@ -626,7 +630,7 @@
     document.getElementById("profileAvatar").textContent = avatarInitials;
     document.getElementById("profileName").textContent = fullName;
     document.getElementById("profileHandle").textContent = handleText;
-    document.getElementById("refInput").value = `https://t.me/your_bot?start=ref_${userId}`;
+    document.getElementById("refInput").value = `https://t.me/${BOT_USERNAME}?startapp=ref_${userId}`;
 
     let state = JSON.parse(localStorage.getItem("captcha_cash_full_v2") || "null") || {
       balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
@@ -822,7 +826,9 @@
     function startWork() {
       document.getElementById("startBox").classList.add("hidden");
       document.getElementById("workBox").classList.remove("hidden");
-      if (startParam.startsWith("ref_") && !state.referralBonusClaimed) {
+      const refMatch = startParam.match(/^ref_(\d+)$/);
+      const inviterId = refMatch ? Number(refMatch[1]) : null;
+      if (inviterId && inviterId !== userId && !state.referralBonusClaimed) {
         state.referralBonusClaimed = true; state.refInvited += 1; state.refCredited += 1; state.refEarned += REF_BONUS;
         state.balance = Number((state.balance + REF_BONUS).toFixed(2));
         render(); syncFirebase();
