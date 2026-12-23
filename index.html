@@ -385,7 +385,18 @@
         <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('promoModal')">✕</button>
       </div>
       <div class="sub" id="promoModalSub">Введите промокод.</div>
-      <input class="field" id="promoCodeInput" type="text" placeholder="IMV_CX7" autocomplete="off" />
+      <input
+        class="field"
+        id="promoCodeInput"
+        name="promo_field_manual"
+        type="text"
+        placeholder="Код"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        data-lpignore="true"
+      />
       <button class="btn btn-primary" id="promoApplyBtn" onclick="applyPromo()">Активировать</button>
       <div class="status" id="promoStatus"></div>
     </div>
@@ -787,7 +798,12 @@
       if (activeReceiptId && !document.getElementById("receiptModal").classList.contains("hidden")) openReceipt(activeReceiptId);
     }
 
-    function openPromoModal() { document.getElementById("promoStatus").textContent = ""; document.getElementById("promoModal").classList.remove("hidden"); }
+    function openPromoModal() {
+      const input = document.getElementById("promoCodeInput");
+      input.value = "";
+      document.getElementById("promoStatus").textContent = "";
+      document.getElementById("promoModal").classList.remove("hidden");
+    }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
     function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
