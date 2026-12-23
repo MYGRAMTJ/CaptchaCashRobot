@@ -1,1 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>КАПЧА-КЕШ — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: rgba(20, 28, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #eef3f8;
+      --muted: #93a4b8;
+      --accent: #00e676;
+      --gold: #ffd54f;
+      --danger: #ff5252;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #132520 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: 0.4px; }
+    .badge {
+      background: rgba(0, 230, 118, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .balance-box { text-align: center; padding: 8px 0; }
+    .balance-label { color: var(--muted); font-size: 13px; }
+    .balance-val { font-size: 34px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    input, select {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #06130c; }
+    .btn-gold { background: var(--gold); color: #1b1400; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+    .captcha-box {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    .status { font-size: 13px; min-height: 20px; margin-top: 8px; color: var(--accent); }
+    .status.err { color: var(--danger); }
+    .section-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--gold); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .withdraw-list { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card header">
+      <div class="brand">⚡ КАПЧА-КЕШ</div>
+      <div class="badge" id="langBadge">RU</div>
+    </div>
 
+    <div class="card balance-box">
+      <div class="balance-label">Баланс</div>
+      <div class="balance-val"><span id="balance">0</span> ₽</div>
+      <div class="withdraw-list">
+        <span>USDT TRC20 • TON • BTC</span>
+        <span>Мин. вывод: 6900 ₽</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🧩 Решение капчи</div>
+      <div class="captcha-box" id="captchaQuestion">2 + 2 = ?</div>
+      <div class="row">
+        <input type="text" id="captchaAnswer" placeholder="Введите ответ" autocomplete="off" />
+        <button class="btn-primary" id="solveBtn">Проверить</button>
+      </div>
+      <div class="row">
+        <button class="btn-ghost" id="autoBtn" style="width:100%">⚙️ Авто-режим: ВЫКЛ</button>
+      </div>
+      <div class="status" id="captchaStatus"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🎁 Промокод</div>
+      <div class="row">
+        <input type="text" id="promoInput" placeholder="Введите промокод (например: IMV_CX7)" />
+        <button class="btn-gold" id="promoBtn">Активировать</button>
+      </div>
+      <div class="hint">Промокод по умолчанию: <b>IMV_CX7</b> (+5340 ₽, один раз на устройство).</div>
+      <div class="status" id="promoStatus"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🌍 Язык интерфейса</div>
+      <div class="row">
+        <select id="langSelect">
+          <option value="ru">Русский</option>
+          <option value="tj">Тоҷикӣ</option>
+          <option value="en">English</option>
+          <option value="uz">Oʻzbekcha</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PROMO_REWARDS = {
+      "IMV_CX7": 5340
+    };
+
+    const STORAGE_KEY = "captcha_cash_state_v1";
+    const defaultState = {
+      balance: 0,
+      usedPromos: [],
+      autoMode: false,
+      lang: "ru"
+    };
+
+    let state = loadState();
+    let currentCaptcha = { answer: "", isMath: true };
+    let autoTimer = null;
+
+    const balanceEl = document.getElementById("balance");
+    const questionEl = document.getElementById("captchaQuestion");
+    const answerEl = document.getElementById("captchaAnswer");
+    const statusEl = document.getElementById("captchaStatus");
+    const promoInputEl = document.getElementById("promoInput");
+    const promoStatusEl = document.getElementById("promoStatus");
+    const autoBtn = document.getElementById("autoBtn");
+    const langSelect = document.getElementById("langSelect");
+    const langBadge = document.getElementById("langBadge");
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          balance: Number(parsed.balance) || 0,
+          usedPromos: Array.isArray(parsed.usedPromos) ? parsed.usedPromos : [],
+          autoMode: Boolean(parsed.autoMode),
+          lang: parsed.lang || "ru"
+        };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderBalance();
+    }
+
+    function renderBalance() {
+      balanceEl.textContent = state.balance.toLocaleString("ru-RU");
+    }
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 15) + 1;
+      const b = Math.floor(Math.random() * 15) + 1;
+      currentCaptcha = { answer: String(a + b), isMath: true };
+      questionEl.textContent = `${a} + ${b} = ?`;
+      answerEl.value = "";
+    }
+
+    function setStatus(el, msg, isErr = false) {
+      el.textContent = msg;
+      el.className = isErr ? "status err" : "status";
+    }
+
+    function checkCaptcha() {
+      const val = answerEl.value.trim();
+      if (val === currentCaptcha.answer) {
+        const reward = 25;
+        state.balance += reward;
+        saveState();
+        setStatus(statusEl, `✅ Верно! Начислено +${reward} ₽`);
+        generateCaptcha();
+      } else {
+        setStatus(statusEl, "❌ Неверный ответ, попробуйте снова", true);
+      }
+    }
+
+    function applyPromo(rawCode) {
+      const code = (rawCode || "").trim().toUpperCase();
+      if (!code) {
+        setStatus(promoStatusEl, "Введите промокод", true);
+        return;
+      }
+      if (!Object.prototype.hasOwnProperty.call(PROMO_REWARDS, code)) {
+        setStatus(promoStatusEl, "❌ Промокод не найден", true);
+        return;
+      }
+      if (state.usedPromos.includes(code)) {
+        setStatus(promoStatusEl, `⚠️ Промокод ${code} уже активирован`, true);
+        return;
+      }
+      const bonus = PROMO_REWARDS[code];
+      state.balance += bonus;
+      state.usedPromos.push(code);
+      saveState();
+      promoInputEl.value = "";
+      setStatus(promoStatusEl, `🎉 Промокод ${code} активирован! +${bonus} ₽`);
+    }
+
+    function toggleAutoMode() {
+      state.autoMode = !state.autoMode;
+      saveState();
+      updateAutoButton();
+      if (state.autoMode) {
+        autoTimer = setInterval(() => {
+          answerEl.value = currentCaptcha.answer;
+          checkCaptcha();
+        }, 4000);
+      } else if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function updateAutoButton() {
+      autoBtn.textContent = state.autoMode ? "⚙️ Авто-режим: ВКЛ" : "⚙️ Авто-режим: ВЫКЛ";
+    }
+
+    document.getElementById("solveBtn").addEventListener("click", checkCaptcha);
+    answerEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkCaptcha();
+    });
+
+    document.getElementById("promoBtn").addEventListener("click", () => applyPromo(promoInputEl.value));
+    promoInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") applyPromo(promoInputEl.value);
+    });
+
+    autoBtn.addEventListener("click", toggleAutoMode);
+
+    langSelect.value = state.lang;
+    langBadge.textContent = state.lang.toUpperCase();
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    langSelect.addEventListener("change", () => {
+      state.lang = langSelect.value;
+      langBadge.textContent = state.lang.toUpperCase();
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      saveState();
+    });
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+    const urlParams = new URLSearchParams(window.location.search);
+    const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || urlParams.get("startapp") || "";
+    if (startParam) {
+      const upper = startParam.trim().toUpperCase();
+      if (Object.prototype.hasOwnProperty.call(PROMO_REWARDS, upper)) {
+        applyPromo(upper);
+      }
+    }
+
+    renderBalance();
+    updateAutoButton();
+    generateCaptcha();
+  </script>
+</body>
+</html>
