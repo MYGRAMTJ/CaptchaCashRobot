@@ -159,16 +159,29 @@
     .payout-tag.done { color: var(--neon); background: rgba(34, 229, 107, 0.15); border: 1px solid rgba(34, 229, 107, 0.35); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 60;
     }
     .modal-card {
-      width: 100%; max-width: 390px; background: #0d130f; border: 1px solid rgba(34, 229, 107, 0.35);
+      width: 100%; max-width: 405px; max-height: 88vh; overflow-y: auto;
+      background: #0d130f; border: 1px solid rgba(34, 229, 107, 0.35);
       border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
     }
     .receipt-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px dashed rgba(255,255,255,0.12); padding-bottom: 8px; }
     .receipt-line span:first-child { color: var(--muted); }
     .receipt-line span:last-child { font-weight: 700; text-align: right; word-break: break-all; }
+
+    .daily-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .day-tile {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 12px;
+      padding: 7px 4px; text-align: center; display: flex; flex-direction: column; gap: 2px;
+    }
+    .day-tile .d-num { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .day-tile .d-amt { font-size: 11px; font-weight: 800; color: var(--text); }
+    .day-tile.claimed { background: rgba(34, 229, 107, 0.14); border-color: rgba(34, 229, 107, 0.45); }
+    .day-tile.claimed .d-amt { color: var(--neon); }
+    .day-tile.today { background: rgba(255, 209, 102, 0.16); border-color: var(--warn); box-shadow: 0 0 12px rgba(255, 209, 102, 0.25); }
+    .day-tile.today .d-amt { color: var(--warn); }
 
     .dock {
       position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
@@ -189,16 +202,6 @@
         <select class="lang-select" id="langSelect" onchange="setLang(this.value)" title="Language">
           <option value="ru">🇷🇺 RU</option>
           <option value="tj">🇹🇯 TJ</option>
-          <option value="uz">🇺🇿 UZ</option>
-          <option value="ky">🇰🇬 KY</option>
-          <option value="en">🇬🇧 EN</option>
-          <option value="de">🇩🇪 DE</option>
-          <option value="fa">🇮🇷 FA</option>
-          <option value="tr">🇹🇷 TR</option>
-          <option value="ar">🇸🇦 AR</option>
-          <option value="fr">🇫🇷 FR</option>
-          <option value="es">🇪🇸 ES</option>
-          <option value="zh">🇨🇳 ZH</option>
         </select>
         <button class="chip-btn" id="topUserName" onclick="switchTab('cabinet')">Telegram</button>
         <button class="promo-btn" id="promoTopBtn" onclick="openPromoModal()">Промокод</button>
@@ -265,6 +268,20 @@
         </div>
       </div>
 
+      <!-- КАРТОЧКА ЕЖЕДНЕВНОГО БОНУСА -->
+      <div class="card" style="padding:14px 16px;cursor:pointer;" onclick="openDailyModal(true)">
+        <div class="row">
+          <div class="row-left">
+            <div class="icon-box">🎁</div>
+            <div>
+              <div class="title" id="dailyCardTitle">Бонуси ҳаррӯза (30 рӯз)</div>
+              <div class="sub" id="dailyCardSub">Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽</div>
+            </div>
+          </div>
+          <span class="badge" id="dailyCardBadge">100 ₽</span>
+        </div>
+      </div>
+
       <div class="card" style="padding:14px 16px;cursor:pointer;" onclick="switchTab('cabinet')">
         <div class="row">
           <div class="row-left">
@@ -292,7 +309,7 @@
           </div>
           <span class="badge" style="background: rgba(34, 229, 107, 0.25); color: #fff; font-size: 12px;">+500 ₽</span>
         </div>
-        <button class="btn btn-primary" id="subBtn" onclick="handleChannelSubscription()" style="background: var(--neon); color: #06120a; font-weight: 800;">
+        <button class="btn btn-primary" id="subBtn" onclick="handleChannelSubscription()">
           Ба канали мо обуна шавед ва 500₽ бонус гиред
         </button>
         <div class="status" id="subStatus" style="text-align: center;"></div>
@@ -402,6 +419,20 @@
     <button class="nav" id="navCabinet" onclick="switchTab('cabinet')">Кабинет</button>
   </div>
 
+  <!-- МОДАЛ БОНУСИ ҲАРРӮЗА (30 РӮЗ) -->
+  <div id="dailyModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'dailyModal')">
+    <div class="modal-card">
+      <div class="row">
+        <div class="title" id="dailyModalTitle">🎁 Бонуси ҳаррӯза (30 рӯз)</div>
+        <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('dailyModal')">✕</button>
+      </div>
+      <div class="sub" id="dailyModalSub">Ҳар рӯз даро ва бонус гир: 100 ₽, 200 ₽, 300 ₽ … то 3000 ₽.</div>
+      <div class="daily-grid" id="dailyGrid"></div>
+      <button class="btn btn-primary" id="claimDailyBtn" onclick="claimDailyBonus()">Забрать бонус</button>
+      <div class="status" id="dailyStatus" style="text-align:center;"></div>
+    </div>
+  </div>
+
   <div id="promoModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'promoModal')">
     <div class="modal-card">
       <div class="row">
@@ -457,12 +488,11 @@
     const REWARD = 0.02;
     const REF_BONUS = 200;
     const SUB_BONUS = 500;
+    const DAILY_MAX_DAYS = 30;
     const PROMO_CODE = "IMV_CX7";
     const PROMO_BONUS = 5340;
     const MIN_WITHDRAW = 6900;
     const AUTO_LIMIT = 100;
-
-    const RTL_LANGS = new Set(["ar", "fa"]);
 
     const I18N = {
       ru: {
@@ -480,7 +510,11 @@
         rulesHtml: "• Минимум: 6900 ₽<br>• Проверка адреса кошелька<br>• Промокод IMV_CX7: +5340 ₽",
         totalUsers: "Всего пользователей:",
         subTitle: "БОНУС ЗА ПОДПИСКУ", subSub: "Подпишитесь на официальный канал и заберите бонус",
-        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Получено +500 ₽"
+        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Получено +500 ₽",
+        dailyTitle: "🎁 Ежедневный бонус (30 дней)",
+        dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
+        dailyClaim: "Забрать бонус", dailyClaimedToday: "Сегодня уже получено",
+        dailyCardTitle: "Ежедневный бонус (30 дней)"
       },
       tj: {
         promo: "Промокод", series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
@@ -497,7 +531,11 @@
         rulesHtml: "• Ҳадди ақал: 6900 ₽<br>• Санҷиши суроғаи ҳамён<br>• Промокод IMV_CX7: +5340 ₽",
         totalUsers: "Омори умумии бот:",
         subTitle: "БОНУС БАРОИ ОБУНА", subSub: "Ба канали расмӣ обуна шавед ва бонус гиред",
-        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Гирифта шуд +500 ₽"
+        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Гирифта шуд +500 ₽",
+        dailyTitle: "🎁 Бонуси ҳаррӯза (30 рӯз)",
+        dailySub: "Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽. Ҳар рӯз даро ва гир.",
+        dailyClaim: "Забрать бонус", dailyClaimedToday: "Имрӯз гирифта шуд",
+        dailyCardTitle: "Бонуси ҳаррӯза (30 рӯз)"
       }
     };
 
@@ -528,14 +566,94 @@
       balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
       apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
       referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
-      subBonusClaimed: false
+      subBonusClaimed: false,
+      dailyClaimedDays: 0, dailyLastClaimDate: ""
     };
+    if (!Array.isArray(state.payouts)) state.payouts = [];
+    if (typeof state.dailyClaimedDays !== "number") state.dailyClaimedDays = 0;
+    if (typeof state.dailyLastClaimDate !== "string") state.dailyLastClaimDate = "";
 
     let currentAnswer = "";
     let isTextCaptcha = false;
     let autoRunning = false;
     let autoTimer = null;
     let activeReceiptId = null;
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getDailyReward(day) {
+      return Math.min(30, Math.max(1, day)) * 100;
+    }
+
+    function canClaimDailyToday() {
+      return state.dailyClaimedDays < DAILY_MAX_DAYS && state.dailyLastClaimDate !== getTodayKey();
+    }
+
+    function getCurrentDailyDay() {
+      if (state.dailyClaimedDays >= DAILY_MAX_DAYS) return DAILY_MAX_DAYS;
+      return canClaimDailyToday() ? state.dailyClaimedDays + 1 : state.dailyClaimedDays;
+    }
+
+    function renderDailyModal() {
+      const t = I18N[lang] || I18N.ru;
+      const grid = document.getElementById("dailyGrid");
+      const currentDay = getCurrentDailyDay();
+      const canClaim = canClaimDailyToday();
+
+      document.getElementById("dailyModalTitle").textContent = t.dailyTitle;
+      document.getElementById("dailyModalSub").textContent = t.dailySub;
+
+      let html = "";
+      for (let day = 1; day <= DAILY_MAX_DAYS; day++) {
+        const amt = getDailyReward(day);
+        const isClaimed = day <= state.dailyClaimedDays;
+        const isToday = canClaim && day === state.dailyClaimedDays + 1;
+        const cls = isToday ? "day-tile today" : (isClaimed ? "day-tile claimed" : "day-tile");
+        html += `<div class="${cls}"><span class="d-num">D${day}</span><span class="d-amt">${amt}₽</span></div>`;
+      }
+      grid.innerHTML = html;
+
+      const btn = document.getElementById("claimDailyBtn");
+      if (state.dailyClaimedDays >= DAILY_MAX_DAYS) {
+        btn.textContent = "30/30 ✓";
+        btn.disabled = true;
+      } else if (canClaim) {
+        const nextDay = state.dailyClaimedDays + 1;
+        btn.textContent = `${t.dailyClaim} (+${getDailyReward(nextDay)} ₽)`;
+        btn.disabled = false;
+      } else {
+        btn.textContent = `${t.dailyClaimedToday} (${state.dailyClaimedDays}/30)`;
+        btn.disabled = true;
+      }
+
+      document.getElementById("dailyCardBadge").textContent = canClaim
+        ? `+${getDailyReward(state.dailyClaimedDays + 1)} ₽`
+        : `${state.dailyClaimedDays}/30`;
+    }
+
+    function openDailyModal(force = false) {
+      if (!force && !canClaimDailyToday()) return;
+      document.getElementById("dailyStatus").textContent = "";
+      renderDailyModal();
+      document.getElementById("dailyModal").classList.remove("hidden");
+    }
+
+    function claimDailyBonus() {
+      if (!canClaimDailyToday()) return;
+      const nextDay = state.dailyClaimedDays + 1;
+      const reward = getDailyReward(nextDay);
+      state.dailyClaimedDays = nextDay;
+      state.dailyLastClaimDate = getTodayKey();
+      state.balance = Number((state.balance + reward).toFixed(2));
+      const st = document.getElementById("dailyStatus");
+      st.textContent = `+${reward} ₽ (День ${nextDay}/30)`;
+      st.className = "status ok";
+      render();
+      syncFirebase();
+    }
 
     function setLang(nextLang) {
       lang = I18N[nextLang] ? nextLang : "ru";
@@ -547,7 +665,6 @@
     function applyLang() {
       const t = I18N[lang] || I18N.ru;
       document.documentElement.lang = lang;
-      document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
       document.getElementById("langSelect").value = lang;
       document.getElementById("promoTopBtn").textContent = t.promo;
       document.getElementById("seriesLabel").textContent = t.series;
@@ -585,6 +702,7 @@
       document.getElementById("rcTitle").textContent = t.rcTitle;
       document.getElementById("copyReceiptBtn").textContent = t.copy;
       document.getElementById("closeReceiptBtn").textContent = t.close;
+      document.getElementById("dailyCardTitle").textContent = t.dailyCardTitle;
 
       document.getElementById("subCardTitle").textContent = t.subTitle;
       document.getElementById("subCardSub").textContent = t.subSub;
@@ -651,6 +769,7 @@
           if (typeof remote.refCredited === "number") state.refCredited = Math.max(state.refCredited, remote.refCredited);
           if (typeof remote.refEarned === "number") state.refEarned = Math.max(state.refEarned, remote.refEarned);
           if (typeof remote.subBonusClaimed === "boolean") state.subBonusClaimed = state.subBonusClaimed || remote.subBonusClaimed;
+          if (typeof remote.dailyClaimedDays === "number") state.dailyClaimedDays = Math.max(state.dailyClaimedDays, remote.dailyClaimedDays);
           if (typeof remote.balance === "number" && remote.balance > state.balance) {
             state.balance = remote.balance;
           }
@@ -680,7 +799,7 @@
           balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
           apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
           referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
-          subBonusClaimed: false
+          subBonusClaimed: false, dailyClaimedDays: 0, dailyLastClaimDate: ""
         };
 
         invState.refInvited = (Number(invState.refInvited) || 0) + 1;
@@ -765,6 +884,7 @@
       if (payoutsChanged) syncFirebase();
 
       updateBalanceAndRefUI();
+      renderDailyModal();
 
       document.getElementById("solvedNum").textContent = state.solved;
       document.getElementById("errorsNum").textContent = state.errors;
@@ -1012,6 +1132,7 @@
     applyLang();
     render();
     syncFirebase();
+    setTimeout(() => openDailyModal(false), 350);
     setInterval(loadFirebaseStats, 15000);
   </script>
 </body>
