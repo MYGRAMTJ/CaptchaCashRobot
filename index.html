@@ -158,6 +158,22 @@
     .payout-tag.sending { color: var(--warn); background: rgba(255, 209, 102, 0.15); border: 1px solid rgba(255, 209, 102, 0.35); }
     .payout-tag.done { color: var(--neon); background: rgba(34, 229, 107, 0.15); border: 1px solid rgba(34, 229, 107, 0.35); }
 
+    /* Х / О GAME */
+    .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .xo-cell {
+      aspect-ratio: 1; border-radius: 16px; border: 1px solid rgba(34, 229, 107, 0.26);
+      background: rgba(10, 14, 11, 0.8); color: var(--neon); font-size: 38px; font-weight: 900;
+      display: grid; place-items: center; cursor: pointer; transition: transform .12s, border-color .15s, background .15s;
+    }
+    .xo-cell:active { transform: scale(.95); }
+    .xo-cell:disabled { cursor: default; }
+    .xo-cell.o { color: var(--warn); }
+    .xo-cell.win { background: rgba(34, 229, 107, 0.22); border-color: var(--neon); box-shadow: 0 0 18px rgba(34, 229, 107, 0.35); }
+    .xo-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; text-align: center; }
+    .xo-score-box { background: rgba(10, 14, 11, 0.72); border: 1px solid var(--border); border-radius: 13px; padding: 9px 4px; }
+    .xo-score-box b { display: block; font-size: 17px; }
+    .xo-score-box span { font-size: 10px; color: var(--muted); font-weight: 700; }
+
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 60;
@@ -313,6 +329,34 @@
           Ба канали мо обуна шавед ва 500₽ бонус гиред
         </button>
         <div class="status" id="subStatus" style="text-align: center;"></div>
+      </div>
+
+      <!-- МИНИ-ИГРА Х / О (ПОЁН) -->
+      <div class="card glow" id="xoCard">
+        <div class="row">
+          <div class="row-left">
+            <div class="icon-box" style="font-weight:900;font-size:14px;">Х/О</div>
+            <div>
+              <div class="title" id="xoTitle">Х / О — Бозӣ бо компютер</div>
+              <div class="sub" id="xoStatus">Навбати шумо · Шумо бо Х бозӣ мекунед</div>
+            </div>
+          </div>
+          <span class="badge" style="background: rgba(34, 229, 107, 0.22); color: #fff; font-size: 12px;">+1 ₽</span>
+        </div>
+
+        <div class="xo-board" id="xoBoard" aria-label="Майдони бозӣ"></div>
+
+        <div class="xo-scores">
+          <div class="xo-score-box"><b id="xoYouScore">0</b><span id="xoLblYou">ШУМО · Х</span></div>
+          <div class="xo-score-box"><b id="xoDrawScore">0</b><span id="xoLblDraw">МУСОВӢ</span></div>
+          <div class="xo-score-box"><b id="xoPcScore">0</b><span id="xoLblPc">КОМПЮТЕР · О</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="xoNewGame()">↻ Бозии нав</button>
+          <button class="btn btn-ghost" onclick="xoResetScores()">Аз нав ҳисоб</button>
+        </div>
+        <div class="status" id="xoRewardStatus" style="text-align:center;"></div>
       </div>
     </div>
 
@@ -486,6 +530,7 @@
     const COOLDOWN_MS = 3 * 60 * 60 * 1000;
     const PAYOUT_DELAY_MS = 60 * 1000;
     const REWARD = 0.02;
+    const XO_WIN_REWARD = 1;
     const REF_BONUS = 200;
     const SUB_BONUS = 500;
     const DAILY_MAX_DAYS = 30;
@@ -514,7 +559,10 @@
         dailyTitle: "🎁 Ежедневный бонус (30 дней)",
         dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
         dailyClaim: "Забрать бонус", dailyClaimedToday: "Сегодня уже получено",
-        dailyCardTitle: "Ежедневный бонус (30 дней)"
+        dailyCardTitle: "Ежедневный бонус (30 дней)",
+        xoTitle: "Х / О — Игра с компьютером", xoTurn: "Ваш ход · Вы играете за Х",
+        xoThink: "Компьютер думает...", xoWin: "Вы победили! +1 ₽", xoLose: "Компьютер победил.", xoDraw: "Ничья!",
+        xoYou: "ВЫ · Х", xoDrawLbl: "НИЧЬЯ", xoPc: "ПК · О"
       },
       tj: {
         promo: "Промокод", series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
@@ -535,7 +583,10 @@
         dailyTitle: "🎁 Бонуси ҳаррӯза (30 рӯз)",
         dailySub: "Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽. Ҳар рӯз даро ва гир.",
         dailyClaim: "Забрать бонус", dailyClaimedToday: "Имрӯз гирифта шуд",
-        dailyCardTitle: "Бонуси ҳаррӯза (30 рӯз)"
+        dailyCardTitle: "Бонуси ҳаррӯза (30 рӯз)",
+        xoTitle: "Х / О — Бозӣ бо компютер", xoTurn: "Навбати шумо · Шумо бо Х бозӣ мекунед",
+        xoThink: "Компютер фикр мекунад...", xoWin: "Шумо ғолиб шудед! +1 ₽", xoLose: "Компютер ғолиб шуд.", xoDraw: "Мусовӣ шуд!",
+        xoYou: "ШУМО · Х", xoDrawLbl: "МУСОВӢ", xoPc: "КОМПЮТЕР · О"
       }
     };
 
@@ -567,17 +618,151 @@
       apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
       referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
       subBonusClaimed: false,
-      dailyClaimedDays: 0, dailyLastClaimDate: ""
+      dailyClaimedDays: 0, dailyLastClaimDate: "",
+      xoScores: { you: 0, draw: 0, pc: 0 }
     };
     if (!Array.isArray(state.payouts)) state.payouts = [];
     if (typeof state.dailyClaimedDays !== "number") state.dailyClaimedDays = 0;
     if (typeof state.dailyLastClaimDate !== "string") state.dailyLastClaimDate = "";
+    if (!state.xoScores || typeof state.xoScores !== "object") state.xoScores = { you: 0, draw: 0, pc: 0 };
 
     let currentAnswer = "";
     let isTextCaptcha = false;
     let autoRunning = false;
     let autoTimer = null;
     let activeReceiptId = null;
+
+    /* Х / О state */
+    const XO_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    let xoCells = Array(9).fill("");
+    let xoOver = false;
+    let xoThinking = false;
+
+    function xoWinner(b) {
+      for (const line of XO_WINS) {
+        const [a, c, d] = line;
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return { mark: b[a], line };
+      }
+      return null;
+    }
+
+    function xoMinimax(b, isMax, depth) {
+      const w = xoWinner(b);
+      if (w) return w.mark === "О" ? 10 - depth : depth - 10;
+      if (b.every(Boolean)) return 0;
+      let best = isMax ? -Infinity : Infinity;
+      for (let i = 0; i < 9; i++) {
+        if (!b[i]) {
+          b[i] = isMax ? "О" : "Х";
+          const val = xoMinimax(b, !isMax, depth + 1);
+          b[i] = "";
+          best = isMax ? Math.max(best, val) : Math.min(best, val);
+        }
+      }
+      return best;
+    }
+
+    function xoBestMove() {
+      let best = -Infinity, choice = -1;
+      for (let i = 0; i < 9; i++) {
+        if (!xoCells[i]) {
+          xoCells[i] = "О";
+          const score = xoMinimax(xoCells, false, 0);
+          xoCells[i] = "";
+          if (score > best) { best = score; choice = i; }
+        }
+      }
+      return choice;
+    }
+
+    function renderXoBoard(winLine = null) {
+      const board = document.getElementById("xoBoard");
+      board.innerHTML = "";
+      xoCells.forEach((v, i) => {
+        const btn = document.createElement("button");
+        const isWin = Array.isArray(winLine) && winLine.includes(i);
+        btn.className = "xo-cell" + (v === "О" ? " o" : "") + (isWin ? " win" : "");
+        btn.textContent = v;
+        btn.disabled = !!v || xoOver || xoThinking;
+        btn.onclick = () => xoMove(i);
+        board.appendChild(btn);
+      });
+      document.getElementById("xoYouScore").textContent = state.xoScores.you;
+      document.getElementById("xoDrawScore").textContent = state.xoScores.draw;
+      document.getElementById("xoPcScore").textContent = state.xoScores.pc;
+    }
+
+    function xoFinish() {
+      const t = I18N[lang] || I18N.ru;
+      const w = xoWinner(xoCells);
+      const st = document.getElementById("xoStatus");
+      const rew = document.getElementById("xoRewardStatus");
+      if (w) {
+        xoOver = true;
+        if (w.mark === "Х") {
+          state.xoScores.you += 1;
+          state.balance = Number((state.balance + XO_WIN_REWARD).toFixed(2));
+          st.textContent = t.xoWin;
+          rew.textContent = `+${XO_WIN_REWARD.toFixed(2)} ₽`;
+          rew.className = "status ok";
+          tg?.HapticFeedback?.notificationOccurred?.("success");
+          render();
+          syncFirebase();
+        } else {
+          state.xoScores.pc += 1;
+          st.textContent = t.xoLose;
+          rew.textContent = "";
+          render();
+        }
+        renderXoBoard(w.line);
+        return true;
+      }
+      if (xoCells.every(Boolean)) {
+        xoOver = true;
+        state.xoScores.draw += 1;
+        st.textContent = t.xoDraw;
+        rew.textContent = "";
+        render();
+        renderXoBoard();
+        return true;
+      }
+      return false;
+    }
+
+    function xoMove(i) {
+      if (xoOver || xoThinking || xoCells[i]) return;
+      const t = I18N[lang] || I18N.ru;
+      xoCells[i] = "Х";
+      if (xoFinish()) return;
+      xoThinking = true;
+      document.getElementById("xoStatus").textContent = t.xoThink;
+      renderXoBoard();
+      setTimeout(() => {
+        const j = xoBestMove();
+        if (j >= 0) xoCells[j] = "О";
+        xoThinking = false;
+        if (!xoFinish()) {
+          document.getElementById("xoStatus").textContent = t.xoTurn;
+          renderXoBoard();
+        }
+      }, 320);
+    }
+
+    function xoNewGame() {
+      const t = I18N[lang] || I18N.ru;
+      xoCells = Array(9).fill("");
+      xoOver = false;
+      xoThinking = false;
+      document.getElementById("xoStatus").textContent = t.xoTurn;
+      document.getElementById("xoRewardStatus").textContent = "";
+      renderXoBoard();
+    }
+
+    function xoResetScores() {
+      state.xoScores = { you: 0, draw: 0, pc: 0 };
+      render();
+      xoNewGame();
+    }
 
     function getTodayKey() {
       const d = new Date();
@@ -592,15 +777,9 @@
       return state.dailyClaimedDays < DAILY_MAX_DAYS && state.dailyLastClaimDate !== getTodayKey();
     }
 
-    function getCurrentDailyDay() {
-      if (state.dailyClaimedDays >= DAILY_MAX_DAYS) return DAILY_MAX_DAYS;
-      return canClaimDailyToday() ? state.dailyClaimedDays + 1 : state.dailyClaimedDays;
-    }
-
     function renderDailyModal() {
       const t = I18N[lang] || I18N.ru;
       const grid = document.getElementById("dailyGrid");
-      const currentDay = getCurrentDailyDay();
       const canClaim = canClaimDailyToday();
 
       document.getElementById("dailyModalTitle").textContent = t.dailyTitle;
@@ -660,6 +839,7 @@
       localStorage.setItem("captcha_lang", lang);
       applyLang();
       render();
+      renderXoBoard();
     }
 
     function applyLang() {
@@ -703,6 +883,11 @@
       document.getElementById("copyReceiptBtn").textContent = t.copy;
       document.getElementById("closeReceiptBtn").textContent = t.close;
       document.getElementById("dailyCardTitle").textContent = t.dailyCardTitle;
+      document.getElementById("xoTitle").textContent = t.xoTitle;
+      if (!xoOver && !xoThinking) document.getElementById("xoStatus").textContent = t.xoTurn;
+      document.getElementById("xoLblYou").textContent = t.xoYou;
+      document.getElementById("xoLblDraw").textContent = t.xoDrawLbl;
+      document.getElementById("xoLblPc").textContent = t.xoPc;
 
       document.getElementById("subCardTitle").textContent = t.subTitle;
       document.getElementById("subCardSub").textContent = t.subSub;
@@ -1131,6 +1316,7 @@
 
     applyLang();
     render();
+    renderXoBoard();
     syncFirebase();
     setTimeout(() => openDailyModal(false), 350);
     setInterval(loadFirebaseStats, 15000);
