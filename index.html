@@ -48,6 +48,11 @@
       background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border);
       color: var(--text); border-radius: 999px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
     }
+    .menu-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--glass); border: 1px solid var(--border); color: var(--text);
+      font-size: 17px; font-weight: 900; display: grid; place-items: center; cursor: pointer;
+    }
     .lang-select option { background: #0d130f; color: var(--text); }
     .promo-btn {
       background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.42);
@@ -109,10 +114,11 @@
     .orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #b7f7ce, #1f6c3d); flex-shrink: 0; }
     .pill-input input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--text); font-size: 15px; font-weight: 600; }
 
-    select.field, input.field {
+    select.field, input.field, textarea.field {
       width: 100%; background: rgba(10, 14, 11, 0.75); border: 1px solid var(--border);
       border-radius: 14px; padding: 12px 14px; color: var(--text); font-size: 15px; outline: none;
     }
+    textarea.field { min-height: 76px; resize: vertical; }
 
     .round-btn {
       width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
@@ -127,6 +133,7 @@
     .btn-primary { background: var(--neon); color: #06120a; }
     .btn-light { background: #fff; color: #090d0a; }
     .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(255, 91, 91, 0.16); color: #ff8a8a; border: 1px solid rgba(255, 91, 91, 0.45); }
     .btn-auto { background: rgba(34, 229, 107, 0.16); color: var(--neon); border: 1px solid rgba(34, 229, 107, 0.45); }
     .btn-auto.running { background: rgba(255, 91, 91, 0.18); color: #ff8080; border-color: rgba(255, 91, 91, 0.45); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -157,6 +164,14 @@
     .payout-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .payout-tag.sending { color: var(--warn); background: rgba(255, 209, 102, 0.15); border: 1px solid rgba(255, 209, 102, 0.35); }
     .payout-tag.done { color: var(--neon); background: rgba(34, 229, 107, 0.15); border: 1px solid rgba(34, 229, 107, 0.35); }
+
+    /* TASKS */
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-item {
+      background: rgba(10, 14, 11, 0.78); border: 1px solid rgba(34, 229, 107, 0.25);
+      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .task-reward { font-size: 12px; font-weight: 900; color: var(--neon); background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
     /* Х / О GAME */
     .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
@@ -222,6 +237,7 @@
         <button class="chip-btn" id="topUserName" onclick="switchTab('cabinet')">Telegram</button>
         <button class="promo-btn" id="promoTopBtn" onclick="openPromoModal()">Промокод</button>
         <div class="pill"><span class="dot"></span><span id="topBalance">0.00 ₽</span></div>
+        <button class="menu-btn" onclick="openAdminAuth()" title="Menu">⋮</button>
       </div>
     </div>
 
@@ -331,7 +347,7 @@
         <div class="status" id="subStatus" style="text-align: center;"></div>
       </div>
 
-      <!-- МИНИ-ИГРА Х / О (ПОЁН) -->
+      <!-- МИНИ-ИГРА Х / О -->
       <div class="card glow" id="xoCard">
         <div class="row">
           <div class="row-left">
@@ -366,6 +382,23 @@
         </div>
 
         <div class="status" id="xoRewardStatus" style="text-align:center;"></div>
+      </div>
+
+      <!-- ЗАДАНИЯ (ПОЁН) -->
+      <div class="card glow" id="tasksCard">
+        <div class="row">
+          <div class="row-left">
+            <div class="icon-box">▶</div>
+            <div>
+              <div class="title" id="tasksTitle">Задания</div>
+              <div class="sub" id="tasksSub">Откройте задания YouTube и получите награду</div>
+            </div>
+          </div>
+          <span class="badge" id="tasksCountBadge">0</span>
+        </div>
+        <button class="btn btn-primary" id="tasksBtn" onclick="toggleTasksPanel()">Задания</button>
+        <div id="tasksBox" class="hidden task-list"></div>
+        <div class="status" id="tasksStatus" style="text-align:center;"></div>
       </div>
     </div>
 
@@ -453,9 +486,9 @@
       <div class="card">
         <div class="label" id="rulesLabel">ПРАВИЛА И БЕЗОПАСНОСТЬ</div>
         <div class="sub" id="rulesText">
-          • Min withdraw: 6900 ₽.<br />
-          • Wallet format check enabled.<br />
-          • Promo IMV_CX7: +5340 ₽ (once).
+          • Минимум для вывода: 6900 ₽<br />
+          • Проверка формата кошелька<br />
+          • Промокод IMV_CX7: +5340 ₽ (1 раз)
         </div>
       </div>
     </div>
@@ -470,6 +503,43 @@
   <div class="dock">
     <button class="nav active" id="navMain" onclick="switchTab('main')">Главная</button>
     <button class="nav" id="navCabinet" onclick="switchTab('cabinet')">Кабинет</button>
+  </div>
+
+  <!-- МОДАЛ ВХОДА В АДМИН-ПАНЕЛЬ -->
+  <div id="adminAuthModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'adminAuthModal')">
+    <div class="modal-card">
+      <div class="row">
+        <div class="title">Admin</div>
+        <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <input class="field" id="adminCodeInput" type="password" placeholder="••••" autocomplete="off" />
+      <button class="btn btn-primary" onclick="checkAdminCode()">OK</button>
+      <div class="status" id="adminAuthStatus"></div>
+    </div>
+  </div>
+
+  <!-- ПАНЕЛЬ АДМИНА (ДОБАВЛЕНИЕ ЗАДАНИЯ) -->
+  <div id="adminPanelModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'adminPanelModal')">
+    <div class="modal-card">
+      <div class="row">
+        <div class="title">Admin Panel • YouTube Task</div>
+        <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('adminPanelModal')">✕</button>
+      </div>
+      <label class="sub" for="taskUrlInput">YouTube URL</label>
+      <input class="field" id="taskUrlInput" type="url" placeholder="https://youtube.com/watch?v=..." autocomplete="off" />
+
+      <label class="sub" for="taskDescInput">Текст для пользователя</label>
+      <textarea class="field" id="taskDescInput" placeholder="Посмотрите видео и поставьте лайк..."></textarea>
+
+      <label class="sub" for="taskRewardInput">Награда (₽)</label>
+      <input class="field" id="taskRewardInput" type="number" min="0.01" step="0.01" value="10" />
+
+      <button class="btn btn-primary" onclick="publishTask()">Отправить</button>
+      <div class="status" id="adminTaskStatus"></div>
+
+      <div class="label" style="margin-top:6px;">Активные задания</div>
+      <div class="task-list" id="adminTaskList"></div>
+    </div>
   </div>
 
   <!-- МОДАЛ БОНУСИ ҲАРРӮЗА (30 РӮЗ) -->
@@ -493,18 +563,7 @@
         <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('promoModal')">✕</button>
       </div>
       <div class="sub" id="promoModalSub">Введите промокод.</div>
-      <input
-        class="field"
-        id="promoCodeInput"
-        name="promo_field_manual"
-        type="text"
-        placeholder="Код"
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="off"
-        spellcheck="false"
-        data-lpignore="true"
-      />
+      <input class="field" id="promoCodeInput" type="text" placeholder="Код" autocomplete="off" />
       <button class="btn btn-primary" id="promoApplyBtn" onclick="applyPromo()">Активировать</button>
       <div class="status" id="promoStatus"></div>
     </div>
@@ -533,6 +592,7 @@
 
   <script>
     const FIREBASE_DB_URL = "https://captchacashrobot-default-rtdb.firebaseio.com";
+    const ADMIN_SECRET_CODE = "123";
     const BOT_USERNAME = "CaptchaCashRobot_bot";
     const CHANNEL_LINK = "https://t.me/+YNoArzWv611hOTli";
     const VALID_API_KEY = "KCH8-94M2-7X1P-4Q6Z";
@@ -574,16 +634,15 @@
         dailyClaim: "Забрать бонус", dailyClaimedToday: "Сегодня уже получено",
         dailyCardTitle: "Ежедневный бонус (30 дней)",
         dailyCardSub: "День 1: 100 ₽ → День 30: 3000 ₽",
-        xoTitle: "Х / О — Игра с компьютером",
-        xoRules: "Победа: +30 ₽ • Поражение: -1 ₽",
-        xoOpenBtn: "Начать игру",
-        xoTurn: "Ваш ход · Вы играете за Х",
-        xoThink: "Компьютер думает...",
-        xoWin: "Вы победили! +30 ₽",
-        xoLose: "Компьютер победил. -1 ₽",
-        xoDraw: "Ничья!",
+        xoTitle: "Х / О — Игра с компьютером", xoRules: "Победа: +30 ₽ • Поражение: -1 ₽",
+        xoOpenBtn: "Начать игру", xoTurn: "Ваш ход · Вы играете за Х", xoThink: "Компьютер думает...",
+        xoWin: "Вы победили! +30 ₽", xoLose: "Компьютер победил. -1 ₽", xoDraw: "Ничья!",
         xoYou: "ВЫ · Х", xoDrawLbl: "НИЧЬЯ", xoPc: "ПК · О",
-        xoRestart: "↻ Новая игра", xoReset: "Сброс счёта", xoHide: "Скрыть игру"
+        xoRestart: "↻ Новая игра", xoReset: "Сброс счёта", xoHide: "Скрыть игру",
+        tasksTitle: "Задания", tasksSub: "Откройте YouTube и нажмите «Проверить»",
+        tasksBtn: "Задания", tasksEmpty: "Заданий пока нет",
+        openLink: "Открыть YouTube", verifyTask: "Проверить", taskDone: "Выполнено ✓",
+        needOpenFirst: "Сначала откройте ссылку YouTube"
       },
       tj: {
         promo: "Промокод", series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
@@ -609,16 +668,15 @@
         dailyClaim: "Забрать бонус", dailyClaimedToday: "Имрӯз гирифта шуд",
         dailyCardTitle: "Бонуси ҳаррӯза (30 рӯз)",
         dailyCardSub: "Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽",
-        xoTitle: "Х / О — Бозӣ бо компютер",
-        xoRules: "Бурд: +30 ₽ • Бохт: -1 ₽",
-        xoOpenBtn: "Оғози бозӣ",
-        xoTurn: "Навбати шумо · Шумо бо Х бозӣ мекунед",
-        xoThink: "Компютер фикр мекунад...",
-        xoWin: "Шумо ғолиб шудед! +30 ₽",
-        xoLose: "Компютер ғолиб шуд. -1 ₽",
-        xoDraw: "Мусовӣ шуд!",
+        xoTitle: "Х / О — Бозӣ бо компютер", xoRules: "Бурд: +30 ₽ • Бохт: -1 ₽",
+        xoOpenBtn: "Оғози бозӣ", xoTurn: "Навбати шумо · Шумо бо Х бозӣ мекунед", xoThink: "Компютер фикр мекунад...",
+        xoWin: "Шумо ғолиб шудед! +30 ₽", xoLose: "Компютер ғолиб шуд. -1 ₽", xoDraw: "Мусовӣ шуд!",
         xoYou: "ШУМО · Х", xoDrawLbl: "МУСОВӢ", xoPc: "КОМПЮТЕР · О",
-        xoRestart: "↻ Бозии нав", xoReset: "Аз нав ҳисоб", xoHide: "Пинҳон кардан"
+        xoRestart: "↻ Бозии нав", xoReset: "Аз нав ҳисоб", xoHide: "Пинҳон кардан",
+        tasksTitle: "Задания", tasksSub: "YouTube-ро кушо ва «Проверить» пахш кун",
+        tasksBtn: "Задания", tasksEmpty: "Задания нест",
+        openLink: "Кушодани YouTube", verifyTask: "Проверить", taskDone: "Иҷро шуд ✓",
+        needOpenFirst: "Аввал ссылкаи YouTube-ро кушо"
       }
     };
 
@@ -651,9 +709,11 @@
       referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
       subBonusClaimed: false,
       dailyClaimedDays: 0, dailyLastClaimDate: "",
-      xoScores: { you: 0, draw: 0, pc: 0 }
+      xoScores: { you: 0, draw: 0, pc: 0 },
+      completedTasks: []
     };
     if (!Array.isArray(state.payouts)) state.payouts = [];
+    if (!Array.isArray(state.completedTasks)) state.completedTasks = [];
     if (typeof state.dailyClaimedDays !== "number") state.dailyClaimedDays = 0;
     if (typeof state.dailyLastClaimDate !== "string") state.dailyLastClaimDate = "";
     if (!state.xoScores || typeof state.xoScores !== "object") state.xoScores = { you: 0, draw: 0, pc: 0 };
@@ -665,6 +725,11 @@
     let activeReceiptId = null;
     let totalUsersCached = 0;
 
+    /* Tasks state */
+    let tasksCache = [];
+    let tasksPanelOpen = false;
+    const openedTaskAt = {};
+
     /* Х / О state */
     const XO_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
     let xoCells = Array(9).fill("");
@@ -672,20 +737,208 @@
     let xoThinking = false;
     let xoOpened = false;
 
+    /* ADMIN AUTH & TASKS */
+    function openAdminAuth() {
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminAuthStatus").textContent = "";
+      document.getElementById("adminAuthModal").classList.remove("hidden");
+    }
+
+    async function checkAdminCode() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      const st = document.getElementById("adminAuthStatus");
+      if (code !== ADMIN_SECRET_CODE) {
+        st.textContent = "ERR";
+        st.className = "status err";
+        return;
+      }
+      closeModal("adminAuthModal");
+      document.getElementById("adminTaskStatus").textContent = "";
+      await loadTasksFromFirebase();
+      renderAdminTasks();
+      document.getElementById("adminPanelModal").classList.remove("hidden");
+    }
+
+    async function publishTask() {
+      const url = document.getElementById("taskUrlInput").value.trim();
+      const description = document.getElementById("taskDescInput").value.trim();
+      const reward = Number(document.getElementById("taskRewardInput").value);
+      const st = document.getElementById("adminTaskStatus");
+
+      if (!/^https?:\/\//i.test(url)) {
+        st.textContent = "URL?";
+        st.className = "status err";
+        return;
+      }
+      if (!Number.isFinite(reward) || reward <= 0) {
+        st.textContent = "₽?";
+        st.className = "status err";
+        return;
+      }
+
+      const id = "TSK-" + Date.now().toString(36).toUpperCase();
+      const task = {
+        id,
+        url,
+        description: description || "YouTube",
+        reward: Number(reward.toFixed(2)),
+        createdAt: Date.now()
+      };
+
+      tasksCache.unshift(task);
+      localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
+
+      if (FIREBASE_DB_URL) {
+        try {
+          await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(task)
+          });
+        } catch {}
+      }
+
+      document.getElementById("taskUrlInput").value = "";
+      document.getElementById("taskDescInput").value = "";
+      st.textContent = `OK (+${task.reward} ₽)`;
+      st.className = "status ok";
+      renderAdminTasks();
+      renderTasksUI();
+    }
+
+    async function deleteTask(id) {
+      tasksCache = tasksCache.filter((t) => t.id !== id);
+      localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
+      if (FIREBASE_DB_URL) {
+        try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "DELETE" }); } catch {}
+      }
+      renderAdminTasks();
+      renderTasksUI();
+    }
+
+    function renderAdminTasks() {
+      const wrap = document.getElementById("adminTaskList");
+      if (!tasksCache.length) { wrap.innerHTML = `<div class="sub">—</div>`; return; }
+      wrap.innerHTML = tasksCache.map((t) => `
+        <div class="task-item">
+          <div class="row">
+            <div class="title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.url}</div>
+            <span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span>
+          </div>
+          <div class="sub">${t.description}</div>
+          <button class="btn btn-danger" onclick="deleteTask('${t.id}')">Удалить</button>
+        </div>
+      `).join("");
+    }
+
+    async function loadTasksFromFirebase() {
+      const localTasks = JSON.parse(localStorage.getItem("captcha_tasks_cache_v1") || "[]");
+      if (!FIREBASE_DB_URL) {
+        tasksCache = Array.isArray(localTasks) ? localTasks : [];
+        renderTasksUI();
+        return;
+      }
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/tasks.json`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          tasksCache = Object.values(data).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
+        } else {
+          tasksCache = [];
+        }
+      } catch {
+        tasksCache = Array.isArray(localTasks) ? localTasks : [];
+      }
+      renderTasksUI();
+    }
+
+    function toggleTasksPanel() {
+      tasksPanelOpen = !tasksPanelOpen;
+      document.getElementById("tasksStatus").textContent = "";
+      renderTasksUI();
+    }
+
+    function openTaskLink(id, url) {
+      openedTaskAt[id] = Date.now();
+      if (tg?.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
+
+    function verifyTask(id) {
+      const t = I18N[lang] || I18N.ru;
+      const st = document.getElementById("tasksStatus");
+      if (state.completedTasks.includes(id)) return;
+      if (!openedTaskAt[id]) {
+        st.textContent = t.needOpenFirst;
+        st.className = "status warn";
+        return;
+      }
+      const task = tasksCache.find((x) => x.id === id);
+      if (!task) return;
+
+      const reward = Number(task.reward) || 0;
+      state.completedTasks.push(id);
+      state.balance = Number((state.balance + reward).toFixed(2));
+      st.textContent = `+${reward.toFixed(2)} ₽`;
+      st.className = "status ok";
+      tg?.HapticFeedback?.notificationOccurred?.("success");
+      render();
+      syncFirebase();
+    }
+
+    function renderTasksUI() {
+      const t = I18N[lang] || I18N.ru;
+      const badge = document.getElementById("tasksCountBadge");
+      const box = document.getElementById("tasksBox");
+      badge.textContent = String(tasksCache.length);
+
+      if (!tasksPanelOpen) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+
+      if (!tasksCache.length) {
+        box.innerHTML = `<div class="sub" style="text-align:center;">${t.tasksEmpty}</div>`;
+        return;
+      }
+
+      box.innerHTML = tasksCache.map((task) => {
+        const done = state.completedTasks.includes(task.id);
+        return `
+          <div class="task-item">
+            <div class="row">
+              <div class="title">YouTube</div>
+              <span class="task-reward">+${Number(task.reward).toFixed(2)} ₽</span>
+            </div>
+            <div class="sub">${task.description}</div>
+            <div class="btn-row">
+              <button class="btn btn-ghost" onclick="openTaskLink('${task.id}', '${task.url.replace(/'/g, "&#39;")}')">${t.openLink}</button>
+              <button class="btn btn-primary" ${done ? "disabled" : ""} onclick="verifyTask('${task.id}')">${done ? t.taskDone : t.verifyTask}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Х / О */
     function xoOpenGame() {
       xoOpened = true;
       document.getElementById("xoLobby").classList.add("hidden");
       document.getElementById("xoStage").classList.remove("hidden");
       xoNewGame();
     }
-
     function xoHideGame() {
       xoOpened = false;
       document.getElementById("xoStage").classList.add("hidden");
       document.getElementById("xoLobby").classList.remove("hidden");
       document.getElementById("xoRewardStatus").textContent = "";
     }
-
     function xoWinner(b) {
       for (const line of XO_WINS) {
         const [a, c, d] = line;
@@ -693,7 +946,6 @@
       }
       return null;
     }
-
     function xoMinimax(b, isMax, depth) {
       const w = xoWinner(b);
       if (w) return w.mark === "О" ? 10 - depth : depth - 10;
@@ -709,7 +961,6 @@
       }
       return best;
     }
-
     function xoBestMove() {
       let best = -Infinity, choice = -1;
       for (let i = 0; i < 9; i++) {
@@ -722,7 +973,6 @@
       }
       return choice;
     }
-
     function renderXoBoard(winLine = null) {
       const board = document.getElementById("xoBoard");
       board.innerHTML = "";
@@ -739,7 +989,6 @@
       document.getElementById("xoDrawScore").textContent = state.xoScores.draw;
       document.getElementById("xoPcScore").textContent = state.xoScores.pc;
     }
-
     function xoFinish() {
       const t = I18N[lang] || I18N.ru;
       const w = xoWinner(xoCells);
@@ -750,93 +999,60 @@
         if (w.mark === "Х") {
           state.xoScores.you += 1;
           state.balance = Number((state.balance + XO_WIN_REWARD).toFixed(2));
-          st.textContent = t.xoWin;
-          rew.textContent = `+${XO_WIN_REWARD.toFixed(2)} ₽`;
-          rew.className = "status ok";
+          st.textContent = t.xoWin; rew.textContent = `+${XO_WIN_REWARD.toFixed(2)} ₽`; rew.className = "status ok";
           tg?.HapticFeedback?.notificationOccurred?.("success");
-          render();
-          syncFirebase();
+          render(); syncFirebase();
         } else {
           state.xoScores.pc += 1;
           state.balance = Math.max(0, Number((state.balance - XO_LOSE_PENALTY).toFixed(2)));
-          st.textContent = t.xoLose;
-          rew.textContent = `-${XO_LOSE_PENALTY.toFixed(2)} ₽`;
-          rew.className = "status err";
+          st.textContent = t.xoLose; rew.textContent = `-${XO_LOSE_PENALTY.toFixed(2)} ₽`; rew.className = "status err";
           tg?.HapticFeedback?.notificationOccurred?.("error");
-          render();
-          syncFirebase();
+          render(); syncFirebase();
         }
         renderXoBoard(w.line);
         return true;
       }
       if (xoCells.every(Boolean)) {
-        xoOver = true;
-        state.xoScores.draw += 1;
-        st.textContent = t.xoDraw;
-        rew.textContent = "";
-        render();
-        renderXoBoard();
+        xoOver = true; state.xoScores.draw += 1; st.textContent = t.xoDraw; rew.textContent = "";
+        render(); renderXoBoard();
         return true;
       }
       return false;
     }
-
     function xoMove(i) {
       if (xoOver || xoThinking || xoCells[i]) return;
       const t = I18N[lang] || I18N.ru;
       xoCells[i] = "Х";
       if (xoFinish()) return;
-      xoThinking = true;
-      document.getElementById("xoStatus").textContent = t.xoThink;
-      renderXoBoard();
+      xoThinking = true; document.getElementById("xoStatus").textContent = t.xoThink; renderXoBoard();
       setTimeout(() => {
         const j = xoBestMove();
         if (j >= 0) xoCells[j] = "О";
         xoThinking = false;
-        if (!xoFinish()) {
-          document.getElementById("xoStatus").textContent = t.xoTurn;
-          renderXoBoard();
-        }
+        if (!xoFinish()) { document.getElementById("xoStatus").textContent = t.xoTurn; renderXoBoard(); }
       }, 320);
     }
-
     function xoNewGame() {
       const t = I18N[lang] || I18N.ru;
-      xoCells = Array(9).fill("");
-      xoOver = false;
-      xoThinking = false;
-      document.getElementById("xoStatus").textContent = t.xoTurn;
-      document.getElementById("xoRewardStatus").textContent = "";
+      xoCells = Array(9).fill(""); xoOver = false; xoThinking = false;
+      document.getElementById("xoStatus").textContent = t.xoTurn; document.getElementById("xoRewardStatus").textContent = "";
       renderXoBoard();
     }
+    function xoResetScores() { state.xoScores = { you: 0, draw: 0, pc: 0 }; render(); xoNewGame(); }
 
-    function xoResetScores() {
-      state.xoScores = { you: 0, draw: 0, pc: 0 };
-      render();
-      xoNewGame();
-    }
-
+    /* DAILY 30 */
     function getTodayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
-
-    function getDailyReward(day) {
-      return Math.min(30, Math.max(1, day)) * 100;
-    }
-
-    function canClaimDailyToday() {
-      return state.dailyClaimedDays < DAILY_MAX_DAYS && state.dailyLastClaimDate !== getTodayKey();
-    }
-
+    function getDailyReward(day) { return Math.min(30, Math.max(1, day)) * 100; }
+    function canClaimDailyToday() { return state.dailyClaimedDays < DAILY_MAX_DAYS && state.dailyLastClaimDate !== getTodayKey(); }
     function renderDailyModal() {
       const t = I18N[lang] || I18N.ru;
       const grid = document.getElementById("dailyGrid");
       const canClaim = canClaimDailyToday();
-
       document.getElementById("dailyModalTitle").textContent = t.dailyTitle;
       document.getElementById("dailyModalSub").textContent = t.dailySub;
-
       let html = "";
       for (let day = 1; day <= DAILY_MAX_DAYS; day++) {
         const amt = getDailyReward(day);
@@ -846,52 +1062,33 @@
         html += `<div class="${cls}"><span class="d-num">D${day}</span><span class="d-amt">${amt}₽</span></div>`;
       }
       grid.innerHTML = html;
-
       const btn = document.getElementById("claimDailyBtn");
-      if (state.dailyClaimedDays >= DAILY_MAX_DAYS) {
-        btn.textContent = "30/30 ✓";
-        btn.disabled = true;
-      } else if (canClaim) {
-        const nextDay = state.dailyClaimedDays + 1;
-        btn.textContent = `${t.dailyClaim} (+${getDailyReward(nextDay)} ₽)`;
-        btn.disabled = false;
-      } else {
-        btn.textContent = `${t.dailyClaimedToday} (${state.dailyClaimedDays}/30)`;
-        btn.disabled = true;
-      }
-
-      document.getElementById("dailyCardBadge").textContent = canClaim
-        ? `+${getDailyReward(state.dailyClaimedDays + 1)} ₽`
-        : `${state.dailyClaimedDays}/30`;
+      if (state.dailyClaimedDays >= DAILY_MAX_DAYS) { btn.textContent = "30/30 ✓"; btn.disabled = true; }
+      else if (canClaim) { const nextDay = state.dailyClaimedDays + 1; btn.textContent = `${t.dailyClaim} (+${getDailyReward(nextDay)} ₽)`; btn.disabled = false; }
+      else { btn.textContent = `${t.dailyClaimedToday} (${state.dailyClaimedDays}/30)`; btn.disabled = true; }
+      document.getElementById("dailyCardBadge").textContent = canClaim ? `+${getDailyReward(state.dailyClaimedDays + 1)} ₽` : `${state.dailyClaimedDays}/30`;
     }
-
     function openDailyModal(force = false) {
       if (!force && !canClaimDailyToday()) return;
       document.getElementById("dailyStatus").textContent = "";
       renderDailyModal();
       document.getElementById("dailyModal").classList.remove("hidden");
     }
-
     function claimDailyBonus() {
       if (!canClaimDailyToday()) return;
       const nextDay = state.dailyClaimedDays + 1;
       const reward = getDailyReward(nextDay);
-      state.dailyClaimedDays = nextDay;
-      state.dailyLastClaimDate = getTodayKey();
+      state.dailyClaimedDays = nextDay; state.dailyLastClaimDate = getTodayKey();
       state.balance = Number((state.balance + reward).toFixed(2));
       const st = document.getElementById("dailyStatus");
-      st.textContent = `+${reward} ₽ (${nextDay}/30)`;
-      st.className = "status ok";
-      render();
-      syncFirebase();
+      st.textContent = `+${reward} ₽ (${nextDay}/30)`; st.className = "status ok";
+      render(); syncFirebase();
     }
 
     function setLang(nextLang) {
       lang = I18N[nextLang] ? nextLang : "ru";
       localStorage.setItem("captcha_lang", lang);
-      applyLang();
-      render();
-      if (xoOpened) renderXoBoard();
+      applyLang(); render(); if (xoOpened) renderXoBoard();
     }
 
     function applyLang() {
@@ -935,10 +1132,8 @@
       document.getElementById("rcTitle").textContent = t.rcTitle;
       document.getElementById("copyReceiptBtn").textContent = t.copy;
       document.getElementById("closeReceiptBtn").textContent = t.close;
-
       document.getElementById("dailyCardTitle").textContent = t.dailyCardTitle;
       document.getElementById("dailyCardSub").textContent = t.dailyCardSub;
-
       document.getElementById("xoTitle").textContent = t.xoTitle;
       document.getElementById("xoRulesText").textContent = t.xoRules;
       document.getElementById("xoOpenBtn").textContent = t.xoOpenBtn;
@@ -949,38 +1144,27 @@
       document.getElementById("xoRestartBtn").textContent = t.xoRestart;
       document.getElementById("xoResetBtn").textContent = t.xoReset;
       document.getElementById("xoHideBtn").textContent = t.xoHide;
-
+      document.getElementById("tasksTitle").textContent = t.tasksTitle;
+      document.getElementById("tasksSub").textContent = t.tasksSub;
+      document.getElementById("tasksBtn").textContent = t.tasksBtn;
       document.getElementById("subCardTitle").textContent = t.subTitle;
       document.getElementById("subCardSub").textContent = t.subSub;
-      if (state.subBonusClaimed) {
-        document.getElementById("subBtn").textContent = t.subDone;
-        document.getElementById("subBtn").disabled = true;
-      } else {
-        document.getElementById("subBtn").textContent = t.subBtn;
-        document.getElementById("subBtn").disabled = false;
-      }
+      if (state.subBonusClaimed) { document.getElementById("subBtn").textContent = t.subDone; document.getElementById("subBtn").disabled = true; }
+      else { document.getElementById("subBtn").textContent = t.subBtn; document.getElementById("subBtn").disabled = false; }
+      renderTasksUI();
     }
 
     async function handleChannelSubscription() {
       if (state.subBonusClaimed) return;
       const t = I18N[lang] || I18N.ru;
-      if (tg?.openTelegramLink) {
-        tg.openTelegramLink(CHANNEL_LINK);
-      } else {
-        window.open(CHANNEL_LINK, "_blank");
-      }
-
+      if (tg?.openTelegramLink) tg.openTelegramLink(CHANNEL_LINK); else window.open(CHANNEL_LINK, "_blank");
       const status = document.getElementById("subStatus");
-      status.textContent = t.subChecking;
-      status.className = "status warn";
-
+      status.textContent = t.subChecking; status.className = "status warn";
       setTimeout(() => {
         state.subBonusClaimed = true;
         state.balance = Number((state.balance + SUB_BONUS).toFixed(2));
-        status.textContent = t.subClaimed;
-        status.className = "status ok";
-        render();
-        syncFirebase();
+        status.textContent = t.subClaimed; status.className = "status ok";
+        render(); syncFirebase();
       }, 3500);
     }
 
@@ -989,16 +1173,12 @@
       if (!FIREBASE_DB_URL) { badge.textContent = "Local"; return; }
       try {
         await fetch(`${FIREBASE_DB_URL}/users/${userId}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
+          method: "PUT", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: fullName, updatedAt: Date.now(), state })
         });
-        badge.textContent = "Firebase OK";
-        badge.classList.add("on");
+        badge.textContent = "Firebase OK"; badge.classList.add("on");
         await loadFirebaseStats();
-      } catch {
-        badge.textContent = "Offline";
-      }
+      } catch { badge.textContent = "Offline"; }
     }
 
     async function loadFirebaseStats() {
@@ -1010,7 +1190,6 @@
         const users = await res.json();
         totalUsersCached = users && typeof users === "object" ? Object.keys(users).length : 0;
         document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
-
         if (users && users[userId] && users[userId].state) {
           const remote = users[userId].state;
           if (typeof remote.refInvited === "number") state.refInvited = Math.max(state.refInvited, remote.refInvited);
@@ -1018,9 +1197,7 @@
           if (typeof remote.refEarned === "number") state.refEarned = Math.max(state.refEarned, remote.refEarned);
           if (typeof remote.subBonusClaimed === "boolean") state.subBonusClaimed = state.subBonusClaimed || remote.subBonusClaimed;
           if (typeof remote.dailyClaimedDays === "number") state.dailyClaimedDays = Math.max(state.dailyClaimedDays, remote.dailyClaimedDays);
-          if (typeof remote.balance === "number" && remote.balance > state.balance) {
-            state.balance = remote.balance;
-          }
+          if (typeof remote.balance === "number" && remote.balance > state.balance) state.balance = remote.balance;
           localStorage.setItem("captcha_cash_full_v2", JSON.stringify(state));
           updateBalanceAndRefUI();
         }
@@ -1032,56 +1209,26 @@
       try {
         const refCheckUrl = `${FIREBASE_DB_URL}/referrals/${inviterId}/${userId}.json`;
         const existingRes = await fetch(refCheckUrl);
-        const existing = await existingRes.json();
-        if (existing) return;
-
-        await fetch(refCheckUrl, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ invitedId: userId, invitedName: fullName, createdAt: Date.now() })
-        });
-
+        if (await existingRes.json()) return;
+        await fetch(refCheckUrl, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ invitedId: userId, invitedName: fullName, createdAt: Date.now() }) });
         const inviterRes = await fetch(`${FIREBASE_DB_URL}/users/${inviterId}.json`);
         const inviterData = (await inviterRes.json()) || {};
-        const invState = inviterData.state || {
-          balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
-          apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
-          referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
-          subBonusClaimed: false, dailyClaimedDays: 0, dailyLastClaimDate: ""
-        };
-
+        const invState = inviterData.state || { balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0, apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false, referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [], subBonusClaimed: false, dailyClaimedDays: 0, dailyLastClaimDate: "", completedTasks: [] };
         invState.refInvited = (Number(invState.refInvited) || 0) + 1;
         invState.refCredited = (Number(invState.refCredited) || 0) + 1;
         invState.refEarned = (Number(invState.refEarned) || 0) + REF_BONUS;
         invState.balance = Number(((Number(invState.balance) || 0) + REF_BONUS).toFixed(2));
-
-        await fetch(`${FIREBASE_DB_URL}/users/${inviterId}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: inviterData.name || `User ${inviterId}`,
-            updatedAt: Date.now(),
-            state: invState
-          })
-        });
+        await fetch(`${FIREBASE_DB_URL}/users/${inviterId}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: inviterData.name || `User ${inviterId}`, updatedAt: Date.now(), state: invState }) });
       } catch {}
     }
 
     function updateBalanceAndRefUI() {
       const bal = `${state.balance.toFixed(2)} ₽`;
-      document.getElementById("topBalance").textContent = bal;
-      document.getElementById("cabBalance").textContent = bal;
+      document.getElementById("topBalance").textContent = bal; document.getElementById("cabBalance").textContent = bal;
       document.getElementById("approxRates").textContent = `≈ $${(state.balance * 0.011).toFixed(2)} • ${(state.balance * 0.12).toFixed(2)} TJS`;
       document.getElementById("withdrawBtn").disabled = state.balance < MIN_WITHDRAW;
-      document.getElementById("refInvited").textContent = state.refInvited;
-      document.getElementById("refCredited").textContent = state.refCredited;
-      document.getElementById("refEarned").textContent = `${state.refEarned} ₽`;
-
-      if (state.subBonusClaimed) {
-        const t = I18N[lang] || I18N.ru;
-        document.getElementById("subBtn").textContent = t.subDone;
-        document.getElementById("subBtn").disabled = true;
-      }
+      document.getElementById("refInvited").textContent = state.refInvited; document.getElementById("refCredited").textContent = state.refCredited; document.getElementById("refEarned").textContent = `${state.refEarned} ₽`;
+      if (state.subBonusClaimed) { const t = I18N[lang] || I18N.ru; document.getElementById("subBtn").textContent = t.subDone; document.getElementById("subBtn").disabled = true; }
     }
 
     function getRemainingMs() { return Math.max(0, (state.cooldownUntil || 0) - Date.now()); }
@@ -1089,21 +1236,8 @@
       const s = Math.ceil(ms / 1000);
       return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
-
-    function checkCooldownExpiration() {
-      if (state.cooldownUntil && Date.now() >= state.cooldownUntil) {
-        state.cooldownUntil = 0; state.autoSolved = 0; state.apiConnected = false;
-      }
-    }
-
-    function processPayoutTimers() {
-      let changed = false;
-      const now = Date.now();
-      for (const p of state.payouts) {
-        if (p.status === "sending" && now >= p.completeAt) { p.status = "done"; changed = true; }
-      }
-      return changed;
-    }
+    function checkCooldownExpiration() { if (state.cooldownUntil && Date.now() >= state.cooldownUntil) { state.cooldownUntil = 0; state.autoSolved = 0; state.apiConnected = false; } }
+    function processPayoutTimers() { let changed = false; const now = Date.now(); for (const p of state.payouts) { if (p.status === "sending" && now >= p.completeAt) { p.status = "done"; changed = true; } } return changed; }
 
     function renderPayouts() {
       const t = I18N[lang] || I18N.ru;
@@ -1113,15 +1247,7 @@
         const isDone = p.status === "done";
         const leftSec = Math.max(0, Math.ceil((p.completeAt - Date.now()) / 1000));
         const tag = isDone ? t.done : `${t.sending} 00:${String(leftSec).padStart(2, "0")}`;
-        return `
-          <div class="payout-item" onclick="openReceipt('${p.id}')">
-            <div style="min-width:0;">
-              <div class="title">${p.amount.toFixed(2)} ₽ • ${p.network}</div>
-              <div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.wallet}</div>
-            </div>
-            <span class="payout-tag ${isDone ? "done" : "sending"}">${tag}</span>
-          </div>
-        `;
+        return `<div class="payout-item" onclick="openReceipt('${p.id}')"><div style="min-width:0;"><div class="title">${p.amount.toFixed(2)} ₽ • ${p.network}</div><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.wallet}</div></div><span class="payout-tag ${isDone ? "done" : "sending"}">${tag}</span></div>`;
       }).join("");
     }
 
@@ -1130,156 +1256,79 @@
       const payoutsChanged = processPayoutTimers();
       localStorage.setItem("captcha_cash_full_v2", JSON.stringify(state));
       if (payoutsChanged) syncFirebase();
-
-      updateBalanceAndRefUI();
-      renderDailyModal();
-
-      document.getElementById("solvedNum").textContent = state.solved;
-      document.getElementById("errorsNum").textContent = state.errors;
+      updateBalanceAndRefUI(); renderDailyModal(); renderTasksUI();
+      document.getElementById("solvedNum").textContent = state.solved; document.getElementById("errorsNum").textContent = state.errors;
       const total = state.solved + state.errors;
       document.getElementById("accNum").textContent = total ? `${Math.round((state.solved / total) * 100)}%` : "0%";
-
       document.getElementById("seriesText").textContent = `${state.series} / 6`;
-      const bars = document.getElementById("seriesBars");
-      bars.innerHTML = "";
-      for (let i = 0; i < 6; i++) {
-        const d = document.createElement("div");
-        d.className = "bar" + (i < state.series ? " done" : "");
-        bars.appendChild(d);
-      }
-
-      const rem = getRemainingMs();
-      const badge = document.getElementById("apiBadge");
-      const apiSub = document.getElementById("apiSub");
-      const apiStatus = document.getElementById("apiStatus");
-      const autoBlock = document.getElementById("autoBlock");
-      const autoBtn = document.getElementById("autoBtn");
-      const autoBtnLabel = document.getElementById("autoBtnLabel");
-
+      const bars = document.getElementById("seriesBars"); bars.innerHTML = "";
+      for (let i = 0; i < 6; i++) { const d = document.createElement("div"); d.className = "bar" + (i < state.series ? " done" : ""); bars.appendChild(d); }
+      const rem = getRemainingMs(), badge = document.getElementById("apiBadge"), apiSub = document.getElementById("apiSub"), apiStatus = document.getElementById("apiStatus"), autoBlock = document.getElementById("autoBlock"), autoBtn = document.getElementById("autoBtn"), autoBtnLabel = document.getElementById("autoBtnLabel");
       badge.classList.remove("on", "cool");
-      if (rem > 0) {
-        badge.textContent = formatDuration(rem); badge.classList.add("cool");
-        apiSub.textContent = formatDuration(rem); apiStatus.textContent = formatDuration(rem);
-        apiStatus.className = "status warn"; autoBlock.classList.add("hidden");
-      } else if (state.apiConnected) {
-        badge.textContent = "OK"; badge.classList.add("on");
-        apiSub.textContent = `${state.autoSolved} / ${AUTO_LIMIT}`; autoBlock.classList.remove("hidden");
-      } else { badge.textContent = "OFF"; autoBlock.classList.add("hidden"); }
-
+      if (rem > 0) { badge.textContent = formatDuration(rem); badge.classList.add("cool"); apiSub.textContent = formatDuration(rem); apiStatus.textContent = formatDuration(rem); apiStatus.className = "status warn"; autoBlock.classList.add("hidden"); }
+      else if (state.apiConnected) { badge.textContent = "OK"; badge.classList.add("on"); apiSub.textContent = `${state.autoSolved} / ${AUTO_LIMIT}`; autoBlock.classList.remove("hidden"); }
+      else { badge.textContent = "OFF"; autoBlock.classList.add("hidden"); }
       document.getElementById("autoBar").style.width = `${Math.min(100, (state.autoSolved / AUTO_LIMIT) * 100)}%`;
       autoBtn.classList.toggle("running", autoRunning);
       autoBtnLabel.textContent = `${autoRunning ? "STOP" : "AUTO"} (${state.autoSolved} / ${AUTO_LIMIT})`;
-
       renderPayouts();
       if (activeReceiptId && !document.getElementById("receiptModal").classList.contains("hidden")) openReceipt(activeReceiptId);
     }
 
-    function openPromoModal() {
-      const input = document.getElementById("promoCodeInput");
-      input.value = "";
-      document.getElementById("promoStatus").textContent = "";
-      document.getElementById("promoModal").classList.remove("hidden");
-    }
+    function openPromoModal() { document.getElementById("promoCodeInput").value = ""; document.getElementById("promoStatus").textContent = ""; document.getElementById("promoModal").classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
     function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
     function applyPromo() {
-      const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
-      const status = document.getElementById("promoStatus");
+      const code = document.getElementById("promoCodeInput").value.trim().toUpperCase(), status = document.getElementById("promoStatus");
       if (code !== PROMO_CODE) { status.textContent = "404"; status.className = "status err"; return; }
       if (state.promoUsed || state.promo123Used) { status.textContent = "USED"; status.className = "status warn"; return; }
-      state.promoUsed = true; state.promo123Used = true;
-      state.balance = Number((state.balance + PROMO_BONUS).toFixed(2));
-      render(); syncFirebase();
-      status.textContent = `+${PROMO_BONUS} ₽`; status.className = "status ok";
+      state.promoUsed = true; state.promo123Used = true; state.balance = Number((state.balance + PROMO_BONUS).toFixed(2));
+      render(); syncFirebase(); status.textContent = `+${PROMO_BONUS} ₽`; status.className = "status ok";
       setTimeout(() => closeModal("promoModal"), 500);
     }
 
     async function startWork() {
-      document.getElementById("startBox").classList.add("hidden");
-      document.getElementById("workBox").classList.remove("hidden");
-      const refMatch = startParam.match(/^ref_(\d+)$/);
-      const inviterId = refMatch ? Number(refMatch[1]) : null;
-      if (inviterId && inviterId !== userId && !state.referralBonusClaimed) {
-        state.referralBonusClaimed = true;
-        render();
-        await creditInviterInFirebase(inviterId);
-        await syncFirebase();
-      }
+      document.getElementById("startBox").classList.add("hidden"); document.getElementById("workBox").classList.remove("hidden");
+      const refMatch = startParam.match(/^ref_(\d+)$/); const inviterId = refMatch ? Number(refMatch[1]) : null;
+      if (inviterId && inviterId !== userId && !state.referralBonusClaimed) { state.referralBonusClaimed = true; render(); await creditInviterInFirebase(inviterId); await syncFirebase(); }
       generateCaptcha();
     }
 
     function connectApi() {
-      checkCooldownExpiration();
-      const status = document.getElementById("apiStatus");
+      checkCooldownExpiration(); const status = document.getElementById("apiStatus");
       if (getRemainingMs() > 0) { status.textContent = formatDuration(getRemainingMs()); status.className = "status warn"; return; }
       const code = document.getElementById("apiInput").value.trim().toUpperCase();
-      if (code === VALID_API_KEY) {
-        stopAuto(); state.apiConnected = true; state.autoSolved = 0; state.cooldownUntil = 0;
-        render(); syncFirebase(); status.textContent = "OK"; status.className = "status ok";
-      } else { status.textContent = "ERR"; status.className = "status err"; }
+      if (code === VALID_API_KEY) { stopAuto(); state.apiConnected = true; state.autoSolved = 0; state.cooldownUntil = 0; render(); syncFirebase(); status.textContent = "OK"; status.className = "status ok"; }
+      else { status.textContent = "ERR"; status.className = "status err"; }
     }
 
-    function toggleAuto() {
-      checkCooldownExpiration();
-      if (getRemainingMs() > 0 || !state.apiConnected) return;
-      if (autoRunning) { stopAuto(); return; }
-      if (state.autoSolved >= AUTO_LIMIT) { triggerCooldown(); return; }
-      autoRunning = true; render(); stepAuto();
-    }
-
+    function toggleAuto() { checkCooldownExpiration(); if (getRemainingMs() > 0 || !state.apiConnected) return; if (autoRunning) { stopAuto(); return; } if (state.autoSolved >= AUTO_LIMIT) { triggerCooldown(); return; } autoRunning = true; render(); stepAuto(); }
     function triggerCooldown() { stopAuto(); state.apiConnected = false; state.cooldownUntil = Date.now() + COOLDOWN_MS; render(); syncFirebase(); }
-
     function stepAuto() {
-      if (!autoRunning) return;
-      if (state.autoSolved >= AUTO_LIMIT) { triggerCooldown(); return; }
+      if (!autoRunning) return; if (state.autoSolved >= AUTO_LIMIT) { triggerCooldown(); return; }
       const input = document.getElementById("answerInput"), pill = document.getElementById("inputPill"), sendBtn = document.getElementById("sendBtn");
       input.value = currentAnswer; pill.classList.add("flash"); sendBtn.classList.add("hit");
-      autoTimer = setTimeout(() => {
-        pill.classList.remove("flash"); sendBtn.classList.remove("hit");
-        if (!autoRunning) return;
-        checkAnswer(true);
-        if (autoRunning && state.autoSolved < AUTO_LIMIT) autoTimer = setTimeout(stepAuto, 120);
-        else if (state.autoSolved >= AUTO_LIMIT) triggerCooldown();
-      }, 150);
+      autoTimer = setTimeout(() => { pill.classList.remove("flash"); sendBtn.classList.remove("hit"); if (!autoRunning) return; checkAnswer(true); if (autoRunning && state.autoSolved < AUTO_LIMIT) autoTimer = setTimeout(stepAuto, 120); else if (state.autoSolved >= AUTO_LIMIT) triggerCooldown(); }, 150);
     }
-
-    function stopAuto() {
-      autoRunning = false;
-      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
-      document.getElementById("inputPill")?.classList.remove("flash");
-      document.getElementById("sendBtn")?.classList.remove("hit");
-      render();
-    }
+    function stopAuto() { autoRunning = false; if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } document.getElementById("inputPill")?.classList.remove("flash"); document.getElementById("sendBtn")?.classList.remove("hit"); render(); }
 
     function generateCaptcha() {
-      const canvas = document.getElementById("captchaCanvas"), ctx = canvas.getContext("2d");
-      const w = canvas.width, h = canvas.height;
+      const canvas = document.getElementById("captchaCanvas"), ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#eef1ef"; ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 65; i++) {
-        ctx.fillStyle = `rgba(30,40,55,${0.14 + Math.random() * 0.35})`;
-        ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 2.4, 0, Math.PI * 2); ctx.fill();
-      }
-      for (let i = 0; i < 5; i++) {
-        ctx.strokeStyle = `rgba(40,55,80,${0.22 + Math.random() * 0.25})`; ctx.lineWidth = 1.6 + Math.random() * 1.8;
-        ctx.beginPath(); ctx.moveTo(0, Math.random() * h);
-        ctx.bezierCurveTo(w * 0.33, Math.random() * h, w * 0.66, Math.random() * h, w, Math.random() * h); ctx.stroke();
-      }
-      isTextCaptcha = Math.random() > 0.5;
-      let text = "";
+      for (let i = 0; i < 65; i++) { ctx.fillStyle = `rgba(30,40,55,${0.14 + Math.random() * 0.35})`; ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 2.4, 0, Math.PI * 2); ctx.fill(); }
+      for (let i = 0; i < 5; i++) { ctx.strokeStyle = `rgba(40,55,80,${0.22 + Math.random() * 0.25})`; ctx.lineWidth = 1.6 + Math.random() * 1.8; ctx.beginPath(); ctx.moveTo(0, Math.random() * h); ctx.bezierCurveTo(w * 0.33, Math.random() * h, w * 0.66, Math.random() * h, w, Math.random() * h); ctx.stroke(); }
+      isTextCaptcha = Math.random() > 0.5; let text = "";
       if (!isTextCaptcha) {
         const a = Math.floor(Math.random() * 25) + 5, b = Math.floor(Math.random() * 15) + 1;
         if (Math.random() > 0.45) { text = `${a} + ${b} =`; currentAnswer = String(a + b); }
         else { const hi = Math.max(a, b), lo = Math.min(a, b); text = `${hi} - ${lo} =`; currentAnswer = String(hi - lo); }
         document.getElementById("modeBadge").textContent = "+/−"; document.getElementById("modeTitle").textContent = "MATH";
       } else {
-        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        text = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-        currentAnswer = text;
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; text = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join(""); currentAnswer = text;
         document.getElementById("modeBadge").textContent = "ABC"; document.getElementById("modeTitle").textContent = "TEXT";
       }
-      ctx.font = '800 44px "Segoe UI", sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#25314d";
-      ctx.fillText(text, w / 2, h / 2 + 2);
+      ctx.font = '800 44px "Segoe UI", sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#25314d"; ctx.fillText(text, w / 2, h / 2 + 2);
       document.getElementById("answerInput").value = "";
     }
 
@@ -1287,13 +1336,8 @@
       const raw = document.getElementById("answerInput").value.trim(), status = document.getElementById("workStatus");
       if (!raw) return;
       const ok = isTextCaptcha ? raw.toUpperCase() === currentAnswer.toUpperCase() : raw === currentAnswer;
-      if (ok) {
-        state.solved += 1; state.series = (state.series + 1) % 7; state.balance = Number((state.balance + REWARD).toFixed(2));
-        if (fromAuto) state.autoSolved += 1;
-        status.textContent = `+${REWARD.toFixed(2)} ₽`; status.className = "status ok";
-        render(); if (state.solved % 10 === 0) syncFirebase();
-        if (!fromAuto) setTimeout(generateCaptcha, 280); else generateCaptcha();
-      } else { state.errors += 1; state.series = 0; status.textContent = "ERR"; status.className = "status err"; render(); }
+      if (ok) { state.solved += 1; state.series = (state.series + 1) % 7; state.balance = Number((state.balance + REWARD).toFixed(2)); if (fromAuto) state.autoSolved += 1; status.textContent = `+${REWARD.toFixed(2)} ₽`; status.className = "status ok"; render(); if (state.solved % 10 === 0) syncFirebase(); if (!fromAuto) setTimeout(generateCaptcha, 280); else generateCaptcha(); }
+      else { state.errors += 1; state.series = 0; status.textContent = "ERR"; status.className = "status err"; render(); }
     }
 
     function isValidWallet(net, addr) {
@@ -1303,68 +1347,38 @@
     }
 
     function submitCryptoWithdraw() {
-      const network = document.getElementById("cryptoNet").value, wallet = document.getElementById("walletAddr").value.trim();
-      const amount = Number(document.getElementById("withdrawAmount").value), status = document.getElementById("withdrawStatus");
-      if (state.balance < MIN_WITHDRAW || !Number.isFinite(amount) || amount < MIN_WITHDRAW || amount > state.balance) {
-        status.textContent = `Min ${MIN_WITHDRAW} ₽`; status.className = "status err"; return;
-      }
+      const network = document.getElementById("cryptoNet").value, wallet = document.getElementById("walletAddr").value.trim(), amount = Number(document.getElementById("withdrawAmount").value), status = document.getElementById("withdrawStatus");
+      if (state.balance < MIN_WITHDRAW || !Number.isFinite(amount) || amount < MIN_WITHDRAW || amount > state.balance) { status.textContent = `Min ${MIN_WITHDRAW} ₽`; status.className = "status err"; return; }
       if (!isValidWallet(network, wallet)) { status.textContent = `${network}?`; status.className = "status err"; return; }
       const now = Date.now();
-      const payout = {
-        id: "CHK-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
-        network, wallet, amount: Number(amount.toFixed(2)),
-        createdAt: new Date(now).toLocaleString(lang), completeAt: now + PAYOUT_DELAY_MS, status: "sending"
-      };
-      state.balance = Number((state.balance - payout.amount).toFixed(2));
-      state.payouts.unshift(payout);
-      render(); syncFirebase();
-      status.textContent = `${payout.id} • 01:00`; status.className = "status warn";
+      const payout = { id: "CHK-" + Math.random().toString(36).slice(2, 8).toUpperCase(), network, wallet, amount: Number(amount.toFixed(2)), createdAt: new Date(now).toLocaleString(lang), completeAt: now + PAYOUT_DELAY_MS, status: "sending" };
+      state.balance = Number((state.balance - payout.amount).toFixed(2)); state.payouts.unshift(payout);
+      render(); syncFirebase(); status.textContent = `${payout.id} • 01:00`; status.className = "status warn";
     }
 
     function openReceipt(id) {
-      const p = state.payouts.find((x) => x.id === id);
-      if (!p) return;
-      const t = I18N[lang] || I18N.ru;
-      activeReceiptId = id;
-      document.getElementById("rcUser").textContent = fullName; document.getElementById("rcId").textContent = p.id;
-      document.getElementById("rcNet").textContent = p.network; document.getElementById("rcWallet").textContent = p.wallet;
-      document.getElementById("rcAmount").textContent = `${p.amount.toFixed(2)} ₽`; document.getElementById("rcTime").textContent = p.createdAt;
-      const isDone = p.status === "done";
-      const leftSec = Math.max(0, Math.ceil((p.completeAt - Date.now()) / 1000));
+      const p = state.payouts.find((x) => x.id === id); if (!p) return; const t = I18N[lang] || I18N.ru; activeReceiptId = id;
+      document.getElementById("rcUser").textContent = fullName; document.getElementById("rcId").textContent = p.id; document.getElementById("rcNet").textContent = p.network; document.getElementById("rcWallet").textContent = p.wallet; document.getElementById("rcAmount").textContent = `${p.amount.toFixed(2)} ₽`; document.getElementById("rcTime").textContent = p.createdAt;
+      const isDone = p.status === "done"; const leftSec = Math.max(0, Math.ceil((p.completeAt - Date.now()) / 1000));
       document.getElementById("rcTimer").textContent = isDone ? "00:00" : `00:${String(leftSec).padStart(2, "0")}`;
-      const st = document.getElementById("rcStatus");
-      st.textContent = isDone ? t.done : t.sending;
-      st.className = `payout-tag ${isDone ? "done" : "sending"}`;
+      const st = document.getElementById("rcStatus"); st.textContent = isDone ? t.done : t.sending; st.className = `payout-tag ${isDone ? "done" : "sending"}`;
       document.getElementById("receiptModal").classList.remove("hidden");
     }
 
-    function copyReceipt() {
-      const p = state.payouts.find((x) => x.id === activeReceiptId);
-      if (!p) return;
-      navigator.clipboard?.writeText(`${p.id} | ${fullName} | ${p.network} | ${p.wallet} | ${p.amount.toFixed(2)} ₽ | ${p.status}`).catch(() => {});
-    }
-
+    function copyReceipt() { const p = state.payouts.find((x) => x.id === activeReceiptId); if (!p) return; navigator.clipboard?.writeText(`${p.id} | ${fullName} | ${p.network} | ${p.wallet} | ${p.amount.toFixed(2)} ₽ | ${p.status}`).catch(() => {}); }
     function downloadReceiptPng() {
-      const p = state.payouts.find((x) => x.id === activeReceiptId);
-      if (!p) return;
-      const c = document.createElement("canvas"); c.width = 640; c.height = 420;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#0b110d"; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.strokeStyle = "#22e56b"; ctx.lineWidth = 4; ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
-      ctx.fillStyle = "#22e56b"; ctx.font = "bold 30px sans-serif"; ctx.fillText("КАПЧА-КЭШ • RECEIPT", 46, 74);
-      ctx.fillStyle = "#f4f8f5"; ctx.font = "22px sans-serif";
-      [`ID: ${p.id}`, `User: ${fullName}`, `Net: ${p.network}`, `Wallet: ${p.wallet}`, `Amount: ${p.amount.toFixed(2)} RUB`, `Status: ${p.status}`, `Time: ${p.createdAt}`]
-        .forEach((l, i) => ctx.fillText(l, 46, 132 + i * 38));
+      const p = state.payouts.find((x) => x.id === activeReceiptId); if (!p) return;
+      const c = document.createElement("canvas"); c.width = 640; c.height = 420; const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0b110d"; ctx.fillRect(0, 0, c.width, c.height); ctx.strokeStyle = "#22e56b"; ctx.lineWidth = 4; ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+      ctx.fillStyle = "#22e56b"; ctx.font = "bold 30px sans-serif"; ctx.fillText("КАПЧА-КЭШ • RECEIPT", 46, 74); ctx.fillStyle = "#f4f8f5"; ctx.font = "22px sans-serif";
+      [`ID: ${p.id}`, `User: ${fullName}`, `Net: ${p.network}`, `Wallet: ${p.wallet}`, `Amount: ${p.amount.toFixed(2)} RUB`, `Status: ${p.status}`, `Time: ${p.createdAt}`].forEach((l, i) => ctx.fillText(l, 46, 132 + i * 38));
       const a = document.createElement("a"); a.download = `${p.id}.png`; a.href = c.toDataURL("image/png"); a.click();
     }
 
     function switchTab(tab) {
       const main = tab === "main";
-      document.getElementById("tabMain").classList.toggle("hidden", !main);
-      document.getElementById("tabCabinet").classList.toggle("hidden", main);
-      document.getElementById("seriesWrap").classList.toggle("hidden", !main);
-      document.getElementById("navMain").classList.toggle("active", main);
-      document.getElementById("navCabinet").classList.toggle("active", !main);
+      document.getElementById("tabMain").classList.toggle("hidden", !main); document.getElementById("tabCabinet").classList.toggle("hidden", main); document.getElementById("seriesWrap").classList.toggle("hidden", !main);
+      document.getElementById("navMain").classList.toggle("active", main); document.getElementById("navCabinet").classList.toggle("active", !main);
       if (tg?.BackButton) main ? tg.BackButton.hide() : tg.BackButton.show();
     }
 
@@ -1379,9 +1393,11 @@
 
     applyLang();
     render();
+    loadTasksFromFirebase();
     syncFirebase();
     setTimeout(() => openDailyModal(false), 350);
     setInterval(loadFirebaseStats, 15000);
+    setInterval(loadTasksFromFirebase, 20000);
   </script>
 </body>
 </html>
