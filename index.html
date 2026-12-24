@@ -290,8 +290,8 @@
           <div class="row-left">
             <div class="icon-box">🎁</div>
             <div>
-              <div class="title" id="dailyCardTitle">Бонуси ҳаррӯза (30 рӯз)</div>
-              <div class="sub" id="dailyCardSub">Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽</div>
+              <div class="title" id="dailyCardTitle">Ежедневный бонус (30 дней)</div>
+              <div class="sub" id="dailyCardSub">День 1: 100 ₽ → День 30: 3000 ₽</div>
             </div>
           </div>
           <span class="badge" id="dailyCardBadge">100 ₽</span>
@@ -326,7 +326,7 @@
           <span class="badge" style="background: rgba(34, 229, 107, 0.25); color: #fff; font-size: 12px;">+500 ₽</span>
         </div>
         <button class="btn btn-primary" id="subBtn" onclick="handleChannelSubscription()">
-          Ба канали мо обуна шавед ва 500₽ бонус гиред
+          Подписаться на канал и получить 500 ₽
         </button>
         <div class="status" id="subStatus" style="text-align: center;"></div>
       </div>
@@ -337,25 +337,34 @@
           <div class="row-left">
             <div class="icon-box" style="font-weight:900;font-size:14px;">Х/О</div>
             <div>
-              <div class="title" id="xoTitle">Х / О — Бозӣ бо компютер</div>
-              <div class="sub" id="xoStatus">Навбати шумо · Шумо бо Х бозӣ мекунед</div>
+              <div class="title" id="xoTitle">Х / О — Игра с компьютером</div>
+              <div class="sub" id="xoRulesText">Победа: +30 ₽ • Поражение: -1 ₽</div>
             </div>
           </div>
-          <span class="badge" style="background: rgba(34, 229, 107, 0.22); color: #fff; font-size: 12px;">+1 ₽</span>
+          <span class="badge" style="background: rgba(34, 229, 107, 0.22); color: #fff; font-size: 12px;">+30 / -1 ₽</span>
         </div>
 
-        <div class="xo-board" id="xoBoard" aria-label="Майдони бозӣ"></div>
-
-        <div class="xo-scores">
-          <div class="xo-score-box"><b id="xoYouScore">0</b><span id="xoLblYou">ШУМО · Х</span></div>
-          <div class="xo-score-box"><b id="xoDrawScore">0</b><span id="xoLblDraw">МУСОВӢ</span></div>
-          <div class="xo-score-box"><b id="xoPcScore">0</b><span id="xoLblPc">КОМПЮТЕР · О</span></div>
+        <div id="xoLobby">
+          <button class="btn btn-primary" id="xoOpenBtn" onclick="xoOpenGame()">Начать игру</button>
         </div>
 
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="xoNewGame()">↻ Бозии нав</button>
-          <button class="btn btn-ghost" onclick="xoResetScores()">Аз нав ҳисоб</button>
+        <div id="xoStage" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="sub" id="xoStatus">Ваш ход · Вы играете за Х</div>
+          <div class="xo-board" id="xoBoard" aria-label="Board"></div>
+
+          <div class="xo-scores">
+            <div class="xo-score-box"><b id="xoYouScore">0</b><span id="xoLblYou">ВЫ · Х</span></div>
+            <div class="xo-score-box"><b id="xoDrawScore">0</b><span id="xoLblDraw">НИЧЬЯ</span></div>
+            <div class="xo-score-box"><b id="xoPcScore">0</b><span id="xoLblPc">ПК · О</span></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="xoRestartBtn" onclick="xoNewGame()">↻ Новая игра</button>
+            <button class="btn btn-ghost" id="xoResetBtn" onclick="xoResetScores()">Сброс счёта</button>
+          </div>
+          <button class="btn btn-ghost" id="xoHideBtn" onclick="xoHideGame()">Скрыть игру</button>
         </div>
+
         <div class="status" id="xoRewardStatus" style="text-align:center;"></div>
       </div>
     </div>
@@ -375,8 +384,8 @@
           </div>
         </div>
         <div class="row" style="margin-top:4px;">
-          <span class="sub" id="totalUsersLabel">Омори умумии бот:</span>
-          <span class="badge" id="totalUsersCount">0 корбар</span>
+          <span class="sub" id="totalUsersLabel">Всего пользователей:</span>
+          <span class="badge" id="totalUsersCount">0</span>
         </div>
       </div>
 
@@ -467,10 +476,10 @@
   <div id="dailyModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'dailyModal')">
     <div class="modal-card">
       <div class="row">
-        <div class="title" id="dailyModalTitle">🎁 Бонуси ҳаррӯза (30 рӯз)</div>
+        <div class="title" id="dailyModalTitle">🎁 Ежедневный бонус (30 дней)</div>
         <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('dailyModal')">✕</button>
       </div>
-      <div class="sub" id="dailyModalSub">Ҳар рӯз даро ва бонус гир: 100 ₽, 200 ₽, 300 ₽ … то 3000 ₽.</div>
+      <div class="sub" id="dailyModalSub">День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.</div>
       <div class="daily-grid" id="dailyGrid"></div>
       <button class="btn btn-primary" id="claimDailyBtn" onclick="claimDailyBonus()">Забрать бонус</button>
       <div class="status" id="dailyStatus" style="text-align:center;"></div>
@@ -530,7 +539,8 @@
     const COOLDOWN_MS = 3 * 60 * 60 * 1000;
     const PAYOUT_DELAY_MS = 60 * 1000;
     const REWARD = 0.02;
-    const XO_WIN_REWARD = 1;
+    const XO_WIN_REWARD = 30;
+    const XO_LOSE_PENALTY = 1;
     const REF_BONUS = 200;
     const SUB_BONUS = 500;
     const DAILY_MAX_DAYS = 30;
@@ -546,23 +556,34 @@
         reward: "НАГРАДА", answerPh: "Введите ответ", apiSub: "Подключи ключ в кабинете",
         profile: "ПРОФИЛЬ TELEGRAM", balance: "БАЛАНС", minW: "Минимум для вывода: <b>6900 ₽</b>",
         net: "Криптовалюта и сеть", wallet: "Адрес криптокошелька", amount: "Сумма вывода (₽)",
-        withdraw: "Вывести", history: "ИСТОРИЯ ВЫВОДОВ", ref: "ПРИГЛАСИ ДРУГА",
-        refSub: "Бонус +200 ₽ за приглашение друга.", invited: "приглашено", credited: "засчитано", earned: "бонусов",
-        apiDesc: "Авто-режим до 100 капч. Перезапуск через 3 часа.", rules: "ПРАВИЛА",
+        withdraw: "Вывести", history: "ИСТОРИЯ ВЫВОДОВ (НАЖМИ ДЛЯ ЧЕКА)", ref: "ПРИГЛАСИ ДРУГА",
+        refSub: "Если друг перейдёт по ссылке и нажмёт «Начать работу», начисляется бонус 200 ₽.",
+        invited: "приглашено", credited: "засчитано", earned: "бонусов",
+        apiDesc: "После подключения авто-режим выполняет до 100 капч. Через 3 часа снова включается.",
+        rules: "ПРАВИЛА И БЕЗОПАСНОСТЬ",
         solved: "решено", errors: "ошибок", acc: "точность", main: "Главная", cabinet: "Кабинет",
-        promoTitle: "Промокод", promoSub: "Введите код.", promoApply: "Активировать", rcTitle: "Чек",
+        promoTitle: "Промокод", promoSub: "Введите промокод.", promoApply: "Активировать", rcTitle: "Чек о выводе",
         copy: "Копировать", close: "Закрыть", done: "Выполнено", sending: "Отправляется",
-        rulesHtml: "• Минимум: 6900 ₽<br>• Проверка адреса кошелька<br>• Промокод IMV_CX7: +5340 ₽",
-        totalUsers: "Всего пользователей:",
+        rulesHtml: "• Минимум для вывода: 6900 ₽<br>• Проверка формата кошелька<br>• Промокод IMV_CX7: +5340 ₽ (1 раз)",
+        totalUsers: "Всего пользователей:", usersSuffix: "польз.",
         subTitle: "БОНУС ЗА ПОДПИСКУ", subSub: "Подпишитесь на официальный канал и заберите бонус",
-        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Получено +500 ₽",
+        subBtn: "Подписаться на канал и получить 500 ₽", subDone: "Получено +500 ₽",
+        subChecking: "Проверка подписки...", subClaimed: "Начислено +500 ₽!",
         dailyTitle: "🎁 Ежедневный бонус (30 дней)",
         dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
         dailyClaim: "Забрать бонус", dailyClaimedToday: "Сегодня уже получено",
         dailyCardTitle: "Ежедневный бонус (30 дней)",
-        xoTitle: "Х / О — Игра с компьютером", xoTurn: "Ваш ход · Вы играете за Х",
-        xoThink: "Компьютер думает...", xoWin: "Вы победили! +1 ₽", xoLose: "Компьютер победил.", xoDraw: "Ничья!",
-        xoYou: "ВЫ · Х", xoDrawLbl: "НИЧЬЯ", xoPc: "ПК · О"
+        dailyCardSub: "День 1: 100 ₽ → День 30: 3000 ₽",
+        xoTitle: "Х / О — Игра с компьютером",
+        xoRules: "Победа: +30 ₽ • Поражение: -1 ₽",
+        xoOpenBtn: "Начать игру",
+        xoTurn: "Ваш ход · Вы играете за Х",
+        xoThink: "Компьютер думает...",
+        xoWin: "Вы победили! +30 ₽",
+        xoLose: "Компьютер победил. -1 ₽",
+        xoDraw: "Ничья!",
+        xoYou: "ВЫ · Х", xoDrawLbl: "НИЧЬЯ", xoPc: "ПК · О",
+        xoRestart: "↻ Новая игра", xoReset: "Сброс счёта", xoHide: "Скрыть игру"
       },
       tj: {
         promo: "Промокод", series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
@@ -570,23 +591,34 @@
         reward: "МУКОФОТ", answerPh: "Ҷавобро ворид кун", apiSub: "Калидро дар кабинет пайваст кун",
         profile: "ПРОФИЛИ TELEGRAM", balance: "БАЛАНС", minW: "Ҳадди ақали баровард: <b>6900 ₽</b>",
         net: "Асъор ва шабака", wallet: "Суроғаи ҳамёни крипто", amount: "Маблағи баровард (₽)",
-        withdraw: "Вывести", history: "ТАЪРИХИ БАРОВАРД", ref: "ДӮСТРО ДАЪВАТ КУН",
-        refSub: "Бонуси +200 ₽ барои даъвати дӯст.", invited: "даъватшуда", credited: "тасдиқшуда", earned: "бонус",
-        apiDesc: "Авто-режим то 100 капча. Баъд аз 3 соат боз фаъол мешавад.", rules: "ҚОИДАҲО",
+        withdraw: "Вывести", history: "ТАЪРИХИ БАРОВАРД (БАРОИ ЧЕК ЗЕР КУН)", ref: "ДӮСТРО ДАЪВАТ КУН",
+        refSub: "Агар дӯст бо ссылка дарояд ва «Начать работу» пахш кунад, +200 ₽ бонус мешавад.",
+        invited: "даъватшуда", credited: "тасдиқшуда", earned: "бонус",
+        apiDesc: "Пас аз пайвастшавӣ авто-режим то 100 капча мекунад. Баъд аз 3 соат боз фаъол мешавад.",
+        rules: "ҚОИДАҲО ВА АМНИЯТ",
         solved: "ҳалшуда", errors: "хато", acc: "дақиқӣ", main: "Асосӣ", cabinet: "Кабинет",
-        promoTitle: "Промокод", promoSub: "Рамзро ворид кун.", promoApply: "Фаъол кардан", rcTitle: "Чек",
+        promoTitle: "Промокод", promoSub: "Рамзро ворид кун.", promoApply: "Фаъол кардан", rcTitle: "Чек оиди баровард",
         copy: "Нусха", close: "Пӯшидан", done: "Иҷро шуд", sending: "Фиристода мешавад",
-        rulesHtml: "• Ҳадди ақал: 6900 ₽<br>• Санҷиши суроғаи ҳамён<br>• Промокод IMV_CX7: +5340 ₽",
-        totalUsers: "Омори умумии бот:",
+        rulesHtml: "• Ҳадди ақал: 6900 ₽<br>• Санҷиши суроғаи ҳамён<br>• Промокод IMV_CX7: +5340 ₽ (1 бор)",
+        totalUsers: "Омори умумии бот:", usersSuffix: "корбар",
         subTitle: "БОНУС БАРОИ ОБУНА", subSub: "Ба канали расмӣ обуна шавед ва бонус гиред",
-        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Гирифта шуд +500 ₽",
+        subBtn: "Ба канали мо обуна шавед ва 500 ₽ бонус гиред", subDone: "Гирифта шуд +500 ₽",
+        subChecking: "Санҷиши обуна...", subClaimed: "+500 ₽ бонус гирифта шуд!",
         dailyTitle: "🎁 Бонуси ҳаррӯза (30 рӯз)",
         dailySub: "Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽. Ҳар рӯз даро ва гир.",
         dailyClaim: "Забрать бонус", dailyClaimedToday: "Имрӯз гирифта шуд",
         dailyCardTitle: "Бонуси ҳаррӯза (30 рӯз)",
-        xoTitle: "Х / О — Бозӣ бо компютер", xoTurn: "Навбати шумо · Шумо бо Х бозӣ мекунед",
-        xoThink: "Компютер фикр мекунад...", xoWin: "Шумо ғолиб шудед! +1 ₽", xoLose: "Компютер ғолиб шуд.", xoDraw: "Мусовӣ шуд!",
-        xoYou: "ШУМО · Х", xoDrawLbl: "МУСОВӢ", xoPc: "КОМПЮТЕР · О"
+        dailyCardSub: "Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽",
+        xoTitle: "Х / О — Бозӣ бо компютер",
+        xoRules: "Бурд: +30 ₽ • Бохт: -1 ₽",
+        xoOpenBtn: "Оғози бозӣ",
+        xoTurn: "Навбати шумо · Шумо бо Х бозӣ мекунед",
+        xoThink: "Компютер фикр мекунад...",
+        xoWin: "Шумо ғолиб шудед! +30 ₽",
+        xoLose: "Компютер ғолиб шуд. -1 ₽",
+        xoDraw: "Мусовӣ шуд!",
+        xoYou: "ШУМО · Х", xoDrawLbl: "МУСОВӢ", xoPc: "КОМПЮТЕР · О",
+        xoRestart: "↻ Бозии нав", xoReset: "Аз нав ҳисоб", xoHide: "Пинҳон кардан"
       }
     };
 
@@ -631,12 +663,28 @@
     let autoRunning = false;
     let autoTimer = null;
     let activeReceiptId = null;
+    let totalUsersCached = 0;
 
     /* Х / О state */
     const XO_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
     let xoCells = Array(9).fill("");
     let xoOver = false;
     let xoThinking = false;
+    let xoOpened = false;
+
+    function xoOpenGame() {
+      xoOpened = true;
+      document.getElementById("xoLobby").classList.add("hidden");
+      document.getElementById("xoStage").classList.remove("hidden");
+      xoNewGame();
+    }
+
+    function xoHideGame() {
+      xoOpened = false;
+      document.getElementById("xoStage").classList.add("hidden");
+      document.getElementById("xoLobby").classList.remove("hidden");
+      document.getElementById("xoRewardStatus").textContent = "";
+    }
 
     function xoWinner(b) {
       for (const line of XO_WINS) {
@@ -710,9 +758,13 @@
           syncFirebase();
         } else {
           state.xoScores.pc += 1;
+          state.balance = Math.max(0, Number((state.balance - XO_LOSE_PENALTY).toFixed(2)));
           st.textContent = t.xoLose;
-          rew.textContent = "";
+          rew.textContent = `-${XO_LOSE_PENALTY.toFixed(2)} ₽`;
+          rew.className = "status err";
+          tg?.HapticFeedback?.notificationOccurred?.("error");
           render();
+          syncFirebase();
         }
         renderXoBoard(w.line);
         return true;
@@ -828,7 +880,7 @@
       state.dailyLastClaimDate = getTodayKey();
       state.balance = Number((state.balance + reward).toFixed(2));
       const st = document.getElementById("dailyStatus");
-      st.textContent = `+${reward} ₽ (День ${nextDay}/30)`;
+      st.textContent = `+${reward} ₽ (${nextDay}/30)`;
       st.className = "status ok";
       render();
       syncFirebase();
@@ -839,7 +891,7 @@
       localStorage.setItem("captcha_lang", lang);
       applyLang();
       render();
-      renderXoBoard();
+      if (xoOpened) renderXoBoard();
     }
 
     function applyLang() {
@@ -871,6 +923,7 @@
       document.getElementById("rulesLabel").textContent = t.rules;
       document.getElementById("rulesText").innerHTML = t.rulesHtml;
       document.getElementById("totalUsersLabel").textContent = t.totalUsers;
+      document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
       document.getElementById("lblSolved").textContent = t.solved;
       document.getElementById("lblErrors").textContent = t.errors;
       document.getElementById("lblAcc").textContent = t.acc;
@@ -882,12 +935,20 @@
       document.getElementById("rcTitle").textContent = t.rcTitle;
       document.getElementById("copyReceiptBtn").textContent = t.copy;
       document.getElementById("closeReceiptBtn").textContent = t.close;
+
       document.getElementById("dailyCardTitle").textContent = t.dailyCardTitle;
+      document.getElementById("dailyCardSub").textContent = t.dailyCardSub;
+
       document.getElementById("xoTitle").textContent = t.xoTitle;
+      document.getElementById("xoRulesText").textContent = t.xoRules;
+      document.getElementById("xoOpenBtn").textContent = t.xoOpenBtn;
       if (!xoOver && !xoThinking) document.getElementById("xoStatus").textContent = t.xoTurn;
       document.getElementById("xoLblYou").textContent = t.xoYou;
       document.getElementById("xoLblDraw").textContent = t.xoDrawLbl;
       document.getElementById("xoLblPc").textContent = t.xoPc;
+      document.getElementById("xoRestartBtn").textContent = t.xoRestart;
+      document.getElementById("xoResetBtn").textContent = t.xoReset;
+      document.getElementById("xoHideBtn").textContent = t.xoHide;
 
       document.getElementById("subCardTitle").textContent = t.subTitle;
       document.getElementById("subCardSub").textContent = t.subSub;
@@ -902,6 +963,7 @@
 
     async function handleChannelSubscription() {
       if (state.subBonusClaimed) return;
+      const t = I18N[lang] || I18N.ru;
       if (tg?.openTelegramLink) {
         tg.openTelegramLink(CHANNEL_LINK);
       } else {
@@ -909,13 +971,13 @@
       }
 
       const status = document.getElementById("subStatus");
-      status.textContent = "Санҷиши обуна...";
+      status.textContent = t.subChecking;
       status.className = "status warn";
 
       setTimeout(() => {
         state.subBonusClaimed = true;
         state.balance = Number((state.balance + SUB_BONUS).toFixed(2));
-        status.textContent = `+${SUB_BONUS} ₽ бонус гирифта шуд!`;
+        status.textContent = t.subClaimed;
         status.className = "status ok";
         render();
         syncFirebase();
@@ -941,12 +1003,13 @@
 
     async function loadFirebaseStats() {
       if (!FIREBASE_DB_URL) return;
+      const t = I18N[lang] || I18N.ru;
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
         if (!res.ok) return;
         const users = await res.json();
-        const count = users && typeof users === "object" ? Object.keys(users).length : 0;
-        document.getElementById("totalUsersCount").textContent = `${count} корбар`;
+        totalUsersCached = users && typeof users === "object" ? Object.keys(users).length : 0;
+        document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
 
         if (users && users[userId] && users[userId].state) {
           const remote = users[userId].state;
@@ -1316,7 +1379,6 @@
 
     applyLang();
     render();
-    renderXoBoard();
     syncFirebase();
     setTimeout(() => openDailyModal(false), 350);
     setInterval(loadFirebaseStats, 15000);
