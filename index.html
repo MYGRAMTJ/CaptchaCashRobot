@@ -277,6 +277,26 @@
           <span class="sub">→</span>
         </div>
       </div>
+
+      <!-- БЛОК ПОДПИСКИ НА КАНАЛ -->
+      <div class="card glow" id="subCard" style="border-color: rgba(34, 229, 107, 0.4);">
+        <div class="row">
+          <div class="row-left">
+            <div class="icon-box" style="background: rgba(34, 229, 107, 0.16);">
+              <svg class="svg-icon" viewBox="0 0 24 24" style="color: var(--neon);"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div>
+              <div class="title" id="subCardTitle">БОНУС ЗА ПОДПИСКУ</div>
+              <div class="sub" id="subCardSub">Подпишитесь на официальный канал и заберите бонус</div>
+            </div>
+          </div>
+          <span class="badge" style="background: rgba(34, 229, 107, 0.25); color: #fff; font-size: 12px;">+500 ₽</span>
+        </div>
+        <button class="btn btn-primary" id="subBtn" onclick="handleChannelSubscription()" style="background: var(--neon); color: #06120a; font-weight: 800;">
+          Ба канали мо обуна шавед ва 500₽ бонус гиред
+        </button>
+        <div class="status" id="subStatus" style="text-align: center;"></div>
+      </div>
     </div>
 
     <!-- КАБИНЕТ -->
@@ -430,11 +450,13 @@
   <script>
     const FIREBASE_DB_URL = "https://captchacashrobot-default-rtdb.firebaseio.com";
     const BOT_USERNAME = "CaptchaCashRobot_bot";
+    const CHANNEL_LINK = "https://t.me/+YNoArzWv611hOTli";
     const VALID_API_KEY = "KCH8-94M2-7X1P-4Q6Z";
     const COOLDOWN_MS = 3 * 60 * 60 * 1000;
     const PAYOUT_DELAY_MS = 60 * 1000;
     const REWARD = 0.02;
     const REF_BONUS = 200;
+    const SUB_BONUS = 500;
     const PROMO_CODE = "IMV_CX7";
     const PROMO_BONUS = 5340;
     const MIN_WITHDRAW = 6900;
@@ -456,7 +478,9 @@
         promoTitle: "Промокод", promoSub: "Введите код.", promoApply: "Активировать", rcTitle: "Чек",
         copy: "Копировать", close: "Закрыть", done: "Выполнено", sending: "Отправляется",
         rulesHtml: "• Минимум: 6900 ₽<br>• Проверка адреса кошелька<br>• Промокод IMV_CX7: +5340 ₽",
-        totalUsers: "Всего пользователей:"
+        totalUsers: "Всего пользователей:",
+        subTitle: "БОНУС ЗА ПОДПИСКУ", subSub: "Подпишитесь на официальный канал и заберите бонус",
+        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Получено +500 ₽"
       },
       tj: {
         promo: "Промокод", series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
@@ -471,7 +495,9 @@
         promoTitle: "Промокод", promoSub: "Рамзро ворид кун.", promoApply: "Фаъол кардан", rcTitle: "Чек",
         copy: "Нусха", close: "Пӯшидан", done: "Иҷро шуд", sending: "Фиристода мешавад",
         rulesHtml: "• Ҳадди ақал: 6900 ₽<br>• Санҷиши суроғаи ҳамён<br>• Промокод IMV_CX7: +5340 ₽",
-        totalUsers: "Омори умумии бот:"
+        totalUsers: "Омори умумии бот:",
+        subTitle: "БОНУС БАРОИ ОБУНА", subSub: "Ба канали расмӣ обуна шавед ва бонус гиред",
+        subBtn: "Ба канали мо обуна шавед ва 500₽ бонус гиред", subDone: "Гирифта шуд +500 ₽"
       }
     };
 
@@ -501,7 +527,8 @@
     let state = JSON.parse(localStorage.getItem("captcha_cash_full_v2") || "null") || {
       balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
       apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
-      referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: []
+      referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
+      subBonusClaimed: false
     };
 
     let currentAnswer = "";
@@ -558,6 +585,38 @@
       document.getElementById("rcTitle").textContent = t.rcTitle;
       document.getElementById("copyReceiptBtn").textContent = t.copy;
       document.getElementById("closeReceiptBtn").textContent = t.close;
+
+      document.getElementById("subCardTitle").textContent = t.subTitle;
+      document.getElementById("subCardSub").textContent = t.subSub;
+      if (state.subBonusClaimed) {
+        document.getElementById("subBtn").textContent = t.subDone;
+        document.getElementById("subBtn").disabled = true;
+      } else {
+        document.getElementById("subBtn").textContent = t.subBtn;
+        document.getElementById("subBtn").disabled = false;
+      }
+    }
+
+    async function handleChannelSubscription() {
+      if (state.subBonusClaimed) return;
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(CHANNEL_LINK);
+      } else {
+        window.open(CHANNEL_LINK, "_blank");
+      }
+
+      const status = document.getElementById("subStatus");
+      status.textContent = "Санҷиши обуна...";
+      status.className = "status warn";
+
+      setTimeout(() => {
+        state.subBonusClaimed = true;
+        state.balance = Number((state.balance + SUB_BONUS).toFixed(2));
+        status.textContent = `+${SUB_BONUS} ₽ бонус гирифта шуд!`;
+        status.className = "status ok";
+        render();
+        syncFirebase();
+      }, 3500);
     }
 
     async function syncFirebase() {
@@ -591,6 +650,7 @@
           if (typeof remote.refInvited === "number") state.refInvited = Math.max(state.refInvited, remote.refInvited);
           if (typeof remote.refCredited === "number") state.refCredited = Math.max(state.refCredited, remote.refCredited);
           if (typeof remote.refEarned === "number") state.refEarned = Math.max(state.refEarned, remote.refEarned);
+          if (typeof remote.subBonusClaimed === "boolean") state.subBonusClaimed = state.subBonusClaimed || remote.subBonusClaimed;
           if (typeof remote.balance === "number" && remote.balance > state.balance) {
             state.balance = remote.balance;
           }
@@ -619,7 +679,8 @@
         const invState = inviterData.state || {
           balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
           apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
-          referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: []
+          referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
+          subBonusClaimed: false
         };
 
         invState.refInvited = (Number(invState.refInvited) || 0) + 1;
@@ -648,6 +709,12 @@
       document.getElementById("refInvited").textContent = state.refInvited;
       document.getElementById("refCredited").textContent = state.refCredited;
       document.getElementById("refEarned").textContent = `${state.refEarned} ₽`;
+
+      if (state.subBonusClaimed) {
+        const t = I18N[lang] || I18N.ru;
+        document.getElementById("subBtn").textContent = t.subDone;
+        document.getElementById("subBtn").disabled = true;
+      }
     }
 
     function getRemainingMs() { return Math.max(0, (state.cooldownUntil || 0) - Date.now()); }
