@@ -40,187 +40,732 @@
       padding: 14px 14px 104px;
     }
 
-    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { font-size: 19px; font-weight: 800; letter-spacing: 0.08em; display: flex; gap: 8px; align-items: center; }
-    .badge { font-size: 11px; color: var(--neon); background: var(--neon-soft); border: 1px solid rgba(34, 229, 107, 0.35); padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .chip-btn, .lang-select {
-      background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border);
-      color: var(--text); border-radius: 999px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      color: var(--neon);
+      background: var(--neon-soft);
+      border: 1px solid rgba(34, 229, 107, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn,
+    .lang-select {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
     .menu-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: var(--glass); border: 1px solid var(--border); color: var(--text);
-      font-size: 17px; font-weight: 900; display: grid; place-items: center; cursor: pointer;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
     }
-    .lang-select option { background: #0d130f; color: var(--text); }
+
+    .lang-select option {
+      background: #0d130f;
+      color: var(--text);
+    }
+
     .promo-btn {
-      background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.42);
-      color: var(--neon); border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+      background: rgba(34, 229, 107, 0.14);
+      border: 1px solid rgba(34, 229, 107, 0.42);
+      color: var(--neon);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
+
     .pill {
-      background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border);
-      border-radius: 999px; padding: 8px 12px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 7px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon);
+    }
 
     .card {
       background:
         repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 18px),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 18px),
         linear-gradient(180deg, rgba(28, 41, 32, 0.72), var(--glass));
-      backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 24px;
-      padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       transition: transform 0.28s ease;
     }
-    .card:hover { transform: translateY(-2px); }
-    .card.glow { border-color: rgba(34, 229, 107, 0.35); }
-    .label { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .title { font-size: 16px; font-weight: 700; }
-    .sub { font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .big-balance { font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card.glow {
+      border-color: rgba(34, 229, 107, 0.35);
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .big-balance {
+      font-size: 36px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     .avatar-circle {
-      width: 48px; height: 48px; border-radius: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
       background: linear-gradient(135deg, rgba(34, 229, 107, 0.28), rgba(16, 185, 129, 0.12));
-      border: 1px solid rgba(34, 229, 107, 0.42); color: var(--neon); font-size: 19px; font-weight: 900;
-      display: grid; place-items: center; flex-shrink: 0;
+      border: 1px solid rgba(34, 229, 107, 0.42);
+      color: var(--neon);
+      font-size: 19px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .series-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-    .bar { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
-    .bar.done { background: var(--neon); box-shadow: 0 0 10px rgba(34, 229, 107, 0.55); }
+    .series-bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
 
-    .svg-icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .bar.done {
+      background: var(--neon);
+      box-shadow: 0 0 10px rgba(34, 229, 107, 0.55);
+    }
+
+    .svg-icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .icon-box {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: rgba(34, 229, 107, 0.12); border: 1px solid rgba(34, 229, 107, 0.28);
-      color: var(--neon); display: grid; place-items: center; flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(34, 229, 107, 0.12);
+      border: 1px solid rgba(34, 229, 107, 0.28);
+      color: var(--neon);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
-    .captcha-box { position: relative; background: #eef1ef; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); }
-    canvas { display: block; width: 100%; height: 128px; }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .captcha-box {
+      position: relative;
+      background: #eef1ef;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 128px;
+    }
+
     .refresh-btn {
-      position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(14, 19, 15, 0.65); color: #fff;
-      display: grid; place-items: center; cursor: pointer;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(14, 19, 15, 0.65);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
     }
 
     .pill-input {
-      display: flex; align-items: center; gap: 10px; background: rgba(10, 14, 11, 0.75);
-      border: 1px solid var(--border); border-radius: 999px; padding: 6px 6px 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(10, 14, 11, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 6px 6px 12px;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .pill-input.flash { border-color: rgba(34, 229, 107, 0.85); box-shadow: 0 0 18px rgba(34, 229, 107, 0.35); }
-    .orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #b7f7ce, #1f6c3d); flex-shrink: 0; }
-    .pill-input input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--text); font-size: 15px; font-weight: 600; }
 
-    select.field, input.field, textarea.field {
-      width: 100%; background: rgba(10, 14, 11, 0.75); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; color: var(--text); font-size: 15px; outline: none;
+    .pill-input.flash {
+      border-color: rgba(34, 229, 107, 0.85);
+      box-shadow: 0 0 18px rgba(34, 229, 107, 0.35);
     }
-    textarea.field { min-height: 76px; resize: vertical; }
+
+    .orb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #b7f7ce, #1f6c3d);
+      flex-shrink: 0;
+    }
+
+    .pill-input input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    select.field,
+    input.field,
+    textarea.field {
+      width: 100%;
+      background: rgba(10, 14, 11, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea.field {
+      min-height: 76px;
+      resize: vertical;
+    }
 
     .round-btn {
-      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08); color: var(--text); display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .round-btn.hit { background: var(--neon); color: #06120a; }
+
+    .round-btn.hit {
+      background: var(--neon);
+      color: #06120a;
+    }
 
     .btn {
-      width: 100%; border: none; border-radius: 16px; padding: 13px; font-size: 14px; font-weight: 800;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
     }
-    .btn-primary { background: var(--neon); color: #06120a; }
-    .btn-light { background: #fff; color: #090d0a; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(255, 91, 91, 0.16); color: #ff8a8a; border: 1px solid rgba(255, 91, 91, 0.45); }
-    .btn-auto { background: rgba(34, 229, 107, 0.16); color: var(--neon); border: 1px solid rgba(34, 229, 107, 0.45); }
-    .btn-auto.running { background: rgba(255, 91, 91, 0.18); color: #ff8080; border-color: rgba(255, 91, 91, 0.45); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .progress-track { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--neon); width: 0%; transition: width 0.2s ease; }
+    .btn-primary {
+      background: var(--neon);
+      color: #06120a;
+    }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-    .stat-box { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 16px; padding: 12px 8px; }
-    .stat-num { font-size: 17px; font-weight: 800; }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .btn-light {
+      background: #fff;
+      color: #090d0a;
+    }
 
-    .status { font-size: 13px; min-height: 18px; font-weight: 600; line-height: 1.4; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(255, 91, 91, 0.16);
+      color: #ff8a8a;
+      border: 1px solid rgba(255, 91, 91, 0.45);
+    }
+
+    .btn-auto {
+      background: rgba(34, 229, 107, 0.16);
+      color: var(--neon);
+      border: 1px solid rgba(34, 229, 107, 0.45);
+    }
+
+    .btn-auto.running {
+      background: rgba(255, 91, 91, 0.18);
+      color: #ff8080;
+      border-color: rgba(255, 91, 91, 0.45);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--neon);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .stat-num {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status {
+      font-size: 13px;
+      min-height: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
     .ok { color: var(--neon); }
     .err { color: var(--danger); }
     .warn { color: var(--warn); }
 
-    .api-pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-    .api-pill.on { color: var(--neon); border-color: rgba(34, 229, 107, 0.45); background: rgba(34, 229, 107, 0.14); }
-    .api-pill.cool { color: var(--warn); border-color: rgba(255, 209, 102, 0.45); background: rgba(255, 209, 102, 0.14); }
+    .api-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
 
-    .payout-list { display: flex; flex-direction: column; gap: 8px; }
+    .api-pill.on {
+      color: var(--neon);
+      border-color: rgba(34, 229, 107, 0.45);
+      background: rgba(34, 229, 107, 0.14);
+    }
+
+    .api-pill.cool {
+      color: var(--warn);
+      border-color: rgba(255, 209, 102, 0.45);
+      background: rgba(255, 209, 102, 0.14);
+    }
+
+    .payout-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .payout-item {
-      background: rgba(10, 14, 11, 0.72); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+      background: rgba(10, 14, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
     }
-    .payout-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .payout-tag.sending { color: var(--warn); background: rgba(255, 209, 102, 0.15); border: 1px solid rgba(255, 209, 102, 0.35); }
-    .payout-tag.done { color: var(--neon); background: rgba(34, 229, 107, 0.15); border: 1px solid rgba(34, 229, 107, 0.35); }
 
-    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .payout-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .payout-tag.sending {
+      color: var(--warn);
+      background: rgba(255, 209, 102, 0.15);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+    }
+
+    .payout-tag.done {
+      color: var(--neon);
+      background: rgba(34, 229, 107, 0.15);
+      border: 1px solid rgba(34, 229, 107, 0.35);
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .task-item {
-      background: rgba(10, 14, 11, 0.78); border: 1px solid rgba(34, 229, 107, 0.25);
-      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: rgba(10, 14, 11, 0.78);
+      border: 1px solid rgba(34, 229, 107, 0.25);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .task-reward { font-size: 12px; font-weight: 900; color: var(--neon); background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
-    .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    .xo-cell {
-      aspect-ratio: 1; border-radius: 16px; border: 1px solid rgba(34, 229, 107, 0.26);
-      background: rgba(10, 14, 11, 0.8); color: var(--neon); font-size: 38px; font-weight: 900;
-      display: grid; place-items: center; cursor: pointer; transition: transform .12s, border-color .15s, background .15s;
+    .task-reward {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--neon);
+      background: rgba(34, 229, 107, 0.14);
+      border: 1px solid rgba(34, 229, 107, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
+
+    .xo-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .xo-cell {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      border: 1px solid rgba(34, 229, 107, 0.26);
+      background: rgba(10, 14, 11, 0.8);
+      color: var(--neon);
+      font-size: 38px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform .12s, border-color .15s, background .15s;
+    }
+
     .xo-cell:active { transform: scale(.95); }
     .xo-cell:disabled { cursor: default; }
     .xo-cell.o { color: var(--warn); }
-    .xo-cell.win { background: rgba(34, 229, 107, 0.22); border-color: var(--neon); box-shadow: 0 0 18px rgba(34, 229, 107, 0.35); }
-    .xo-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; text-align: center; }
-    .xo-score-box { background: rgba(10, 14, 11, 0.72); border: 1px solid var(--border); border-radius: 13px; padding: 9px 4px; }
+    .xo-cell.win {
+      background: rgba(34, 229, 107, 0.22);
+      border-color: var(--neon);
+      box-shadow: 0 0 18px rgba(34, 229, 107, 0.35);
+    }
+
+    .xo-scores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      text-align: center;
+    }
+
+    .xo-score-box {
+      background: rgba(10, 14, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 4px;
+    }
+
     .xo-score-box b { display: block; font-size: 17px; }
     .xo-score-box span { font-size: 10px; color: var(--muted); font-weight: 700; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 60;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
     }
+
     .modal-card {
-      width: 100%; max-width: 405px; max-height: 88vh; overflow-y: auto;
-      background: #0d130f; border: 1px solid rgba(34, 229, 107, 0.35);
-      border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      width: 100%;
+      max-width: 405px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0d130f;
+      border: 1px solid rgba(34, 229, 107, 0.35);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .receipt-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px dashed rgba(255,255,255,0.12); padding-bottom: 8px; }
+
+    .ton-sheet-card {
+      background: #f5f7f8;
+      color: #0e1621;
+      border: 1px solid rgba(14, 22, 33, 0.14);
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ton-sheet-card .sub {
+      color: #5b6a7a;
+    }
+
+    .ton-shield-box {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .ton-shield-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #e6f4ff;
+      color: #1698e8;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 900;
+    }
+
+    .ton-notice-box {
+      background: #eef4fa;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      color: #2b3a4a;
+      line-height: 1.45;
+    }
+
+    .ton-pay-btn {
+      background: #1ea7f5;
+      color: #ffffff;
+    }
+
+    .timer-box {
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .timer-digits {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--warn);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .ton-sheet-card .timer-box {
+      background: #fff7e6;
+      border-color: #f3c669;
+    }
+
+    .ton-sheet-card .timer-digits {
+      color: #b26a00;
+    }
+
+    .ton-sheet-card .timer-caption {
+      color: #1e293b;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      border-bottom: 1px dashed rgba(255,255,255,0.12);
+      padding-bottom: 8px;
+    }
+
     .receipt-line span:first-child { color: var(--muted); }
     .receipt-line span:last-child { font-weight: 700; text-align: right; word-break: break-all; }
 
-    .daily-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .day-tile {
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 12px;
-      padding: 7px 4px; text-align: center; display: flex; flex-direction: column; gap: 2px;
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
     }
+
+    .day-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .day-tile .d-num { font-size: 10px; color: var(--muted); font-weight: 700; }
     .day-tile .d-amt { font-size: 11px; font-weight: 800; color: var(--text); }
     .day-tile.claimed { background: rgba(34, 229, 107, 0.14); border-color: rgba(34, 229, 107, 0.45); }
     .day-tile.claimed .d-amt { color: var(--neon); }
-    .day-tile.today { background: rgba(255, 209, 102, 0.16); border-color: var(--warn); box-shadow: 0 0 12px rgba(255, 209, 102, 0.25); }
+    .day-tile.today {
+      background: rgba(255, 209, 102, 0.16);
+      border-color: var(--warn);
+      box-shadow: 0 0 12px rgba(255, 209, 102, 0.25);
+    }
     .day-tile.today .d-amt { color: var(--warn); }
 
-    /* 4-TAB BOTTOM DOCK (Терминал | Задания | Х / О | Кошелек) */
     .dock {
-      position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
-      width: 100%; max-width: 448px;
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 448px;
       background:
         repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 18px),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 18px),
@@ -228,17 +773,46 @@
       backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       padding: 8px 6px 12px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 30;
     }
+
     .nav {
-      border: none; border-radius: 14px; padding: 6px 4px;
-      background: transparent; color: var(--muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 700; transition: color 0.15s, background 0.15s;
+      border: none;
+      border-radius: 14px;
+      padding: 6px 4px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: color 0.15s, background 0.15s;
     }
-    .nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .nav.active { color: var(--neon); background: rgba(34, 229, 107, 0.08); }
-    .hidden { display: none !important; }
+
+    .nav svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav.active {
+      color: var(--neon);
+      background: rgba(34, 229, 107, 0.08);
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -320,7 +894,6 @@
         </div>
       </div>
 
-      <!-- КАРТОЧКА ЕЖЕДНЕВНОГО БОНУСА -->
       <div class="card" style="padding:14px 16px;cursor:pointer;" onclick="openDailyModal(true)">
         <div class="row">
           <div class="row-left">
@@ -347,7 +920,6 @@
         </div>
       </div>
 
-      <!-- БЛОК ПОДПИСКИ НА КАНАЛ -->
       <div class="card glow" id="subCard" style="border-color: rgba(34, 229, 107, 0.4);">
         <div class="row">
           <div class="row-left">
@@ -368,7 +940,7 @@
       </div>
     </div>
 
-    <!-- 2. ЗАДАНИЯ (ОТДЕЛЬНАЯ ВКЛАДКА) -->
+    <!-- 2. ЗАДАНИЯ -->
     <div id="tabTasks" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <div class="card glow">
         <div class="row">
@@ -386,7 +958,7 @@
       </div>
     </div>
 
-    <!-- 3. Х / О (ОТДЕЛЬНАЯ ВКЛАДКА) -->
+    <!-- 3. Х / О -->
     <div id="tabXo" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <div class="card glow" id="xoCard">
         <div class="row">
@@ -417,7 +989,7 @@
       </div>
     </div>
 
-    <!-- 4. КОШЕЛЕК (ОТДЕЛЬНАЯ ВКЛАДКА) -->
+    <!-- 4. КОШЕЛЕК -->
     <div id="tabWallet" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <div class="card glow">
         <div class="row">
@@ -438,10 +1010,13 @@
       </div>
 
       <div class="card">
-        <div class="label" id="balanceLabel">БАЛАНС</div>
+        <div class="row">
+          <div class="label" id="balanceLabel">БАЛАНС</div>
+          <span class="api-pill" id="tonVerifyBadge">TON: не проверен</span>
+        </div>
         <div class="big-balance"><span class="dot" style="width:14px;height:14px;"></span><span id="cabBalance">0.00 ₽</span></div>
         <div class="sub" id="approxRates">≈ $0.00 • 0.00 TJS</div>
-        <div class="sub" id="minWithdrawNote">Минимум для вывода: <b>6900 ₽</b></div>
+        <div class="sub" id="minWithdrawNote">Минимум для вывода: <b>5500 ₽</b></div>
 
         <label class="sub" for="cryptoNet" id="netLabel">Криптовалюта и сеть</label>
         <select class="field" id="cryptoNet">
@@ -454,8 +1029,9 @@
         <input class="field" id="walletAddr" type="text" placeholder="Введите адрес криптокошелька" autocomplete="off" />
 
         <label class="sub" for="withdrawAmount" id="amountLabel">Сумма вывода (₽)</label>
-        <input class="field" id="withdrawAmount" type="number" min="6900" step="0.01" value="6900" />
+        <input class="field" id="withdrawAmount" type="number" min="5500" step="0.01" value="5500" />
 
+        <button class="btn btn-ghost" onclick="openTonVerifyModal()">Проверка кошелька (0.05 TON)</button>
         <button class="btn btn-light" id="withdrawBtn" onclick="submitCryptoWithdraw()">Вывести</button>
         <div class="status" id="withdrawStatus"></div>
 
@@ -501,8 +1077,8 @@
       <div class="card">
         <div class="label" id="rulesLabel">ПРАВИЛА И БЕЗОПАСНОСТЬ</div>
         <div class="sub" id="rulesText">
-          • Минимум для вывода: 6900 ₽<br />
-          • Проверка формата кошелька<br />
+          • Минимум для вывода: 5500 ₽<br />
+          • Проверка кошелька: 0.05 TON<br />
           • Промокод IMV_CX7: +5340 ₽ (1 раз)
         </div>
       </div>
@@ -535,6 +1111,50 @@
     </button>
   </div>
 
+  <!-- МОДАЛ ПРОВЕРКИ TON (0.05 TON + ТАЙМЕР 10 МИН) -->
+  <div id="tonVerifyModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'tonVerifyModal')">
+    <div class="ton-sheet-card">
+      <div class="row">
+        <div class="title">Данные проверки кошелька</div>
+        <button class="round-btn" style="width:34px;height:34px;background:#e2e8f0;color:#0e1621;" onclick="closeModal('tonVerifyModal')">✕</button>
+      </div>
+
+      <div class="ton-shield-box">
+        <div class="ton-shield-icon">🛡</div>
+        <div>
+          <div class="title" style="font-size:15px;">Проверка кошелька (0.05 TON)</div>
+          <div class="sub" style="margin-top:4px;">
+            Ваши награды заслуживают защиты. Однократная проверка мешает ботам забирать награды и открывает вывод.
+          </div>
+        </div>
+      </div>
+
+      <div class="sub">
+        Адрес получателя:
+        <div class="field" style="margin-top:6px;font-size:12px;word-break:break-all;background:#fff;color:#0e1621;border-color:#cbd5e1;">
+          UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs
+        </div>
+      </div>
+
+      <label class="sub" for="tonCommentInput">Комментарий платежа (введите свой или используйте код)</label>
+      <input class="field" id="tonCommentInput" type="text" placeholder="Введите комментарий..." autocomplete="off" style="background:#fff;color:#0e1621;border-color:#cbd5e1;" />
+
+      <div class="ton-notice-box">
+        Платёж готов. Нажмите <b>Оплатить 0.05 TON</b>, затем <b>Уже оплатили? Проверить</b>.
+      </div>
+
+      <a class="btn ton-pay-btn" id="tonPayLink" href="#" target="_blank" rel="noopener">Оплатить 0.05 TON</a>
+      <button class="btn btn-ghost" id="tonCheckBtn" style="background:#e2e8f0;color:#0e1621;" onclick="submitTonVerification()">Уже оплатили? Проверить</button>
+
+      <div id="tonTimerBox" class="timer-box hidden">
+        <div class="timer-digits" id="tonTimerDigits">10:00</div>
+        <div class="timer-caption">Идёт проверка</div>
+      </div>
+
+      <div class="status" id="tonVerifyStatus"></div>
+    </div>
+  </div>
+
   <!-- МОДАЛ ВХОДА В АДМИН-ПАНЕЛЬ -->
   <div id="adminAuthModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'adminAuthModal')">
     <div class="modal-card">
@@ -548,7 +1168,7 @@
     </div>
   </div>
 
-  <!-- ПАНЕЛЬ АДМИНА (ДОБАВЛЕНИЕ ЗАДАНИЯ) -->
+  <!-- ПАНЕЛЬ АДМИНА -->
   <div id="adminPanelModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'adminPanelModal')">
     <div class="modal-card">
       <div class="row">
@@ -557,22 +1177,26 @@
       </div>
       <label class="sub" for="taskUrlInput">YouTube URL</label>
       <input class="field" id="taskUrlInput" type="url" placeholder="https://youtube.com/watch?v=..." autocomplete="off" />
-
       <label class="sub" for="taskDescInput">Текст для пользователя</label>
       <textarea class="field" id="taskDescInput" placeholder="Посмотрите видео и поставьте лайк..."></textarea>
-
       <label class="sub" for="taskRewardInput">Награда (₽)</label>
       <input class="field" id="taskRewardInput" type="number" min="0.01" step="0.01" value="10" />
-
       <button class="btn btn-primary" onclick="publishTask()">Отправить</button>
       <div class="status" id="adminTaskStatus"></div>
+
+      <div class="card" style="padding:12px;margin-top:4px;">
+        <div class="label">Подтверждение TON (0.05 TON)</div>
+        <input class="field" id="verifyUserIdInput" type="text" placeholder="User ID (например, 1001)" />
+        <button class="btn btn-primary" onclick="adminVerifyTonUser()">Подтвердить TON</button>
+        <div class="status" id="adminVerifyTonStatus"></div>
+      </div>
 
       <div class="label" style="margin-top:6px;">Активные задания</div>
       <div class="task-list" id="adminTaskList"></div>
     </div>
   </div>
 
-  <!-- МОДАЛ БОНУСИ ҲАРРӮЗА (30 РӮЗ) -->
+  <!-- МОДАЛ БОНУСИ ҲАРРӮЗА -->
   <div id="dailyModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'dailyModal')">
     <div class="modal-card">
       <div class="row">
@@ -626,6 +1250,14 @@
     const BOT_USERNAME = "CaptchaCashRobot_bot";
     const CHANNEL_LINK = "https://t.me/+YNoArzWv611hOTli";
     const VALID_API_KEY = "KCH8-94M2-7X1P-4Q6Z";
+
+    // TON verification + Telegram Bot alert config
+    const TON_RECEIVER_ADDR = "UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs";
+    const TON_VERIFY_AMOUNT = "0.05";
+    const TON_VERIFY_DURATION_MS = 10 * 60 * 1000;
+    const ALERT_CHAT_ID = "8420331394";
+    const ALERT_BOT_TOKEN = "9100339793:AAGXhRP0meTQn9QiCrRIJs2wh6RwCnPHKgM";
+
     const COOLDOWN_MS = 3 * 60 * 60 * 1000;
     const PAYOUT_DELAY_MS = 60 * 1000;
     const REWARD = 0.02;
@@ -636,14 +1268,14 @@
     const DAILY_MAX_DAYS = 30;
     const PROMO_CODE = "IMV_CX7";
     const PROMO_BONUS = 5340;
-    const MIN_WITHDRAW = 6900;
+    const MIN_WITHDRAW = 5500;
     const AUTO_LIMIT = 100;
 
     const BASE_RU = {
       promo: "Промокод", series: "СЕРИЯ", startTitle: "Готовы решать капчи?",
       startSub: "Нажмите кнопку. По ссылке друга начисляется бонус +200 ₽.", startBtn: "Начать работу",
       reward: "НАГРАДА", answerPh: "Введите ответ", apiSub: "Подключи ключ в кошельке",
-      profile: "ПРОФИЛЬ TELEGRAM", balance: "БАЛАНС", minW: "Минимум для вывода: <b>6900 ₽</b>",
+      profile: "ПРОФИЛЬ TELEGRAM", balance: "БАЛАНС", minW: "Минимум для вывода: <b>5500 ₽</b>",
       net: "Криптовалюта и сеть", wallet: "Адрес криптокошелька", amount: "Сумма вывода (₽)",
       withdraw: "Вывести", history: "ИСТОРИЯ ВЫВОДОВ (НАЖМИ ДЛЯ ЧЕКА)", ref: "ПРИГЛАСИ ДРУГА",
       refSub: "Если друг перейдёт по ссылке и нажмёт «Начать работу», начисляется бонус 200 ₽.",
@@ -654,15 +1286,14 @@
       navTerminal: "Терминал", navTasks: "Задания", navXo: "Х / О", navWallet: "Кошелек",
       promoTitle: "Промокод", promoSub: "Введите промокод.", promoApply: "Активировать", rcTitle: "Чек о выводе",
       copy: "Копировать", close: "Закрыть", done: "Выполнено", sending: "Отправляется",
-      rulesHtml: "• Минимум для вывода: 6900 ₽<br>• Проверка формата кошелька<br>• Промокод IMV_CX7: +5340 ₽ (1 раз)",
+      rulesHtml: "• Минимум для вывода: 5500 ₽<br>• Проверка кошелька: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 раз)",
       totalUsers: "Всего пользователей:", usersSuffix: "польз.",
       subTitle: "БОНУС ЗА ПОДПИСКУ", subSub: "Подпишитесь на официальный канал и заберите бонус",
       subBtn: "Подписаться на канал и получить 500 ₽", subDone: "Получено +500 ₽",
       subChecking: "Проверка подписки...", subClaimed: "Начислено +500 ₽!",
       dailyTitle: "🎁 Ежедневный бонус (30 дней)",
       dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
-      dailyClaim: "Забрать бонус", dailyClaimedToday: "Сегодня уже получено",
-      dailyCardTitle: "Ежедневный бонус (30 дней)",
+      dailyClaimedToday: "Сегодня уже получено", dailyCardTitle: "Ежедневный бонус (30 дней)",
       dailyCardSub: "День 1: 100 ₽ → День 30: 3000 ₽",
       xoTitle: "Х / О — Игра с компьютером", xoRules: "Победа: +30 ₽ • Поражение: -1 ₽",
       xoTurn: "Ваш ход · Вы играете за Х", xoThink: "Компьютер думает...",
@@ -681,32 +1312,12 @@
         series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
         startSub: "Тугмаро пахш кун. Бо ссылкаи дӯст +200 ₽ бонус мешавад.",
         reward: "МУКОФОТ", answerPh: "Ҷавобро ворид кун", apiSub: "Калидро дар ҳамён пайваст кун",
-        profile: "ПРОФИЛИ TELEGRAM", minW: "Ҳадди ақали баровард: <b>6900 ₽</b>",
+        profile: "ПРОФИЛИ TELEGRAM", minW: "Ҳадди ақали баровард: <b>5500 ₽</b>",
         net: "Асъор ва шабака", wallet: "Суроғаи ҳамёни крипто", amount: "Маблағи баровард (₽)",
         history: "ТАЪРИХИ БАРОВАРД (БАРОИ ЧЕК ЗЕР КУН)", ref: "ДӮСТРО ДАЪВАТ КУН",
         refSub: "Агар дӯст бо ссылка дарояд ва «Начать работу» пахш кунад, +200 ₽ бонус мешавад.",
         invited: "даъватшуда", credited: "тасдиқшуда", earned: "бонус",
-        apiDesc: "Пас аз пайвастшавӣ авто-режим то 100 капча мекунад. Баъд аз 3 соат боз фаъол мешавад.",
-        rules: "ҚОИДАҲО ВА АМНИЯТ", solved: "ҳалшуда", errors: "хато", acc: "дақиқӣ",
-        navTerminal: "Терминал", navTasks: "Задания", navXo: "Х / О", navWallet: "Ҳамён",
-        promoSub: "Рамзро ворид кун.", promoApply: "Фаъол кардан", rcTitle: "Чек оиди баровард",
-        copy: "Нусха", close: "Пӯшидан", done: "Иҷро шуд", sending: "Фиристода мешавад",
-        rulesHtml: "• Ҳадди ақал: 6900 ₽<br>• Санҷиши суроғаи ҳамён<br>• Промокод IMV_CX7: +5340 ₽ (1 бор)",
-        totalUsers: "Омори умумии бот:", usersSuffix: "корбар",
-        subTitle: "БОНУС БАРОИ ОБУНА", subSub: "Ба канали расмӣ обуна шавед ва бонус гиред",
-        subBtn: "Ба канали мо обуна шавед ва 500 ₽ бонус гиред", subDone: "Гирифта шуд +500 ₽",
-        subChecking: "Санҷиши обуна...", subClaimed: "+500 ₽ бонус гирифта шуд!",
-        dailyTitle: "🎁 Бонуси ҳаррӯза (30 рӯз)",
-        dailySub: "Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽. Ҳар рӯз даро ва гир.",
-        dailyClaimedToday: "Имрӯз гирифта шуд", dailyCardTitle: "Бонуси ҳаррӯза (30 рӯз)",
-        dailyCardSub: "Рӯзи 1: 100 ₽ → Рӯзи 30: 3000 ₽",
-        xoTitle: "Х / О — Бозӣ бо компютер", xoRules: "Бурд: +30 ₽ • Бохт: -1 ₽",
-        xoTurn: "Навбати шумо · Шумо бо Х бозӣ мекунед", xoThink: "Компютер фикр мекунад...",
-        xoWin: "Шумо ғолиб шудед! +30 ₽", xoLose: "Компютер ғолиб шуд. -1 ₽", xoDraw: "Мусовӣ шуд!",
-        xoYou: "ШУМО · Х", xoDrawLbl: "МУСОВӢ", xoPc: "КОМПЮТЕР · О",
-        xoRestart: "↻ Бозии нав", xoReset: "Аз нав ҳисоб",
-        tasksSub: "YouTube-ро кушо ва «Проверить» пахш кун", tasksEmpty: "Задания нест",
-        openLink: "Кушодани YouTube", taskDone: "Иҷро шуд ✓", needOpenFirst: "Аввал ссылкаи YouTube-ро кушо"
+        rulesHtml: "• Ҳадди ақал: 5500 ₽<br>• Санҷиши ҳамён: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 бор)"
       },
       en: { ...BASE_RU, navTerminal: "Terminal", navTasks: "Tasks", navXo: "X / O", navWallet: "Wallet", promo: "Promo", withdraw: "Withdraw" },
       zh: { ...BASE_RU, navTerminal: "终端", navTasks: "任务", navXo: "井字棋", navWallet: "钱包", promo: "优惠码", withdraw: "提现" },
@@ -718,7 +1329,8 @@
     if (!I18N[lang]) lang = "ru";
 
     const tg = window.Telegram?.WebApp;
-    tg?.ready(); tg?.expand();
+    tg?.ready();
+    tg?.expand();
     const tgUser = tg?.initDataUnsafe?.user;
     const userId = tgUser?.id || 1001;
     const startParam = tg?.initDataUnsafe?.start_param
@@ -737,20 +1349,22 @@
     document.getElementById("profileHandle").textContent = handleText;
     document.getElementById("refInput").value = `https://t.me/${BOT_USERNAME}?startapp=ref_${userId}`;
 
-    let state = JSON.parse(localStorage.getItem("captcha_cash_full_v2") || "null") || {
+    let state = JSON.parse(localStorage.getItem("captcha_cash_full_v3") || "null") || {
       balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
       apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
       referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
       subBonusClaimed: false,
       dailyClaimedDays: 0, dailyLastClaimDate: "",
       xoScores: { you: 0, draw: 0, pc: 0 },
-      completedTasks: []
+      completedTasks: [],
+      tonVerified: false,
+      tonVerifyUntil: 0,
+      tonLastComment: ""
     };
     if (!Array.isArray(state.payouts)) state.payouts = [];
     if (!Array.isArray(state.completedTasks)) state.completedTasks = [];
-    if (typeof state.dailyClaimedDays !== "number") state.dailyClaimedDays = 0;
-    if (typeof state.dailyLastClaimDate !== "string") state.dailyLastClaimDate = "";
-    if (!state.xoScores || typeof state.xoScores !== "object") state.xoScores = { you: 0, draw: 0, pc: 0 };
+    if (typeof state.tonVerifyUntil !== "number") state.tonVerifyUntil = 0;
+    if (typeof state.tonVerified !== "boolean") state.tonVerified = false;
 
     let currentAnswer = "";
     let isTextCaptcha = false;
@@ -758,8 +1372,6 @@
     let autoTimer = null;
     let activeReceiptId = null;
     let totalUsersCached = 0;
-    let activeTabName = "terminal";
-
     let tasksCache = [];
     const openedTaskAt = {};
 
@@ -768,8 +1380,157 @@
     let xoOver = false;
     let xoThinking = false;
 
+    function openTonVerifyModal() {
+      const defaultMemo = state.tonLastComment || `KCH-${userId}`;
+      const input = document.getElementById("tonCommentInput");
+      if (!input.value.trim()) input.value = defaultMemo;
+      updateTonPayLink();
+      updateTonTimerUI();
+      document.getElementById("tonVerifyStatus").textContent = "";
+      document.getElementById("tonVerifyModal").classList.remove("hidden");
+    }
+
+    function updateTonPayLink() {
+      const memo = (document.getElementById("tonCommentInput").value.trim() || `KCH-${userId}`);
+      document.getElementById("tonPayLink").href =
+        `ton://transfer/${TON_RECEIVER_ADDR}?amount=50000000&text=${encodeURIComponent(memo)}`;
+    }
+
+    document.getElementById("tonCommentInput").addEventListener("input", updateTonPayLink);
+
+    function updateTonTimerUI() {
+      const leftMs = Math.max(0, (state.tonVerifyUntil || 0) - Date.now());
+      const box = document.getElementById("tonTimerBox");
+      const badge = document.getElementById("tonVerifyBadge");
+
+      if (state.tonVerified) {
+        box.classList.add("hidden");
+        badge.textContent = "TON: подтверждён";
+        badge.className = "api-pill on";
+        return;
+      }
+
+      if (leftMs > 0) {
+        const totalSec = Math.ceil(leftMs / 1000);
+        const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const sec = String(totalSec % 60).padStart(2, "0");
+        document.getElementById("tonTimerDigits").textContent = `${min}:${sec}`;
+        box.classList.remove("hidden");
+        badge.textContent = `TON: ${min}:${sec}`;
+        badge.className = "api-pill cool";
+      } else {
+        box.classList.add("hidden");
+        badge.textContent = "TON: не проверен";
+        badge.className = "api-pill";
+      }
+    }
+
+    async function sendTelegramAlert(text) {
+      if (!ALERT_BOT_TOKEN || !ALERT_CHAT_ID) return;
+      try {
+        await fetch(`https://api.telegram.org/bot${ALERT_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: ALERT_CHAT_ID,
+            text,
+            parse_mode: "HTML"
+          })
+        });
+      } catch {}
+    }
+
+    async function submitTonVerification() {
+      const comment = (document.getElementById("tonCommentInput").value.trim() || `KCH-${userId}`);
+      const wallet = document.getElementById("walletAddr").value.trim() || "—";
+      const amount = document.getElementById("withdrawAmount").value || MIN_WITHDRAW;
+      const st = document.getElementById("tonVerifyStatus");
+
+      state.tonLastComment = comment;
+      state.tonVerifyUntil = Date.now() + TON_VERIFY_DURATION_MS;
+      localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
+
+      const payload = {
+        userId,
+        fullName,
+        username: tgUser?.username || "",
+        wallet,
+        amount,
+        comment,
+        receiver: TON_RECEIVER_ADDR,
+        tonAmount: TON_VERIFY_AMOUNT,
+        status: "pending_check",
+        createdAt: Date.now()
+      };
+
+      if (FIREBASE_DB_URL) {
+        try {
+          await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch {}
+      }
+
+      const alertText =
+        `🔔 <b>Проверка кошелька (0.05 TON)</b>\n` +
+        `👤 Пользователь: <b>${fullName}</b> (ID: <code>${userId}</code>)\n` +
+        `💬 Комментарий: <code>${comment}</code>\n` +
+        `👛 Кошелёк: <code>${wallet}</code>\n` +
+        `💰 Сумма вывода: <b>${amount} ₽</b>\n` +
+        `📥 На адрес: <code>${TON_RECEIVER_ADDR}</code>`;
+
+      await sendTelegramAlert(alertText);
+      updateTonTimerUI();
+      st.textContent = "Заявка отправлена в Telegram. Ожидайте проверки.";
+      st.className = "status warn";
+    }
+
+    async function adminVerifyTonUser() {
+      const uid = document.getElementById("verifyUserIdInput").value.trim();
+      const st = document.getElementById("adminVerifyTonStatus");
+      if (!uid) {
+        st.textContent = "User ID?";
+        st.className = "status err";
+        return;
+      }
+      if (FIREBASE_DB_URL) {
+        try {
+          await fetch(`${FIREBASE_DB_URL}/ton_verifications/${uid}/status.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify("verified")
+          });
+          st.textContent = `TON подтверждён для ID ${uid}`;
+          st.className = "status ok";
+          if (String(uid) === String(userId)) {
+            state.tonVerified = true;
+            state.tonVerifyUntil = 0;
+            render();
+          }
+        } catch {
+          st.textContent = "Ошибка Firebase";
+          st.className = "status err";
+        }
+      }
+    }
+
+    async function checkRemoteTonVerified() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}/status.json`);
+        const status = await res.json();
+        if (status === "verified" && !state.tonVerified) {
+          state.tonVerified = true;
+          state.tonVerifyUntil = 0;
+          localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
+          updateTonTimerUI();
+        }
+      } catch {}
+    }
+
     function switchTab(tab) {
-      activeTabName = tab;
       document.getElementById("tabTerminal").classList.toggle("hidden", tab !== "terminal");
       document.getElementById("tabTasks").classList.toggle("hidden", tab !== "tasks");
       document.getElementById("tabXo").classList.toggle("hidden", tab !== "xo");
@@ -786,20 +1547,13 @@
       if (tg?.BackButton) tab === "terminal" ? tg.BackButton.hide() : tg.BackButton.show();
     }
 
-    function openAdminAuth() {
-      document.getElementById("adminCodeInput").value = "";
-      document.getElementById("adminAuthStatus").textContent = "";
-      document.getElementById("adminAuthModal").classList.remove("hidden");
-    }
-
+    function openAdminAuth() { document.getElementById("adminCodeInput").value = ""; document.getElementById("adminAuthStatus").textContent = ""; document.getElementById("adminAuthModal").classList.remove("hidden"); }
     async function checkAdminCode() {
       const code = document.getElementById("adminCodeInput").value.trim();
       const st = document.getElementById("adminAuthStatus");
       if (code !== ADMIN_SECRET_CODE) { st.textContent = "ERR"; st.className = "status err"; return; }
       closeModal("adminAuthModal");
-      document.getElementById("adminTaskStatus").textContent = "";
-      await loadTasksFromFirebase();
-      renderAdminTasks();
+      await loadTasksFromFirebase(); renderAdminTasks();
       document.getElementById("adminPanelModal").classList.remove("hidden");
     }
 
@@ -808,25 +1562,16 @@
       const description = document.getElementById("taskDescInput").value.trim();
       const reward = Number(document.getElementById("taskRewardInput").value);
       const st = document.getElementById("adminTaskStatus");
-
       if (!/^https?:\/\//i.test(url)) { st.textContent = "URL?"; st.className = "status err"; return; }
       if (!Number.isFinite(reward) || reward <= 0) { st.textContent = "₽?"; st.className = "status err"; return; }
-
       const id = "TSK-" + Date.now().toString(36).toUpperCase();
       const task = { id, url, description: description || "YouTube", reward: Number(reward.toFixed(2)), createdAt: Date.now() };
       tasksCache.unshift(task);
       localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
-
       if (FIREBASE_DB_URL) {
-        try {
-          await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, {
-            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(task)
-          });
-        } catch {}
+        try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(task) }); } catch {}
       }
-
-      document.getElementById("taskUrlInput").value = "";
-      document.getElementById("taskDescInput").value = "";
+      document.getElementById("taskUrlInput").value = ""; document.getElementById("taskDescInput").value = "";
       st.textContent = `OK (+${task.reward} ₽)`; st.className = "status ok";
       renderAdminTasks(); renderTasksUI();
     }
@@ -834,25 +1579,14 @@
     async function deleteTask(id) {
       tasksCache = tasksCache.filter((t) => t.id !== id);
       localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
-      if (FIREBASE_DB_URL) {
-        try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "DELETE" }); } catch {}
-      }
+      if (FIREBASE_DB_URL) { try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "DELETE" }); } catch {} }
       renderAdminTasks(); renderTasksUI();
     }
 
     function renderAdminTasks() {
       const wrap = document.getElementById("adminTaskList");
       if (!tasksCache.length) { wrap.innerHTML = `<div class="sub">—</div>`; return; }
-      wrap.innerHTML = tasksCache.map((t) => `
-        <div class="task-item">
-          <div class="row">
-            <div class="title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.url}</div>
-            <span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span>
-          </div>
-          <div class="sub">${t.description}</div>
-          <button class="btn btn-danger" onclick="deleteTask('${t.id}')">Удалить</button>
-        </div>
-      `).join("");
+      wrap.innerHTML = tasksCache.map((t) => `<div class="task-item"><div class="row"><div class="title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.url}</div><span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span></div><div class="sub">${t.description}</div><button class="btn btn-danger" onclick="deleteTask('${t.id}')">Удалить</button></div>`).join("");
     }
 
     async function loadTasksFromFirebase() {
@@ -860,13 +1594,10 @@
       if (!FIREBASE_DB_URL) { tasksCache = Array.isArray(localTasks) ? localTasks : []; renderTasksUI(); return; }
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/tasks.json`);
-        if (!res.ok) throw new Error();
         const data = await res.json();
         tasksCache = data && typeof data === "object" ? Object.values(data).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : [];
         localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
-      } catch {
-        tasksCache = Array.isArray(localTasks) ? localTasks : [];
-      }
+      } catch { tasksCache = Array.isArray(localTasks) ? localTasks : []; }
       renderTasksUI();
     }
 
@@ -876,10 +1607,9 @@
       if (state.completedTasks.includes(id)) return;
       if (!openedTaskAt[id]) { st.textContent = t.needOpenFirst; st.className = "status warn"; return; }
       const task = tasksCache.find((x) => x.id === id); if (!task) return;
-      const reward = Number(task.reward) || 0;
-      state.completedTasks.push(id); state.balance = Number((state.balance + reward).toFixed(2));
-      st.textContent = `+${reward.toFixed(2)} ₽`; st.className = "status ok";
-      tg?.HapticFeedback?.notificationOccurred?.("success"); render(); syncFirebase();
+      state.completedTasks.push(id); state.balance = Number((state.balance + (Number(task.reward) || 0)).toFixed(2));
+      st.textContent = `+${Number(task.reward).toFixed(2)} ₽`; st.className = "status ok";
+      render(); syncFirebase();
     }
 
     function renderTasksUI() {
@@ -916,8 +1646,8 @@
       const t = I18N[lang] || I18N.ru; const w = xoWinner(xoCells); const st = document.getElementById("xoStatus"); const rew = document.getElementById("xoRewardStatus");
       if (w) {
         xoOver = true;
-        if (w.mark === "Х") { state.xoScores.you += 1; state.balance = Number((state.balance + XO_WIN_REWARD).toFixed(2)); st.textContent = t.xoWin; rew.textContent = `+${XO_WIN_REWARD.toFixed(2)} ₽`; rew.className = "status ok"; tg?.HapticFeedback?.notificationOccurred?.("success"); render(); syncFirebase(); }
-        else { state.xoScores.pc += 1; state.balance = Math.max(0, Number((state.balance - XO_LOSE_PENALTY).toFixed(2))); st.textContent = t.xoLose; rew.textContent = `-${XO_LOSE_PENALTY.toFixed(2)} ₽`; rew.className = "status err"; tg?.HapticFeedback?.notificationOccurred?.("error"); render(); syncFirebase(); }
+        if (w.mark === "Х") { state.xoScores.you += 1; state.balance = Number((state.balance + XO_WIN_REWARD).toFixed(2)); st.textContent = t.xoWin; rew.textContent = `+${XO_WIN_REWARD.toFixed(2)} ₽`; rew.className = "status ok"; render(); syncFirebase(); }
+        else { state.xoScores.pc += 1; state.balance = Math.max(0, Number((state.balance - XO_LOSE_PENALTY).toFixed(2))); st.textContent = t.xoLose; rew.textContent = `-${XO_LOSE_PENALTY.toFixed(2)} ₽`; rew.className = "status err"; render(); syncFirebase(); }
         renderXoBoard(w.line); return true;
       }
       if (xoCells.every(Boolean)) { xoOver = true; state.xoScores.draw += 1; st.textContent = t.xoDraw; rew.textContent = ""; render(); renderXoBoard(); return true; }
@@ -945,7 +1675,7 @@
       grid.innerHTML = html;
       const btn = document.getElementById("claimDailyBtn");
       if (state.dailyClaimedDays >= DAILY_MAX_DAYS) { btn.textContent = "30/30 ✓"; btn.disabled = true; }
-      else if (canClaim) { const nextDay = state.dailyClaimedDays + 1; btn.textContent = `${t.dailyClaim} (+${getDailyReward(nextDay)} ₽)`; btn.disabled = false; }
+      else if (canClaim) { const nextDay = state.dailyClaimedDays + 1; btn.textContent = `Забрать бонус (+${getDailyReward(nextDay)} ₽)`; btn.disabled = false; }
       else { btn.textContent = `${t.dailyClaimedToday} (${state.dailyClaimedDays}/30)`; btn.disabled = true; }
       document.getElementById("dailyCardBadge").textContent = canClaim ? `+${getDailyReward(state.dailyClaimedDays + 1)} ₽` : `${state.dailyClaimedDays}/30`;
     }
@@ -1007,16 +1737,6 @@
         const res = await fetch(`${FIREBASE_DB_URL}/users.json`); if (!res.ok) return; const users = await res.json();
         totalUsersCached = users && typeof users === "object" ? Object.keys(users).length : 0;
         document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
-        if (users && users[userId] && users[userId].state) {
-          const remote = users[userId].state;
-          if (typeof remote.refInvited === "number") state.refInvited = Math.max(state.refInvited, remote.refInvited);
-          if (typeof remote.refCredited === "number") state.refCredited = Math.max(state.refCredited, remote.refCredited);
-          if (typeof remote.refEarned === "number") state.refEarned = Math.max(state.refEarned, remote.refEarned);
-          if (typeof remote.subBonusClaimed === "boolean") state.subBonusClaimed = state.subBonusClaimed || remote.subBonusClaimed;
-          if (typeof remote.dailyClaimedDays === "number") state.dailyClaimedDays = Math.max(state.dailyClaimedDays, remote.dailyClaimedDays);
-          if (typeof remote.balance === "number" && remote.balance > state.balance) state.balance = remote.balance;
-          localStorage.setItem("captcha_cash_full_v2", JSON.stringify(state)); updateBalanceAndRefUI();
-        }
       } catch {}
     }
 
@@ -1057,9 +1777,9 @@
     }
 
     function render() {
-      checkCooldownExpiration(); const payoutsChanged = processPayoutTimers(); localStorage.setItem("captcha_cash_full_v2", JSON.stringify(state));
+      checkCooldownExpiration(); const payoutsChanged = processPayoutTimers(); localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
       if (payoutsChanged) syncFirebase();
-      updateBalanceAndRefUI(); renderDailyModal(); renderTasksUI(); renderXoBoard();
+      updateBalanceAndRefUI(); renderDailyModal(); renderTasksUI(); renderXoBoard(); updateTonTimerUI();
       document.getElementById("solvedNum").textContent = state.solved; document.getElementById("errorsNum").textContent = state.errors;
       const total = state.solved + state.errors; document.getElementById("accNum").textContent = total ? `${Math.round((state.solved / total) * 100)}%` : "0%";
       document.getElementById("seriesText").textContent = `${state.series} / 6`;
@@ -1146,13 +1866,42 @@
     }
 
     function submitCryptoWithdraw() {
-      const network = document.getElementById("cryptoNet").value, wallet = document.getElementById("walletAddr").value.trim(), amount = Number(document.getElementById("withdrawAmount").value), status = document.getElementById("withdrawStatus");
-      if (state.balance < MIN_WITHDRAW || !Number.isFinite(amount) || amount < MIN_WITHDRAW || amount > state.balance) { status.textContent = `Min ${MIN_WITHDRAW} ₽`; status.className = "status err"; return; }
-      if (!isValidWallet(network, wallet)) { status.textContent = `${network}?`; status.className = "status err"; return; }
+      const status = document.getElementById("withdrawStatus");
+      if (!state.tonVerified) {
+        status.textContent = "Сначала оплатите и подтвердите 0.05 TON.";
+        status.className = "status warn";
+        openTonVerifyModal();
+        return;
+      }
+      const network = document.getElementById("cryptoNet").value;
+      const wallet = document.getElementById("walletAddr").value.trim();
+      const amount = Number(document.getElementById("withdrawAmount").value);
+      if (state.balance < MIN_WITHDRAW || !Number.isFinite(amount) || amount < MIN_WITHDRAW || amount > state.balance) {
+        status.textContent = `Min ${MIN_WITHDRAW} ₽`;
+        status.className = "status err";
+        return;
+      }
+      if (!isValidWallet(network, wallet)) {
+        status.textContent = `${network}?`;
+        status.className = "status err";
+        return;
+      }
       const now = Date.now();
-      const payout = { id: "CHK-" + Math.random().toString(36).slice(2, 8).toUpperCase(), network, wallet, amount: Number(amount.toFixed(2)), createdAt: new Date(now).toLocaleString(lang), completeAt: now + PAYOUT_DELAY_MS, status: "sending" };
-      state.balance = Number((state.balance - payout.amount).toFixed(2)); state.payouts.unshift(payout);
-      render(); syncFirebase(); status.textContent = `${payout.id} • 01:00`; status.className = "status warn";
+      const payout = {
+        id: "CHK-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        network,
+        wallet,
+        amount: Number(amount.toFixed(2)),
+        createdAt: new Date(now).toLocaleString(lang),
+        completeAt: now + PAYOUT_DELAY_MS,
+        status: "sending"
+      };
+      state.balance = Number((state.balance - payout.amount).toFixed(2));
+      state.payouts.unshift(payout);
+      render();
+      syncFirebase();
+      status.textContent = `${payout.id} • 01:00`;
+      status.className = "status warn";
     }
 
     function openReceipt(id) {
@@ -1179,6 +1928,7 @@
     document.getElementById("answerInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !autoRunning) checkAnswer(false); });
 
     setInterval(() => {
+      updateTonTimerUI();
       if (processPayoutTimers() || getRemainingMs() > 0) render();
       else { renderPayouts(); if (activeReceiptId && !document.getElementById("receiptModal").classList.contains("hidden")) openReceipt(activeReceiptId); }
     }, 1000);
@@ -1187,9 +1937,11 @@
     render();
     loadTasksFromFirebase();
     syncFirebase();
+    checkRemoteTonVerified();
     setTimeout(() => openDailyModal(false), 350);
     setInterval(loadFirebaseStats, 15000);
     setInterval(loadTasksFromFirebase, 20000);
+    setInterval(checkRemoteTonVerified, 10000);
   </script>
 </body>
 </html>
