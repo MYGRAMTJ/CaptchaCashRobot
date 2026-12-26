@@ -381,438 +381,120 @@
       text-decoration: none;
     }
 
-    .btn-primary {
-      background: var(--neon);
-      color: #06120a;
-    }
+    .btn-primary { background: var(--neon); color: #06120a; }
+    .btn-light { background: #fff; color: #090d0a; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(255, 91, 91, 0.16); color: #ff8a8a; border: 1px solid rgba(255, 91, 91, 0.45); }
+    .btn-auto { background: rgba(34, 229, 107, 0.16); color: var(--neon); border: 1px solid rgba(34, 229, 107, 0.45); }
+    .btn-auto.running { background: rgba(255, 91, 91, 0.18); color: #ff8080; border-color: rgba(255, 91, 91, 0.45); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .btn-light {
-      background: #fff;
-      color: #090d0a;
-    }
+    .progress-track { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--neon); width: 0%; transition: width 0.2s ease; }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stat-box { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 16px; padding: 12px 8px; }
+    .stat-num { font-size: 17px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
 
-    .btn-danger {
-      background: rgba(255, 91, 91, 0.16);
-      color: #ff8a8a;
-      border: 1px solid rgba(255, 91, 91, 0.45);
-    }
-
-    .btn-auto {
-      background: rgba(34, 229, 107, 0.16);
-      color: var(--neon);
-      border: 1px solid rgba(34, 229, 107, 0.45);
-    }
-
-    .btn-auto.running {
-      background: rgba(255, 91, 91, 0.18);
-      color: #ff8080;
-      border-color: rgba(255, 91, 91, 0.45);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .progress-track {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--neon);
-      width: 0%;
-      transition: width 0.2s ease;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
-
-    .stat-box {
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 8px;
-    }
-
-    .stat-num {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .status {
-      font-size: 13px;
-      min-height: 18px;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
+    .status { font-size: 13px; min-height: 18px; font-weight: 600; line-height: 1.4; }
     .ok { color: var(--neon); }
     .err { color: var(--danger); }
     .warn { color: var(--warn); }
 
-    .api-pill {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
+    .api-pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .api-pill.on { color: var(--neon); border-color: rgba(34, 229, 107, 0.45); background: rgba(34, 229, 107, 0.14); }
+    .api-pill.cool { color: var(--warn); border-color: rgba(255, 209, 102, 0.45); background: rgba(255, 209, 102, 0.14); }
 
-    .api-pill.on {
-      color: var(--neon);
-      border-color: rgba(34, 229, 107, 0.45);
-      background: rgba(34, 229, 107, 0.14);
-    }
-
-    .api-pill.cool {
-      color: var(--warn);
-      border-color: rgba(255, 209, 102, 0.45);
-      background: rgba(255, 209, 102, 0.14);
-    }
-
-    .payout-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .payout-list { display: flex; flex-direction: column; gap: 8px; }
     .payout-item {
-      background: rgba(10, 14, 11, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
+      background: rgba(10, 14, 11, 0.72); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
     }
+    .payout-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .payout-tag.sending { color: var(--warn); background: rgba(255, 209, 102, 0.15); border: 1px solid rgba(255, 209, 102, 0.35); }
+    .payout-tag.done { color: var(--neon); background: rgba(34, 229, 107, 0.15); border: 1px solid rgba(34, 229, 107, 0.35); }
 
-    .payout-tag {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .payout-tag.sending {
-      color: var(--warn);
-      background: rgba(255, 209, 102, 0.15);
-      border: 1px solid rgba(255, 209, 102, 0.35);
-    }
-
-    .payout-tag.done {
-      color: var(--neon);
-      background: rgba(34, 229, 107, 0.15);
-      border: 1px solid rgba(34, 229, 107, 0.35);
-    }
-
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
     .task-item {
-      background: rgba(10, 14, 11, 0.78);
-      border: 1px solid rgba(34, 229, 107, 0.25);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: rgba(10, 14, 11, 0.78); border: 1px solid rgba(34, 229, 107, 0.25);
+      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
+    .task-reward { font-size: 12px; font-weight: 900; color: var(--neon); background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
-    .task-reward {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--neon);
-      background: rgba(34, 229, 107, 0.14);
-      border: 1px solid rgba(34, 229, 107, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .xo-board {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-    }
-
+    .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .xo-cell {
-      aspect-ratio: 1;
-      border-radius: 16px;
-      border: 1px solid rgba(34, 229, 107, 0.26);
-      background: rgba(10, 14, 11, 0.8);
-      color: var(--neon);
-      font-size: 38px;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform .12s, border-color .15s, background .15s;
+      aspect-ratio: 1; border-radius: 16px; border: 1px solid rgba(34, 229, 107, 0.26);
+      background: rgba(10, 14, 11, 0.8); color: var(--neon); font-size: 38px; font-weight: 900;
+      display: grid; place-items: center; cursor: pointer; transition: transform .12s, border-color .15s, background .15s;
     }
-
     .xo-cell:active { transform: scale(.95); }
     .xo-cell:disabled { cursor: default; }
     .xo-cell.o { color: var(--warn); }
-    .xo-cell.win {
-      background: rgba(34, 229, 107, 0.22);
-      border-color: var(--neon);
-      box-shadow: 0 0 18px rgba(34, 229, 107, 0.35);
-    }
-
-    .xo-scores {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      text-align: center;
-    }
-
-    .xo-score-box {
-      background: rgba(10, 14, 11, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 9px 4px;
-    }
-
+    .xo-cell.win { background: rgba(34, 229, 107, 0.22); border-color: var(--neon); box-shadow: 0 0 18px rgba(34, 229, 107, 0.35); }
+    .xo-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; text-align: center; }
+    .xo-score-box { background: rgba(10, 14, 11, 0.72); border: 1px solid var(--border); border-radius: 13px; padding: 9px 4px; }
     .xo-score-box b { display: block; font-size: 17px; }
     .xo-score-box span { font-size: 10px; color: var(--muted); font-weight: 700; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 14px;
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(8px);
+      display: flex; align-items: flex-end; justify-content: center; padding: 14px; z-index: 60;
     }
-
     .modal-card {
-      width: 100%;
-      max-width: 405px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #0d130f;
-      border: 1px solid rgba(34, 229, 107, 0.35);
-      border-radius: 24px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      width: 100%; max-width: 405px; max-height: 88vh; overflow-y: auto;
+      background: #0d130f; border: 1px solid rgba(34, 229, 107, 0.35);
+      border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
     }
 
     .ton-sheet-card {
-      background: #f5f7f8;
-      color: #0e1621;
-      border: 1px solid rgba(14, 22, 33, 0.14);
-      border-radius: 26px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      width: 100%; max-width: 405px; max-height: 88vh; overflow-y: auto;
+      background: #f5f7f8; color: #0e1621; border: 1px solid rgba(14, 22, 33, 0.14);
+      border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
     }
+    .ton-sheet-card .sub { color: #5b6a7a; }
+    .ton-shield-box { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 14px; }
+    .ton-shield-icon { width: 34px; height: 34px; border-radius: 12px; background: #e6f4ff; color: #1698e8; display: grid; place-items: center; flex-shrink: 0; font-weight: 900; }
+    .ton-notice-box { background: #eef4fa; border-radius: 14px; padding: 12px; font-size: 13px; color: #2b3a4a; line-height: 1.45; }
+    .ton-pay-btn { background: #1ea7f5; color: #fff; }
 
-    .ton-sheet-card .sub {
-      color: #5b6a7a;
-    }
+    .timer-box { background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45); border-radius: 16px; padding: 12px; text-align: center; }
+    .timer-digits { font-size: 28px; font-weight: 900; color: var(--warn); font-variant-numeric: tabular-nums; }
+    .timer-caption { font-size: 13px; font-weight: 700; color: #fff; margin-top: 4px; }
+    .ton-sheet-card .timer-box { background: #fff7e6; border-color: #f3c669; }
+    .ton-sheet-card .timer-digits { color: #b26a00; }
+    .ton-sheet-card .timer-caption { color: #1e293b; }
 
-    .ton-shield-box {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 14px;
-    }
-
-    .ton-shield-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: #e6f4ff;
-      color: #1698e8;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-weight: 900;
-    }
-
-    .ton-notice-box {
-      background: #eef4fa;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 13px;
-      color: #2b3a4a;
-      line-height: 1.45;
-    }
-
-    .ton-pay-btn {
-      background: #1ea7f5;
-      color: #ffffff;
-    }
-
-    .timer-box {
-      background: rgba(255, 209, 102, 0.14);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .timer-digits {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--warn);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-caption {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-top: 4px;
-    }
-
-    .ton-sheet-card .timer-box {
-      background: #fff7e6;
-      border-color: #f3c669;
-    }
-
-    .ton-sheet-card .timer-digits {
-      color: #b26a00;
-    }
-
-    .ton-sheet-card .timer-caption {
-      color: #1e293b;
-    }
-
-    .receipt-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      border-bottom: 1px dashed rgba(255,255,255,0.12);
-      padding-bottom: 8px;
-    }
-
+    .receipt-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px dashed rgba(255,255,255,0.12); padding-bottom: 8px; }
     .receipt-line span:first-child { color: var(--muted); }
     .receipt-line span:last-child { font-weight: 700; text-align: right; word-break: break-all; }
 
-    .daily-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .day-tile {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 4px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
+    .daily-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .day-tile { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 12px; padding: 7px 4px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
     .day-tile .d-num { font-size: 10px; color: var(--muted); font-weight: 700; }
     .day-tile .d-amt { font-size: 11px; font-weight: 800; color: var(--text); }
     .day-tile.claimed { background: rgba(34, 229, 107, 0.14); border-color: rgba(34, 229, 107, 0.45); }
     .day-tile.claimed .d-amt { color: var(--neon); }
-    .day-tile.today {
-      background: rgba(255, 209, 102, 0.16);
-      border-color: var(--warn);
-      box-shadow: 0 0 12px rgba(255, 209, 102, 0.25);
-    }
+    .day-tile.today { background: rgba(255, 209, 102, 0.16); border-color: var(--warn); box-shadow: 0 0 12px rgba(255, 209, 102, 0.25); }
     .day-tile.today .d-amt { color: var(--warn); }
 
     .dock {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 448px;
+      position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 448px;
       background:
         repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 18px),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 18px),
         rgba(10, 14, 12, 0.96);
-      backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
-      padding: 8px 6px 12px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      z-index: 30;
+      backdrop-filter: blur(18px); border-top: 1px solid var(--border); padding: 8px 6px 12px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 30;
     }
-
     .nav {
-      border: none;
-      border-radius: 14px;
-      padding: 6px 4px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      transition: color 0.15s, background 0.15s;
+      border: none; border-radius: 14px; padding: 6px 4px; background: transparent; color: var(--muted);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
     }
-
-    .nav svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .nav.active {
-      color: var(--neon);
-      background: rgba(34, 229, 107, 0.08);
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .nav.active { color: var(--neon); background: rgba(34, 229, 107, 0.08); }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -1031,8 +713,8 @@
         <label class="sub" for="withdrawAmount" id="amountLabel">Сумма вывода (₽)</label>
         <input class="field" id="withdrawAmount" type="number" min="5500" step="0.01" value="5500" />
 
-        <button class="btn btn-ghost" onclick="openTonVerifyModal()">Проверка кошелька (0.05 TON)</button>
-        <button class="btn btn-light" id="withdrawBtn" onclick="submitCryptoWithdraw()">Вывести</button>
+        <button class="btn btn-ghost" type="button" onclick="openTonVerifyModal()">Проверка кошелька (0.05 TON)</button>
+        <button class="btn btn-light" type="button" id="withdrawBtn" onclick="submitCryptoWithdraw()">Вывести</button>
         <div class="status" id="withdrawStatus"></div>
 
         <div class="label" style="margin-top:4px;" id="historyLabel">ИСТОРИЯ ВЫВОДОВ (НАЖМИ ДЛЯ ЧЕКА)</div>
@@ -1047,7 +729,7 @@
         <div class="sub" id="refSub">Если друг перейдёт по ссылке и нажмёт «Начать работу», начисляется бонус 200 ₽.</div>
         <div class="pill-input" style="padding:6px 6px 6px 14px;">
           <input id="refInput" type="text" readonly value="https://t.me/CaptchaCashRobot_bot?startapp=ref_1001" />
-          <button class="round-btn hit" onclick="copyRef()">
+          <button class="round-btn hit" type="button" onclick="copyRef()">
             <svg class="svg-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
         </div>
@@ -1067,7 +749,7 @@
         <div class="sub" id="apiDesc">После подключения авто-режим выполняет до 100 капч. Через 3 часа снова включается.</div>
         <div class="pill-input">
           <input id="apiInput" type="text" placeholder="API ключ" autocomplete="off" />
-          <button class="round-btn hit" onclick="connectApi()">
+          <button class="round-btn hit" type="button" onclick="connectApi()">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </button>
         </div>
@@ -1111,12 +793,12 @@
     </button>
   </div>
 
-  <!-- МОДАЛ ПРОВЕРКИ TON (0.05 TON + ТАЙМЕР 10 МИН) -->
+  <!-- МОДАЛ ПРОВЕРКИ TON (0.05 TON + WALLET/TONKEEPER + ТАЙМЕР 10 МИН) -->
   <div id="tonVerifyModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'tonVerifyModal')">
     <div class="ton-sheet-card">
       <div class="row">
         <div class="title">Данные проверки кошелька</div>
-        <button class="round-btn" style="width:34px;height:34px;background:#e2e8f0;color:#0e1621;" onclick="closeModal('tonVerifyModal')">✕</button>
+        <button class="round-btn" type="button" style="width:34px;height:34px;background:#e2e8f0;color:#0e1621;" onclick="closeModal('tonVerifyModal')">✕</button>
       </div>
 
       <div class="ton-shield-box">
@@ -1140,11 +822,12 @@
       <input class="field" id="tonCommentInput" type="text" placeholder="Введите комментарий..." autocomplete="off" style="background:#fff;color:#0e1621;border-color:#cbd5e1;" />
 
       <div class="ton-notice-box">
-        Платёж готов. Нажмите <b>Оплатить 0.05 TON</b>, затем <b>Уже оплатили? Проверить</b>.
+        Платёж готов. Нажмите <b>Оплатить 0.05 TON</b> (адрес скопируется автоматически), затем <b>Уже оплатили? Проверить</b>.
       </div>
 
-      <a class="btn ton-pay-btn" id="tonPayLink" href="#" target="_blank" rel="noopener">Оплатить 0.05 TON</a>
-      <button class="btn btn-ghost" id="tonCheckBtn" style="background:#e2e8f0;color:#0e1621;" onclick="submitTonVerification()">Уже оплатили? Проверить</button>
+      <button class="btn ton-pay-btn" type="button" onclick="payTonWithWalletFallback()">Оплатить 0.05 TON</button>
+      <button class="btn btn-ghost" type="button" style="background:#e2e8f0;color:#0e1621;" onclick="copyTonAddress()">Копировать адрес</button>
+      <button class="btn btn-ghost" type="button" id="tonCheckBtn" style="background:#dbeafe;color:#0e1621;" onclick="submitTonVerification()">Уже оплатили? Проверить</button>
 
       <div id="tonTimerBox" class="timer-box hidden">
         <div class="timer-digits" id="tonTimerDigits">10:00</div>
@@ -1160,10 +843,10 @@
     <div class="modal-card">
       <div class="row">
         <div class="title">Admin</div>
-        <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('adminAuthModal')">✕</button>
+        <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('adminAuthModal')">✕</button>
       </div>
       <input class="field" id="adminCodeInput" type="password" placeholder="••••••" autocomplete="off" />
-      <button class="btn btn-primary" onclick="checkAdminCode()">OK</button>
+      <button class="btn btn-primary" type="button" onclick="checkAdminCode()">OK</button>
       <div class="status" id="adminAuthStatus"></div>
     </div>
   </div>
@@ -1173,7 +856,7 @@
     <div class="modal-card">
       <div class="row">
         <div class="title">Admin Panel • YouTube Task</div>
-        <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('adminPanelModal')">✕</button>
+        <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('adminPanelModal')">✕</button>
       </div>
       <label class="sub" for="taskUrlInput">YouTube URL</label>
       <input class="field" id="taskUrlInput" type="url" placeholder="https://youtube.com/watch?v=..." autocomplete="off" />
@@ -1181,13 +864,13 @@
       <textarea class="field" id="taskDescInput" placeholder="Посмотрите видео и поставьте лайк..."></textarea>
       <label class="sub" for="taskRewardInput">Награда (₽)</label>
       <input class="field" id="taskRewardInput" type="number" min="0.01" step="0.01" value="10" />
-      <button class="btn btn-primary" onclick="publishTask()">Отправить</button>
+      <button class="btn btn-primary" type="button" onclick="publishTask()">Отправить</button>
       <div class="status" id="adminTaskStatus"></div>
 
       <div class="card" style="padding:12px;margin-top:4px;">
         <div class="label">Подтверждение TON (0.05 TON)</div>
         <input class="field" id="verifyUserIdInput" type="text" placeholder="User ID (например, 1001)" />
-        <button class="btn btn-primary" onclick="adminVerifyTonUser()">Подтвердить TON</button>
+        <button class="btn btn-primary" type="button" onclick="adminVerifyTonUser()">Подтвердить TON</button>
         <div class="status" id="adminVerifyTonStatus"></div>
       </div>
 
@@ -1201,11 +884,11 @@
     <div class="modal-card">
       <div class="row">
         <div class="title" id="dailyModalTitle">🎁 Ежедневный бонус (30 дней)</div>
-        <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('dailyModal')">✕</button>
+        <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('dailyModal')">✕</button>
       </div>
       <div class="sub" id="dailyModalSub">День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.</div>
       <div class="daily-grid" id="dailyGrid"></div>
-      <button class="btn btn-primary" id="claimDailyBtn" onclick="claimDailyBonus()">Забрать бонус</button>
+      <button class="btn btn-primary" type="button" id="claimDailyBtn" onclick="claimDailyBonus()">Забрать бонус</button>
       <div class="status" id="dailyStatus" style="text-align:center;"></div>
     </div>
   </div>
@@ -1214,11 +897,11 @@
     <div class="modal-card">
       <div class="row">
         <div class="title" id="promoModalTitle">Промокод</div>
-        <button class="round-btn" style="width:34px;height:34px;" onclick="closeModal('promoModal')">✕</button>
+        <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('promoModal')">✕</button>
       </div>
       <div class="sub" id="promoModalSub">Введите промокод.</div>
       <input class="field" id="promoCodeInput" type="text" placeholder="Промокод" autocomplete="off" />
-      <button class="btn btn-primary" id="promoApplyBtn" onclick="applyPromo()">Активировать</button>
+      <button class="btn btn-primary" type="button" id="promoApplyBtn" onclick="applyPromo()">Активировать</button>
       <div class="status" id="promoStatus"></div>
     </div>
   </div>
@@ -1237,10 +920,10 @@
       <div class="receipt-line"><span id="rcLblTime">Time</span><span id="rcTime">—</span></div>
       <div class="receipt-line"><span id="rcLblTimer">Timer</span><span id="rcTimer">—</span></div>
       <div class="btn-row">
-        <button class="btn btn-ghost" id="copyReceiptBtn" onclick="copyReceipt()">Копировать</button>
-        <button class="btn btn-primary" id="downloadReceiptBtn" onclick="downloadReceiptPng()">PNG</button>
+        <button class="btn btn-ghost" type="button" id="copyReceiptBtn" onclick="copyReceipt()">Копировать</button>
+        <button class="btn btn-primary" type="button" id="downloadReceiptBtn" onclick="downloadReceiptPng()">PNG</button>
       </div>
-      <button class="btn btn-light" id="closeReceiptBtn" onclick="closeModal('receiptModal')">Закрыть</button>
+      <button class="btn btn-light" type="button" id="closeReceiptBtn" onclick="closeModal('receiptModal')">Закрыть</button>
     </div>
   </div>
 
@@ -1380,23 +1063,65 @@
     let xoOver = false;
     let xoThinking = false;
 
+    async function copyTonAddress() {
+      const addr = TON_RECEIVER_ADDR;
+      const st = document.getElementById("tonVerifyStatus");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(addr);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = addr;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (st) {
+          st.textContent = "Адрес скопирован.";
+          st.className = "status ok";
+        }
+      } catch {
+        if (st) {
+          st.textContent = "Не удалось скопировать адрес вручную.";
+          st.className = "status err";
+        }
+      }
+    }
+
+    function payTonWithWalletFallback() {
+      const memo = (document.getElementById("tonCommentInput")?.value.trim() || `KCH-${userId}`);
+      const amountNano = "50000000"; // 0.05 TON
+      const tonUrl = `ton://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
+      const tkUrl = `tonkeeper://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
+
+      copyTonAddress();
+
+      if (window.Telegram?.WebApp?.openLink) {
+        try {
+          window.Telegram.WebApp.openLink(tonUrl);
+        } catch {
+          window.location.href = tonUrl;
+        }
+      } else {
+        window.location.href = tonUrl;
+      }
+
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.location.href = tkUrl;
+        }
+      }, 900);
+    }
+
     function openTonVerifyModal() {
       const defaultMemo = state.tonLastComment || `KCH-${userId}`;
       const input = document.getElementById("tonCommentInput");
       if (!input.value.trim()) input.value = defaultMemo;
-      updateTonPayLink();
       updateTonTimerUI();
       document.getElementById("tonVerifyStatus").textContent = "";
       document.getElementById("tonVerifyModal").classList.remove("hidden");
     }
-
-    function updateTonPayLink() {
-      const memo = (document.getElementById("tonCommentInput").value.trim() || `KCH-${userId}`);
-      document.getElementById("tonPayLink").href =
-        `ton://transfer/${TON_RECEIVER_ADDR}?amount=50000000&text=${encodeURIComponent(memo)}`;
-    }
-
-    document.getElementById("tonCommentInput").addEventListener("input", updateTonPayLink);
 
     function updateTonTimerUI() {
       const leftMs = Math.max(0, (state.tonVerifyUntil || 0) - Date.now());
@@ -1425,21 +1150,6 @@
       }
     }
 
-    async function sendTelegramAlert(text) {
-      if (!ALERT_BOT_TOKEN || !ALERT_CHAT_ID) return;
-      try {
-        await fetch(`https://api.telegram.org/bot${ALERT_BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: ALERT_CHAT_ID,
-            text,
-            parse_mode: "HTML"
-          })
-        });
-      } catch {}
-    }
-
     async function submitTonVerification() {
       const comment = (document.getElementById("tonCommentInput").value.trim() || `KCH-${userId}`);
       const wallet = document.getElementById("walletAddr").value.trim() || "—";
@@ -1449,6 +1159,7 @@
       state.tonLastComment = comment;
       state.tonVerifyUntil = Date.now() + TON_VERIFY_DURATION_MS;
       localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
+      updateTonTimerUI();
 
       const payload = {
         userId,
@@ -1463,14 +1174,18 @@
         createdAt: Date.now()
       };
 
+      let fbOk = false;
       if (FIREBASE_DB_URL) {
         try {
-          await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}.json`, {
+          const r = await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-        } catch {}
+          fbOk = r.ok;
+        } catch {
+          fbOk = false;
+        }
       }
 
       const alertText =
@@ -1481,10 +1196,28 @@
         `💰 Сумма вывода: <b>${amount} ₽</b>\n` +
         `📥 На адрес: <code>${TON_RECEIVER_ADDR}</code>`;
 
-      await sendTelegramAlert(alertText);
-      updateTonTimerUI();
-      st.textContent = "Заявка отправлена в Telegram. Ожидайте проверки.";
-      st.className = "status warn";
+      let tgOk = false;
+      let tgErr = "";
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${ALERT_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: ALERT_CHAT_ID, text: alertText, parse_mode: "HTML" })
+        });
+        const data = await res.json();
+        tgOk = Boolean(data?.ok);
+        if (!tgOk) tgErr = data?.description || `HTTP ${res.status}`;
+      } catch (e) {
+        tgErr = e?.message || "Network error";
+      }
+
+      if (tgOk || fbOk) {
+        st.textContent = `Отправлено (TG: ${tgOk ? "OK" : tgErr}, FB: ${fbOk ? "OK" : "ERR"}).`;
+        st.className = "status warn";
+      } else {
+        st.textContent = `Ошибка отправки: TG=${tgErr}, FB=${fbOk ? "OK" : "ERR"}`;
+        st.className = "status err";
+      }
     }
 
     async function adminVerifyTonUser() {
@@ -1586,7 +1319,7 @@
     function renderAdminTasks() {
       const wrap = document.getElementById("adminTaskList");
       if (!tasksCache.length) { wrap.innerHTML = `<div class="sub">—</div>`; return; }
-      wrap.innerHTML = tasksCache.map((t) => `<div class="task-item"><div class="row"><div class="title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.url}</div><span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span></div><div class="sub">${t.description}</div><button class="btn btn-danger" onclick="deleteTask('${t.id}')">Удалить</button></div>`).join("");
+      wrap.innerHTML = tasksCache.map((t) => `<div class="task-item"><div class="row"><div class="title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.url}</div><span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span></div><div class="sub">${t.description}</div><button class="btn btn-danger" type="button" onclick="deleteTask('${t.id}')">Удалить</button></div>`).join("");
     }
 
     async function loadTasksFromFirebase() {
@@ -1618,7 +1351,7 @@
       if (!tasksCache.length) { box.innerHTML = `<div class="sub" style="text-align:center;">${t.tasksEmpty}</div>`; return; }
       box.innerHTML = tasksCache.map((task) => {
         const done = state.completedTasks.includes(task.id);
-        return `<div class="task-item"><div class="row"><div class="title">YouTube</div><span class="task-reward">+${Number(task.reward).toFixed(2)} ₽</span></div><div class="sub">${task.description}</div><div class="btn-row"><button class="btn btn-ghost" onclick="openTaskLink('${task.id}', '${task.url.replace(/'/g, "&#39;")}')">${t.openLink}</button><button class="btn btn-primary" ${done ? "disabled" : ""} onclick="verifyTask('${task.id}')">${done ? t.taskDone : t.verifyTask}</button></div></div>`;
+        return `<div class="task-item"><div class="row"><div class="title">YouTube</div><span class="task-reward">+${Number(task.reward).toFixed(2)} ₽</span></div><div class="sub">${task.description}</div><div class="btn-row"><button class="btn btn-ghost" type="button" onclick="openTaskLink('${task.id}', '${task.url.replace(/'/g, "&#39;")}')">${t.openLink}</button><button class="btn btn-primary" type="button" ${done ? "disabled" : ""} onclick="verifyTask('${task.id}')">${done ? t.taskDone : t.verifyTask}</button></div></div>`;
       }).join("");
     }
 
