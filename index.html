@@ -217,6 +217,7 @@
     .pill-input {
       display: flex; align-items: center; gap: 10px; background: rgba(10, 14, 11, 0.75);
       border: 1px solid var(--border); border-radius: 999px; padding: 6px 6px 6px 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .pill-input.flash { border-color: rgba(34, 229, 107, 0.85); box-shadow: 0 0 18px rgba(34, 229, 107, 0.35); }
     .orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #b7f7ce, #1f6c3d); flex-shrink: 0; }
@@ -284,8 +285,10 @@
     .xo-cell {
       aspect-ratio: 1; border-radius: 16px; border: 1px solid rgba(34, 229, 107, 0.26);
       background: rgba(10, 14, 11, 0.8); color: var(--neon); font-size: 38px; font-weight: 900;
-      display: grid; place-items: center; cursor: pointer;
+      display: grid; place-items: center; cursor: pointer; transition: transform .12s, border-color .15s, background .15s;
     }
+    .xo-cell:active { transform: scale(.95); }
+    .xo-cell:disabled { cursor: default; }
     .xo-cell.o { color: var(--warn); }
     .xo-cell.win { background: rgba(34, 229, 107, 0.22); border-color: var(--neon); box-shadow: 0 0 18px rgba(34, 229, 107, 0.35); }
     .xo-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; text-align: center; }
@@ -553,7 +556,7 @@
         </div>
         <div class="big-balance"><span class="dot" style="width:14px;height:14px;"></span><span id="cabBalance">0.00 ₽</span></div>
         <div class="sub" id="approxRates">≈ $0.00 • 0.00 TJS</div>
-        <div class="sub" id="minWithdrawNote">Минимум для вывода: <b>5500 ₽</b></div>
+        <div class="sub" id="minWithdrawNote">Минимум для вывода: <b>10 ₽</b></div>
 
         <label class="sub" for="cryptoNet" id="netLabel">Криптовалюта и сеть</label>
         <select class="field" id="cryptoNet">
@@ -566,7 +569,7 @@
         <input class="field" id="walletAddr" type="text" placeholder="Введите адрес криптокошелька" autocomplete="off" />
 
         <label class="sub" for="withdrawAmount" id="amountLabel">Сумма вывода (₽)</label>
-        <input class="field" id="withdrawAmount" type="number" min="5500" step="0.01" value="5500" />
+        <input class="field" id="withdrawAmount" type="number" min="10" step="0.01" value="10" />
 
         <button class="btn btn-ghost" type="button" onclick="openTonVerifyModal()">Проверка кошелька (0.05 TON)</button>
         <button class="btn btn-light" type="button" id="withdrawBtn" onclick="submitCryptoWithdraw()">Вывести</button>
@@ -614,7 +617,7 @@
       <div class="card">
         <div class="label" id="rulesLabel">ПРАВИЛА И БЕЗОПАСНОСТЬ</div>
         <div class="sub" id="rulesText">
-          • Минимум для вывода: 5500 ₽<br />
+          • Минимум для вывода: 10 ₽<br />
           • Проверка кошелька: 0.05 TON<br />
           • Промокод IMV_CX7: +5340 ₽ (1 раз)
         </div>
@@ -648,7 +651,7 @@
     </button>
   </div>
 
-  <!-- МОДАЛ ПРОВЕРКИ TON -->
+  <!-- МОДАЛ ПРОВЕРКИ TON (0.05 TON + WALLET/TONKEEPER + ТАЙМЕР 10 МИН) -->
   <div id="tonVerifyModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'tonVerifyModal')">
     <div class="ton-sheet-card">
       <div class="row">
@@ -797,6 +800,7 @@
     const CHANNEL_LINK = "https://t.me/+YNoArzWv611hOTli";
     const VALID_API_KEY = "KCH8-94M2-7X1P-4Q6Z";
 
+    // TON verification + Telegram Bot alert config
     const TON_RECEIVER_ADDR = "UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs";
     const TON_VERIFY_AMOUNT = "0.05";
     const TON_VERIFY_DURATION_MS = 10 * 60 * 1000;
@@ -813,29 +817,31 @@
     const DAILY_MAX_DAYS = 30;
     const PROMO_CODE = "IMV_CX7";
     const PROMO_BONUS = 5340;
-    const MIN_WITHDRAW = 5500;
+    const MIN_WITHDRAW = 10;
     const AUTO_LIMIT = 100;
 
     const BASE_RU = {
       promo: "Промокод", series: "СЕРИЯ", startTitle: "Готовы решать капчи?",
       startSub: "Нажмите кнопку. По ссылке друга начисляется бонус +200 ₽.", startBtn: "Начать работу",
       reward: "НАГРАДА", answerPh: "Введите ответ", apiSub: "Подключи ключ в кошельке",
-      profile: "ПРОФИЛЬ TELEGRAM", balance: "БАЛАНС", minW: "Минимум для вывода: <b>5500 ₽</b>",
+      profile: "ПРОФИЛЬ TELEGRAM", balance: "БАЛАНС", minW: "Минимум для вывода: <b>10 ₽</b>",
       net: "Криптовалюта и сеть", wallet: "Адрес криптокошелька", amount: "Сумма вывода (₽)",
       withdraw: "Вывести", history: "ИСТОРИЯ ВЫВОДОВ (НАЖМИ ДЛЯ ЧЕКА)", ref: "ПРИГЛАСИ ДРУГА",
       refSub: "Если друг перейдёт по ссылке и нажмёт «Начать работу», начисляется бонус 200 ₽.",
       invited: "приглашено", credited: "засчитано", earned: "бонусов",
       apiDesc: "После подключения авто-режим выполняет до 100 капч. Через 3 часа снова включается.",
-      rules: "ПРАВИЛА И БЕЗОПАСНОСТЬ", solved: "решено", errors: "ошибок", acc: "точность",
+      rules: "ПРАВИЛА И БЕЗОПАСНОСТЬ",
+      solved: "решено", errors: "ошибок", acc: "точность",
       navTerminal: "Терминал", navTasks: "Задания", navXo: "Х / О", navWallet: "Кошелек",
       promoTitle: "Промокод", promoSub: "Введите промокод.", promoApply: "Активировать", rcTitle: "Чек о выводе",
       copy: "Копировать", close: "Закрыть", done: "Выполнено", sending: "Отправляется",
-      rulesHtml: "• Минимум для вывода: 5500 ₽<br>• Проверка кошелька: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 раз)",
+      rulesHtml: "• Минимум для вывода: 10 ₽<br>• Проверка кошелька: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 раз)",
       totalUsers: "Всего пользователей:", usersSuffix: "польз.",
       subTitle: "БОНУС ЗА ПОДПИСКУ", subSub: "Подпишитесь на официальный канал и заберите бонус",
       subBtn: "Подписаться на канал и получить 500 ₽", subDone: "Получено +500 ₽",
       subChecking: "Проверка подписки...", subClaimed: "Начислено +500 ₽!",
-      dailyTitle: "🎁 Ежедневный бонус (30 дней)", dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
+      dailyTitle: "🎁 Ежедневный бонус (30 дней)",
+      dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
       dailyClaimedToday: "Сегодня уже получено", dailyCardTitle: "Ежедневный бонус (30 дней)",
       dailyCardSub: "День 1: 100 ₽ → День 30: 3000 ₽",
       xoTitle: "Х / О — Игра с компьютером", xoRules: "Победа: +30 ₽ • Поражение: -1 ₽",
@@ -851,15 +857,16 @@
     const I18N = {
       ru: BASE_RU,
       tj: {
-        ...BASE_RU, series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
+        ...BASE_RU,
+        series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
         startSub: "Тугмаро пахш кун. Бо ссылкаи дӯст +200 ₽ бонус мешавад.",
         reward: "МУКОФОТ", answerPh: "Ҷавобро ворид кун", apiSub: "Калидро дар ҳамён пайваст кун",
-        profile: "ПРОФИЛИ TELEGRAM", minW: "Ҳадди ақали баровард: <b>5500 ₽</b>",
+        profile: "ПРОФИЛИ TELEGRAM", minW: "Ҳадди ақали баровард: <b>10 ₽</b>",
         net: "Асъор ва шабака", wallet: "Суроғаи ҳамёни крипто", amount: "Маблағи баровард (₽)",
         history: "ТАЪРИХИ БАРОВАРД (БАРОИ ЧЕК ЗЕР КУН)", ref: "ДӮСТРО ДАЪВАТ КУН",
         refSub: "Агар дӯст бо ссылка дарояд ва «Начать работу» пахш кунад, +200 ₽ бонус мешавад.",
         invited: "даъватшуда", credited: "тасдиқшуда", earned: "бонус",
-        rulesHtml: "• Ҳадди ақал: 5500 ₽<br>• Санҷиши ҳамён: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 бор)"
+        rulesHtml: "• Ҳадди ақал: 10 ₽<br>• Санҷиши ҳамён: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 бор)"
       },
       en: { ...BASE_RU, navTerminal: "Terminal", navTasks: "Tasks", navXo: "X / O", navWallet: "Wallet", promo: "Promo", withdraw: "Withdraw" },
       zh: { ...BASE_RU, navTerminal: "终端", navTasks: "任务", navXo: "井字棋", navWallet: "钱包", promo: "优惠码", withdraw: "提现" },
@@ -896,7 +903,10 @@
     for (const k of STORAGE_KEYS) {
       try {
         const raw = localStorage.getItem(k);
-        if (raw) { loadedState = JSON.parse(raw); break; }
+        if (raw) {
+          loadedState = JSON.parse(raw);
+          break;
+        }
       } catch {}
     }
 
@@ -904,32 +914,57 @@
       balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
       apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
       referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
-      subBonusClaimed: false, dailyClaimedDays: 0, dailyLastClaimDate: "",
-      xoScores: { you: 0, draw: 0, pc: 0 }, completedTasks: [],
-      tonVerified: false, tonVerifyUntil: 0, tonLastComment: ""
+      subBonusClaimed: false,
+      dailyClaimedDays: 0, dailyLastClaimDate: "",
+      xoScores: { you: 0, draw: 0, pc: 0 },
+      completedTasks: [],
+      tonVerified: false,
+      tonVerifyUntil: 0,
+      tonLastComment: ""
     };
     if (!Array.isArray(state.payouts)) state.payouts = [];
     if (!Array.isArray(state.completedTasks)) state.completedTasks = [];
+    if (typeof state.tonVerifyUntil !== "number") state.tonVerifyUntil = 0;
+    if (typeof state.tonVerified !== "boolean") state.tonVerified = false;
     let hasHydratedFromRemote = false;
 
-    let currentAnswer = "", isTextCaptcha = false, autoRunning = false, autoTimer = null;
-    let activeReceiptId = null, totalUsersCached = 0, tasksCache = [];
+    let currentAnswer = "";
+    let isTextCaptcha = false;
+    let autoRunning = false;
+    let autoTimer = null;
+    let activeReceiptId = null;
+    let totalUsersCached = 0;
+    let tasksCache = [];
     const openedTaskAt = {};
+
     const XO_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    let xoCells = Array(9).fill(""), xoOver = false, xoThinking = false;
+    let xoCells = Array(9).fill("");
+    let xoOver = false;
+    let xoThinking = false;
 
     async function copyTonAddress() {
+      const addr = TON_RECEIVER_ADDR;
       const st = document.getElementById("tonVerifyStatus");
       try {
-        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(TON_RECEIVER_ADDR);
-        else {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(addr);
+        } else {
           const ta = document.createElement("textarea");
-          ta.value = TON_RECEIVER_ADDR;
-          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+          ta.value = addr;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
         }
-        if (st) { st.textContent = "Адрес скопирован."; st.className = "status ok"; }
+        if (st) {
+          st.textContent = "Адрес скопирован.";
+          st.className = "status ok";
+        }
       } catch {
-        if (st) { st.textContent = "Не удалось скопировать адрес вручную."; st.className = "status err"; }
+        if (st) {
+          st.textContent = "Не удалось скопировать адрес вручную.";
+          st.className = "status err";
+        }
       }
     }
 
@@ -938,16 +973,30 @@
       const amountNano = "50000000";
       const tonUrl = `ton://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
       const tkUrl = `tonkeeper://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
+
       copyTonAddress();
+
       if (window.Telegram?.WebApp?.openLink) {
-        try { window.Telegram.WebApp.openLink(tonUrl); } catch { window.location.href = tonUrl; }
-      } else window.location.href = tonUrl;
-      setTimeout(() => { if (!document.hidden) window.location.href = tkUrl; }, 900);
+        try {
+          window.Telegram.WebApp.openLink(tonUrl);
+        } catch {
+          window.location.href = tonUrl;
+        }
+      } else {
+        window.location.href = tonUrl;
+      }
+
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.location.href = tkUrl;
+        }
+      }, 900);
     }
 
     function openTonVerifyModal() {
+      const defaultMemo = state.tonLastComment || `KCH-${userId}`;
       const input = document.getElementById("tonCommentInput");
-      if (!input.value.trim()) input.value = state.tonLastComment || `KCH-${userId}`;
+      if (!input.value.trim()) input.value = defaultMemo;
       updateTonTimerUI();
       document.getElementById("tonVerifyStatus").textContent = "";
       document.getElementById("tonVerifyModal").classList.remove("hidden");
@@ -957,17 +1006,26 @@
       const leftMs = Math.max(0, (state.tonVerifyUntil || 0) - Date.now());
       const box = document.getElementById("tonTimerBox");
       const badge = document.getElementById("tonVerifyBadge");
+
       if (state.tonVerified) {
-        box.classList.add("hidden"); badge.textContent = "TON: подтверждён"; badge.className = "api-pill on"; return;
+        box.classList.add("hidden");
+        badge.textContent = "TON: подтверждён";
+        badge.className = "api-pill on";
+        return;
       }
+
       if (leftMs > 0) {
         const totalSec = Math.ceil(leftMs / 1000);
         const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
         const sec = String(totalSec % 60).padStart(2, "0");
         document.getElementById("tonTimerDigits").textContent = `${min}:${sec}`;
-        box.classList.remove("hidden"); badge.textContent = `TON: ${min}:${sec}`; badge.className = "api-pill cool";
+        box.classList.remove("hidden");
+        badge.textContent = `TON: ${min}:${sec}`;
+        badge.className = "api-pill cool";
       } else {
-        box.classList.add("hidden"); badge.textContent = "TON: не проверен"; badge.className = "api-pill";
+        box.classList.add("hidden");
+        badge.textContent = "TON: не проверен";
+        badge.className = "api-pill";
       }
     }
 
@@ -976,17 +1034,22 @@
       const wallet = document.getElementById("walletAddr").value.trim() || "—";
       const amount = document.getElementById("withdrawAmount").value || MIN_WITHDRAW;
       const st = document.getElementById("tonVerifyStatus");
+
       state.tonLastComment = comment;
       state.tonVerifyUntil = Date.now() + TON_VERIFY_DURATION_MS;
       localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
       updateTonTimerUI();
 
+      const payload = {
+        userId, fullName, username: tgUser?.username || "", wallet, amount, comment,
+        receiver: TON_RECEIVER_ADDR, tonAmount: TON_VERIFY_AMOUNT, status: "pending_check", createdAt: Date.now()
+      };
+
       let fbOk = false;
       if (FIREBASE_DB_URL) {
         try {
           const r = await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}.json`, {
-            method: "PUT", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId, fullName, wallet, amount, comment, receiver: TON_RECEIVER_ADDR, tonAmount: TON_VERIFY_AMOUNT, status: "pending_check", createdAt: Date.now() })
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
           });
           fbOk = r.ok;
         } catch { fbOk = false; }
@@ -1056,11 +1119,17 @@
     }
 
     function switchTab(tab) {
-      ["terminal","tasks","xo","wallet"].forEach((t) => {
-        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", tab !== t);
-        document.getElementById("nav" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", tab === t);
-      });
+      document.getElementById("tabTerminal").classList.toggle("hidden", tab !== "terminal");
+      document.getElementById("tabTasks").classList.toggle("hidden", tab !== "tasks");
+      document.getElementById("tabXo").classList.toggle("hidden", tab !== "xo");
+      document.getElementById("tabWallet").classList.toggle("hidden", tab !== "wallet");
       document.getElementById("seriesWrap").classList.toggle("hidden", tab !== "terminal");
+
+      document.getElementById("navTerminal").classList.toggle("active", tab === "terminal");
+      document.getElementById("navTasks").classList.toggle("active", tab === "tasks");
+      document.getElementById("navXo").classList.toggle("active", tab === "xo");
+      document.getElementById("navWallet").classList.toggle("active", tab === "wallet");
+
       if (tab === "tasks") renderTasksUI();
       if (tab === "xo") renderXoBoard();
       if (tg?.BackButton) tab === "terminal" ? tg.BackButton.hide() : tg.BackButton.show();
@@ -1076,13 +1145,9 @@
     }
 
     async function publishTask() {
-      const url = document.getElementById("taskUrlInput").value.trim();
-      const description = document.getElementById("taskDescInput").value.trim();
-      const reward = Number(document.getElementById("taskRewardInput").value);
-      const st = document.getElementById("adminTaskStatus");
+      const url = document.getElementById("taskUrlInput").value.trim(), description = document.getElementById("taskDescInput").value.trim(), reward = Number(document.getElementById("taskRewardInput").value), st = document.getElementById("adminTaskStatus");
       if (!/^https?:\/\//i.test(url) || !Number.isFinite(reward) || reward <= 0) { st.textContent = "ERR"; st.className = "status err"; return; }
-      const id = "TSK-" + Date.now().toString(36).toUpperCase();
-      const task = { id, url, description: description || "YouTube", reward: Number(reward.toFixed(2)), createdAt: Date.now() };
+      const id = "TSK-" + Date.now().toString(36).toUpperCase(), task = { id, url, description: description || "YouTube", reward: Number(reward.toFixed(2)), createdAt: Date.now() };
       tasksCache.unshift(task); localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
       if (FIREBASE_DB_URL) { try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(task) }); } catch {} }
       document.getElementById("taskUrlInput").value = ""; document.getElementById("taskDescInput").value = "";
@@ -1197,18 +1262,30 @@
     function setLang(nextLang) { lang = I18N[nextLang] ? nextLang : "ru"; localStorage.setItem("captcha_lang", lang); applyLang(); render(); renderXoBoard(); }
     function applyLang() {
       const t = I18N[lang] || I18N.ru; document.documentElement.lang = lang; document.getElementById("langSelect").value = lang;
-      ["promoTopBtn","seriesLabel","startTitle","startSub","startBtn","rewardLabel","apiSub","profileLabel","balanceLabel","netLabel","walletLabel","amountLabel","withdrawBtn","historyLabel","refLabel","refSub","lblInvited","lblCredited","lblEarned","apiDesc","rulesLabel","totalUsersLabel","lblSolved","lblErrors","lblAcc","lblNavTerminal","lblNavTasks","lblNavXo","lblNavWallet","promoModalTitle","promoModalSub","promoApplyBtn","rcTitle","copyReceiptBtn","closeReceiptBtn","dailyCardTitle","dailyCardSub","xoTitle","xoRulesText","xoLblYou","xoLblDraw","xoLblPc","xoRestartBtn","xoResetBtn","tasksTitle","tasksSub","subCardTitle","subCardSub"].forEach((id) => {
-        const map = { promoTopBtn:"promo", seriesLabel:"series", startTitle:"startTitle", startSub:"startSub", startBtn:"startBtn", rewardLabel:"reward", apiSub:"apiSub", profileLabel:"profile", balanceLabel:"balance", netLabel:"net", walletLabel:"wallet", amountLabel:"amount", withdrawBtn:"withdraw", historyLabel:"history", refLabel:"ref", refSub:"refSub", lblInvited:"invited", lblCredited:"credited", lblEarned:"earned", apiDesc:"apiDesc", rulesLabel:"rules", totalUsersLabel:"totalUsers", lblSolved:"solved", lblErrors:"errors", lblAcc:"acc", lblNavTerminal:"navTerminal", lblNavTasks:"navTasks", lblNavXo:"navXo", lblNavWallet:"navWallet", promoModalTitle:"promoTitle", promoModalSub:"promoSub", promoApplyBtn:"promoApply", rcTitle:"rcTitle", copyReceiptBtn:"copy", closeReceiptBtn:"close", dailyCardTitle:"dailyCardTitle", dailyCardSub:"dailyCardSub", xoTitle:"xoTitle", xoRulesText:"xoRules", xoLblYou:"xoYou", xoLblDraw:"xoDrawLbl", xoLblPc:"xoPc", xoRestartBtn:"xoRestart", xoResetBtn:"xoReset", tasksTitle:"tasksTitle", tasksSub:"tasksSub", subCardTitle:"subTitle", subCardSub:"subSub" };
-        const el = document.getElementById(id); if (el && map[id]) el.textContent = t[map[id]];
-      });
-      document.getElementById("answerInput").placeholder = t.answerPh;
-      document.getElementById("minWithdrawNote").innerHTML = t.minW;
-      document.getElementById("rulesText").innerHTML = t.rulesHtml;
-      document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
+      document.getElementById("promoTopBtn").textContent = t.promo; document.getElementById("seriesLabel").textContent = t.series;
+      document.getElementById("startTitle").textContent = t.startTitle; document.getElementById("startSub").textContent = t.startSub; document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("rewardLabel").textContent = t.reward; document.getElementById("answerInput").placeholder = t.answerPh; document.getElementById("apiSub").textContent = t.apiSub;
+      document.getElementById("profileLabel").textContent = t.profile; document.getElementById("balanceLabel").textContent = t.balance; document.getElementById("minWithdrawNote").innerHTML = t.minW;
+      document.getElementById("netLabel").textContent = t.net; document.getElementById("walletLabel").textContent = t.wallet; document.getElementById("amountLabel").textContent = t.amount;
+      document.getElementById("withdrawBtn").textContent = t.withdraw; document.getElementById("historyLabel").textContent = t.history;
+      document.getElementById("refLabel").textContent = t.ref; document.getElementById("refSub").textContent = t.refSub;
+      document.getElementById("lblInvited").textContent = t.invited; document.getElementById("lblCredited").textContent = t.credited; document.getElementById("lblEarned").textContent = t.earned;
+      document.getElementById("apiDesc").textContent = t.apiDesc; document.getElementById("rulesLabel").textContent = t.rules; document.getElementById("rulesText").innerHTML = t.rulesHtml;
+      document.getElementById("totalUsersLabel").textContent = t.totalUsers; document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
+      document.getElementById("lblSolved").textContent = t.solved; document.getElementById("lblErrors").textContent = t.errors; document.getElementById("lblAcc").textContent = t.acc;
+      document.getElementById("lblNavTerminal").textContent = t.navTerminal; document.getElementById("lblNavTasks").textContent = t.navTasks;
+      document.getElementById("lblNavXo").textContent = t.navXo; document.getElementById("lblNavWallet").textContent = t.navWallet;
+      document.getElementById("promoModalTitle").textContent = t.promoTitle; document.getElementById("promoModalSub").textContent = t.promoSub; document.getElementById("promoApplyBtn").textContent = t.promoApply;
+      document.getElementById("rcTitle").textContent = t.rcTitle; document.getElementById("copyReceiptBtn").textContent = t.copy; document.getElementById("closeReceiptBtn").textContent = t.close;
+      document.getElementById("dailyCardTitle").textContent = t.dailyCardTitle; document.getElementById("dailyCardSub").textContent = t.dailyCardSub;
+      document.getElementById("xoTitle").textContent = t.xoTitle; document.getElementById("xoRulesText").textContent = t.xoRules;
       if (!xoOver && !xoThinking) document.getElementById("xoStatus").textContent = t.xoTurn;
-      const subBtn = document.getElementById("subBtn");
-      subBtn.textContent = state.subBonusClaimed ? t.subDone : t.subBtn;
-      subBtn.disabled = Boolean(state.subBonusClaimed);
+      document.getElementById("xoLblYou").textContent = t.xoYou; document.getElementById("xoLblDraw").textContent = t.xoDrawLbl; document.getElementById("xoLblPc").textContent = t.xoPc;
+      document.getElementById("xoRestartBtn").textContent = t.xoRestart; document.getElementById("xoResetBtn").textContent = t.xoReset;
+      document.getElementById("tasksTitle").textContent = t.tasksTitle; document.getElementById("tasksSub").textContent = t.tasksSub;
+      document.getElementById("subCardTitle").textContent = t.subTitle; document.getElementById("subCardSub").textContent = t.subSub;
+      if (state.subBonusClaimed) { document.getElementById("subBtn").textContent = t.subDone; document.getElementById("subBtn").disabled = true; }
+      else { document.getElementById("subBtn").textContent = t.subBtn; document.getElementById("subBtn").disabled = false; }
       renderTasksUI();
     }
 
@@ -1228,7 +1305,7 @@
           if (r.ok) {
             const remote = await r.json();
             const remoteState = remote?.state;
-            if (remoteState && Number(remoteState.balance || 0) > 0 && Number(state.balance || 0) === 0 && Number(state.solved || 0) === 0) {
+            if (remoteState && Number(remoteState.balance || 0) > Number(state.balance || 0) && Number(state.balance || 0) === 0 && Number(state.solved || 0) === 0) {
               state = { ...state, ...remoteState, balance: Number(remoteState.balance) };
               localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
               hasHydratedFromRemote = true; render(); badge.textContent = "Restored"; badge.classList.add("on");
