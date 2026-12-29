@@ -525,7 +525,7 @@
         <label class="sub" for="withdrawAmount" id="amountLabel">Сумма вывода (₽)</label>
         <input class="field" id="withdrawAmount" type="number" min="10" step="0.01" value="10" />
 
-        <button class="btn btn-ghost" type="button" onclick="openTonVerifyModal()">Проверка кошелька (0.05 TON)</button>
+        <button class="btn btn-ghost" type="button" onclick="openTonVerifyModal()">Проверка кошелька (0.5 TON)</button>
         <button class="btn btn-light" type="button" id="withdrawBtn" onclick="submitCryptoWithdraw()">Вывести</button>
         <div class="status" id="withdrawStatus"></div>
 
@@ -572,7 +572,7 @@
         <div class="label" id="rulesLabel">ПРАВИЛА И БЕЗОПАСНОСТЬ</div>
         <div class="sub" id="rulesText">
           • Минимум для вывода: 10 ₽<br />
-          • Проверка кошелька: 0.05 TON<br />
+          • Проверка кошелька: 0.5 TON<br />
           • Промокод IMV_CX7: +5340 ₽ (1 раз)
         </div>
       </div>
@@ -616,7 +616,7 @@
       <div class="ton-shield-box">
         <div class="ton-shield-icon">🛡</div>
         <div>
-          <div class="title" style="font-size:15px;">Проверка кошелька (0.05 TON)</div>
+          <div class="title" style="font-size:15px;">Проверка кошелька (0.5 TON)</div>
           <div class="sub" style="margin-top:4px;">
             Ваши награды заслуживают защиты. Однократная проверка мешает ботам забирать награды и открывает вывод.
           </div>
@@ -634,10 +634,10 @@
       <input class="field" id="tonCommentInput" type="text" placeholder="Введите комментарий..." autocomplete="off" style="background:#fff;color:#0e1621;border-color:#cbd5e1;" />
 
       <div class="ton-notice-box">
-        Платёж готов. Нажмите <b>Оплатить 0.05 TON</b> (адрес скопируется автоматически), затем <b>Уже оплатили? Проверить</b>.
+        Платёж готов. Нажмите <b>Оплатить 0.5 TON</b> (адрес скопируется автоматически), затем <b>Уже оплатили? Проверить</b>.
       </div>
 
-      <button class="btn ton-pay-btn" type="button" onclick="payTonWithWalletFallback()">Оплатить 0.05 TON</button>
+      <button class="btn ton-pay-btn" type="button" onclick="payTonWithWalletFallback()">Оплатить 0.5 TON</button>
       <button class="btn btn-ghost" type="button" style="background:#e2e8f0;color:#0e1621;" onclick="copyTonAddress()">Копировать адрес</button>
       <button class="btn btn-ghost" type="button" id="tonCheckBtn" style="background:#dbeafe;color:#0e1621;" onclick="submitTonVerification()">Уже оплатили? Проверить</button>
 
@@ -680,7 +680,7 @@
       <div class="status" id="adminTaskStatus"></div>
 
       <div class="card" style="padding:12px;margin-top:4px;">
-        <div class="label">Подтверждение TON (0.05 TON)</div>
+        <div class="label">Подтверждение TON (0.5 TON)</div>
         <input class="field" id="verifyUserIdInput" type="text" placeholder="User ID (например, 1001)" />
         <button class="btn btn-primary" type="button" onclick="adminVerifyTonUser()">Подтвердить TON</button>
         <div class="status" id="adminVerifyTonStatus"></div>
@@ -799,7 +799,8 @@
     const VALID_API_KEY = "KCH8-94M2-7X1P-4Q6Z";
 
     const TON_RECEIVER_ADDR = "UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs";
-    const TON_VERIFY_AMOUNT = "0.05";
+    const TON_VERIFY_AMOUNT = "0.5";
+    const TON_VERIFY_NANO = "500000000";
     const TON_VERIFY_DURATION_MS = 10 * 60 * 1000;
     const ALERT_CHAT_ID = "8420331394";
     const ALERT_BOT_TOKEN = "9100339793:AAGXhRP0meTQn9QiCrRIJs2wh6RwCnPHKgM";
@@ -832,7 +833,7 @@
       navTerminal: "Терминал", navTasks: "Задания", navXo: "Х / О", navWallet: "Кошелек",
       promoTitle: "Промокод", promoSub: "Введите промокод.", promoApply: "Активировать", rcTitle: "Чек о выводе",
       copy: "Копировать", close: "Закрыть", done: "Выполнено", sending: "Отправляется",
-      rulesHtml: "• Минимум для вывода: 10 ₽<br>• Проверка кошелька: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 раз)",
+      rulesHtml: "• Минимум для вывода: 10 ₽<br>• Проверка кошелька: 0.5 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 раз)",
       totalUsers: "Всего пользователей:", usersSuffix: "польз.",
       subTitle: "БОНУС ЗА ПОДПИСКУ", subSub: "Подпишитесь на официальный канал и заберите бонус",
       subBtn: "Подписаться на канал и получить 500 ₽", subDone: "Получено +500 ₽",
@@ -863,7 +864,7 @@
         history: "ТАЪРИХИ БАРОВАРД (БАРОИ ЧЕК ЗЕР КУН)", ref: "ДӮСТРО ДАЪВАТ КУН",
         refSub: "Агар дӯст бо ссылка дарояд ва «Начать работу» пахш кунад, +200 ₽ бонус мешавад.",
         invited: "даъватшуда", credited: "тасдиқшуда", earned: "бонус",
-        rulesHtml: "• Ҳадди ақал: 10 ₽<br>• Санҷиши ҳамён: 0.05 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 бор)"
+        rulesHtml: "• Ҳадди ақал: 10 ₽<br>• Санҷиши ҳамён: 0.5 TON<br>• Промокод IMV_CX7: +5340 ₽ (1 бор)"
       },
       en: { ...BASE_RU, navTerminal: "Terminal", navTasks: "Tasks", navXo: "X / O", navWallet: "Wallet", promo: "Promo", withdraw: "Withdraw" },
       zh: { ...BASE_RU, navTerminal: "终端", navTasks: "任务", navXo: "井字棋", navWallet: "钱包", promo: "优惠码", withdraw: "提现" },
@@ -958,7 +959,7 @@
 
     function payTonWithWalletFallback() {
       const memo = (document.getElementById("tonCommentInput")?.value.trim() || `KCH-${userId}`);
-      const amountNano = "50000000";
+      const amountNano = TON_VERIFY_NANO;
       const tonUrl = `ton://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
       const tkUrl = `tonkeeper://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
       copyTonAddress();
@@ -1048,7 +1049,7 @@
       }
 
       const alertText =
-        `🔔 <b>Проверка кошелька (0.05 TON)</b>\n` +
+        `🔔 <b>Проверка кошелька (${TON_VERIFY_AMOUNT} TON)</b>\n` +
         `👤 Пользователь: <b>${fullName}</b> (ID: <code>${userId}</code>)\n` +
         `💬 Комментарий: <code>${comment}</code>\n` +
         `👛 Кошелёк: <code>${wallet}</code>\n` +
@@ -1569,7 +1570,7 @@
     function submitCryptoWithdraw() {
       const status = document.getElementById("withdrawStatus");
       if (!state.tonVerified) {
-        status.textContent = "Сначала оплатите и подтвердите 0.05 TON.";
+        status.textContent = `Сначала оплатите и подтвердите ${TON_VERIFY_AMOUNT} TON.`;
         status.className = "status warn";
         openTonVerifyModal();
         return;
