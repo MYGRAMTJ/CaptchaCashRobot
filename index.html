@@ -253,6 +253,10 @@
     .task-item { background: rgba(10, 14, 11, 0.78); border: 1px solid rgba(34, 229, 107, 0.25); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .task-reward { font-size: 12px; font-weight: 900; color: var(--neon); background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
+    .inbox-item { background: rgba(10, 14, 11, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .inbox-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .inbox-text { font-size: 13px; color: var(--text); word-break: break-word; }
+
     .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .xo-cell { aspect-ratio: 1; border-radius: 16px; border: 1px solid rgba(34, 229, 107, 0.26); background: rgba(10, 14, 11, 0.8); color: var(--neon); font-size: 38px; font-weight: 900; display: grid; place-items: center; cursor: pointer; transition: transform .12s, border-color .15s, background .15s; }
     .xo-cell:active { transform: scale(.95); }
@@ -694,6 +698,18 @@
         <div class="status" id="adminRestoreStatus"></div>
       </div>
 
+      <div class="card" style="padding:12px;margin-top:4px;">
+        <div class="row">
+          <div class="label">Паёмҳои омада ба бот (Firebase)</div>
+          <button class="chip-btn" type="button" onclick="loadInboxFromFirebase()">Навсозӣ</button>
+        </div>
+        <div class="task-list" id="adminInboxList"></div>
+        <input class="field" id="replyTargetIdInput" type="text" placeholder="Chat ID барои ҷавоб" />
+        <input class="field" id="replyTextInput" type="text" placeholder="Матни ҷавоб ба корбар..." />
+        <button class="btn btn-ghost" type="button" onclick="adminSendReply()">Фиристодани ҷавоб</button>
+        <div class="status" id="adminReplyStatus"></div>
+      </div>
+
       <div class="label" style="margin-top:6px;">Активные задания</div>
       <div class="task-list" id="adminTaskList"></div>
     </div>
@@ -1007,17 +1023,97 @@
       }
     }
 
-    async function sendTelegramAlert(text) {
+    async function sendTelegramAlert(text, targetChatId = ALERT_CHAT_ID) {
       try {
         const res = await fetch(`https://api.telegram.org/bot${ALERT_BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: ALERT_CHAT_ID, text, parse_mode: "HTML" })
+          body: JSON.stringify({ chat_id: targetChatId, text, parse_mode: "HTML" })
         });
         const data = await res.json();
         return { ok: Boolean(data?.ok), err: data?.description || "" };
       } catch (e) {
         return { ok: false, err: e?.message || "Network error" };
+      }
+    }
+
+    async function logBotInboxMessage(targetChatId, text, fromAdmin = false, senderName = "") {
+      if (!FIREBASE_DB_URL || !targetChatId) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/bot_messages/${targetChatId}/${Date.now()}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: targetChatId,
+            first_name: senderName || fullName,
+            from_admin: fromAdmin,
+            text,
+            ts: Math.floor(Date.now() / 1000)
+          })
+        });
+      } catch {}
+    }
+
+    async function loadInboxFromFirebase() {
+      const wrap = document.getElementById("adminInboxList");
+      if (!wrap) return;
+      if (!FIREBASE_DB_URL) {
+        wrap.innerHTML = `<div class="sub">Firebase DB танзим нашудааст</div>`;
+        return;
+      }
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/bot_messages.json`);
+        const data = await res.json();
+        const items = [];
+        if (data && typeof data === "object") {
+          for (const [cid, msgs] of Object.entries(data)) {
+            if (!msgs || typeof msgs !== "object") continue;
+            for (const [tsKey, m] of Object.entries(msgs)) {
+              items.push({
+                chat_id: m?.chat_id || cid,
+                first_name: m?.first_name || "",
+                from_admin: Boolean(m?.from_admin),
+                text: m?.text || "",
+                ts: Number(m?.ts || tsKey || 0)
+              });
+            }
+          }
+        }
+        items.sort((a, b) => b.ts - a.ts);
+        const top = items.slice(0, 15);
+        if (!top.length) {
+          wrap.innerHTML = `<div class="sub">Паём нест</div>`;
+          return;
+        }
+        wrap.innerHTML = top.map((m) => {
+          const role = m.from_admin ? "Админ →" : "Корбар ←";
+          const dt = m.ts ? new Date(m.ts * 1000).toLocaleTimeString() : "";
+          return `<div class="inbox-item" onclick="document.getElementById('replyTargetIdInput').value='${m.chat_id}'" style="cursor:pointer;"><div class="inbox-meta"><span>${role} ID: <b>${m.chat_id}</b> ${m.first_name ? `(${m.first_name})` : ""}</span><span>${dt}</span></div><div class="inbox-text">${String(m.text).replace(/</g, "&lt;")}</div></div>`;
+        }).join("");
+      } catch {
+        wrap.innerHTML = `<div class="sub">Хатои боргирии паёмҳо</div>`;
+      }
+    }
+
+    async function adminSendReply() {
+      const targetId = document.getElementById("replyTargetIdInput").value.trim();
+      const replyText = document.getElementById("replyTextInput").value.trim();
+      const st = document.getElementById("adminReplyStatus");
+      if (!targetId || !replyText) {
+        st.textContent = "ID ва матнро ворид кунед";
+        st.className = "status err";
+        return;
+      }
+      const res = await sendTelegramAlert(replyText, targetId);
+      if (res.ok) {
+        await logBotInboxMessage(targetId, replyText, true, "Admin");
+        document.getElementById("replyTextInput").value = "";
+        st.textContent = `Фиристода шуд ба ${targetId}`;
+        st.className = "status ok";
+        loadInboxFromFirebase();
+      } else {
+        st.textContent = `Хато: ${res.err}`;
+        st.className = "status err";
       }
     }
 
@@ -1056,6 +1152,7 @@
         `💰 Сумма вывода: <b>${amount} ₽</b>\n` +
         `📥 На адрес: <code>${TON_RECEIVER_ADDR}</code>`;
 
+      await logBotInboxMessage(userId, `[TON 0.5] ${comment} | wallet: ${wallet}`, false, fullName);
       const tgRes = await sendTelegramAlert(alertText);
       if (tgRes.ok || fbOk) {
         st.textContent = `Отправлено (TG: ${tgRes.ok ? "OK" : tgRes.err}, FB: ${fbOk ? "OK" : "ERR"}).`;
@@ -1152,6 +1249,7 @@
       }
       closeModal("adminAuthModal");
       await loadTasksFromFirebase();
+      await loadInboxFromFirebase();
       renderAdminTasks();
       document.getElementById("adminPanelModal").classList.remove("hidden");
     }
