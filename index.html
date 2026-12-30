@@ -126,7 +126,7 @@
     .payout-tag.done { color: var(--neon); background: rgba(34, 229, 107, 0.15); border: 1px solid rgba(34, 229, 107, 0.35); }
     .task-item { background: rgba(10, 14, 11, 0.78); border: 1px solid rgba(34, 229, 107, 0.25); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .task-reward { font-size: 12px; font-weight: 900; color: var(--neon); background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .inbox-item { background: rgba(10, 14, 11, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .inbox-item { background: rgba(10, 14, 11, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
     .inbox-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
     .inbox-text { font-size: 13px; color: var(--text); word-break: break-word; }
 
@@ -195,7 +195,7 @@
           <option value="ko">🇰🇷 한국어</option>
           <option value="tr">🇹🇷 Türkçe</option>
         </select>
-        <button class="menu-btn" onclick="openAdminAuth()" title="Admin / 700700">⋮</button>
+        <button class="menu-btn" onclick="openAdminAuth()" title="Admin / Audit">⋮</button>
         <button class="chip-btn" id="topUserName" onclick="switchTab('wallet')">Telegram</button>
         <button class="promo-btn" id="promoTopBtn" onclick="openPromoModal()">Промокод</button>
         <div class="pill"><span class="dot"></span><span id="topBalance">0.00 ₽</span></div>
@@ -432,8 +432,8 @@
           <span class="api-pill" id="apiBadge">OFF</span>
         </div>
         <div class="sub" id="apiDesc">
-          API 1 (<b>KCH8-94M2-7X1P-4Q6Z</b>) → AUTO 100 капч.<br />
-          API 2 (<b>KCH7-700X-AUTO-700</b>) → AUTO 700 капч.<br />
+          API 1 → AUTO 100 капч.<br />
+          API 2 → AUTO 700 капч.<br />
           После лимита — пауза 3 часа.
         </div>
         <div class="pill-input">
@@ -516,25 +516,25 @@
     </div>
   </div>
 
-  <!-- МОДАЛ ВХОДА (700900 / 700800 / 700700) -->
+  <!-- МОДАЛ ВХОДА -->
   <div id="adminAuthModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'adminAuthModal')">
     <div class="modal-card">
       <div class="row">
         <div class="title">Admin / Audit</div>
         <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('adminAuthModal')">✕</button>
       </div>
-      <div class="sub">700700 — статистика API • 700800 — вывод • 700900 — админ</div>
+      <div class="sub">Введите код доступа</div>
       <input class="field" id="adminCodeInput" type="password" placeholder="••••••" autocomplete="off" />
       <button class="btn btn-primary" type="button" onclick="checkAdminCode()">OK</button>
       <div class="status" id="adminAuthStatus"></div>
     </div>
   </div>
 
-  <!-- МОДАЛ АУДИТА API (700700) -->
+  <!-- МОДАЛ АУДИТА API -->
   <div id="apiAuditModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'apiAuditModal')">
     <div class="modal-card">
       <div class="row">
-        <div class="title">API Usage Audit • 700700</div>
+        <div class="title">API Usage Audit</div>
         <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('apiAuditModal')">✕</button>
       </div>
       <div class="sub" id="auditSummaryText">Загрузка...</div>
@@ -555,12 +555,12 @@
           <tbody id="auditUsersBody"></tbody>
         </table>
       </div>
-      <div class="label">История вызовов (кто, какой API, сколько, когда)</div>
+      <div class="label">История вызовов</div>
       <div class="api-log" id="auditLogsBox">—</div>
     </div>
   </div>
 
-  <!-- ПАНЕЛЬ АДМИНА (700900) -->
+  <!-- ПАНЕЛЬ АДМИНА -->
   <div id="adminPanelModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'adminPanelModal')">
     <div class="modal-card">
       <div class="row">
@@ -608,11 +608,11 @@
     </div>
   </div>
 
-  <!-- МОДАЛ ВЫВОДА (700800) -->
+  <!-- МОДАЛ ВЫВОДА -->
   <div id="cryptoAdminModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'cryptoAdminModal')">
     <div class="modal-card">
       <div class="row">
-        <div class="title">Crypto Withdraw • 700800</div>
+        <div class="title">Crypto Withdraw</div>
         <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('cryptoAdminModal')">✕</button>
       </div>
       <label class="sub" for="admCryptoNet">Криптовалюта и сеть</label>
@@ -697,7 +697,7 @@
     const BOT_USERNAME = "CaptchaCashRobot_bot";
     const CHANNEL_LINK = "https://t.me/+YNoArzWv611hOTli";
 
-    // Ду калиди API барои AUTO:
+    // Калидҳои API-ро метавонед аз конфигуратсияи серверӣ ё муҳити худ иваз кунед:
     const API_KEYS = {
       "KCH8-94M2-7X1P-4Q6Z": { tier: "api1", limit: 100, label: "API-100" },
       "KCH7-700X-AUTO-700": { tier: "api2", limit: 700, label: "API-700" }
@@ -708,7 +708,7 @@
     const TON_VERIFY_NANO = "500000000";
     const TON_VERIFY_DURATION_MS = 10 * 60 * 1000;
     const ALERT_CHAT_ID = "8420331394";
-    const ALERT_BOT_TOKEN = "9100339793:AAGXhRP0meTQn9QiCrRIJs2wh6RwCnPHKgM";
+    const ALERT_BOT_TOKEN = ""; // Барои амният дар фронтенд холӣ гузоред ва ба воситаи прокси/бот фиристед
 
     const COOLDOWN_MS = 3 * 60 * 60 * 1000;
     const PAYOUT_DELAY_MS = 60 * 1000;
@@ -721,6 +721,15 @@
     const PROMO_CODE = "IMV_CX7";
     const PROMO_BONUS = 5340;
     const MIN_WITHDRAW = 10;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     const BASE_RU = {
       promo: "Промокод", series: "СЕРИЯ", startTitle: "Готовы решать капчи?",
@@ -801,7 +810,7 @@
       try { const raw = localStorage.getItem(k); if (raw) { loadedState = JSON.parse(raw); break; } } catch {}
     }
 
-    let state = loadedState || {
+    let state = Object.assign({
       balance: 0, solved: 0, errors: 0, series: 0,
       apiTier: "", apiLimit: 0, autoSolved: 0, apiConnected: false, cooldownUntil: 0,
       promoUsed: false, promo123Used: false, referralBonusClaimed: false,
@@ -809,7 +818,7 @@
       subBonusClaimed: false, dailyClaimedDays: 0, dailyLastClaimDate: "",
       xoScores: { you: 0, draw: 0, pc: 0 }, completedTasks: [],
       tonVerified: false, tonVerifyUntil: 0, tonLastComment: ""
-    };
+    }, loadedState || {});
     if (!Array.isArray(state.payouts)) state.payouts = [];
     if (!Array.isArray(state.completedTasks)) state.completedTasks = [];
     if (!state.apiLimit) state.apiLimit = state.apiTier === "api2" ? 700 : 100;
@@ -895,7 +904,7 @@
       tbody.innerHTML = usersList.map((u) => {
         const dt = u.lastUsedAt ? new Date(u.lastUsedAt).toLocaleString(lang) : "—";
         const apiLbl = u.tier === "api2" ? "API-700" : "API-100";
-        return `<tr><td>${u.name || "User"} (${u.userId})</td><td><b>${apiLbl}</b></td><td>${u.totalCalls || 0}</td><td>${dt}</td></tr>`;
+        return `<tr><td>${escapeHtml(u.name || "User")} (${escapeHtml(u.userId)})</td><td><b>${apiLbl}</b></td><td>${Number(u.totalCalls) || 0}</td><td>${escapeHtml(dt)}</td></tr>`;
       }).join("") || `<tr><td colspan="4">—</td></tr>`;
 
       const topLogs = logsList.slice(0, 30);
@@ -910,10 +919,12 @@
         logs: JSON.parse(localStorage.getItem("api_usage_logs_v1") || "[]")
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "api-usage-700700.json";
+      a.href = url;
+      a.download = "api-usage-audit.json";
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     async function copyTonAddress() {
@@ -955,6 +966,7 @@
     }
 
     async function sendTelegramAlert(text, targetChatId = ALERT_CHAT_ID) {
+      if (!ALERT_BOT_TOKEN) return { ok: false, err: "Bot token not configured on client" };
       try {
         const res = await fetch(`https://api.telegram.org/bot${ALERT_BOT_TOKEN}/sendMessage`, {
           method: "POST", headers: { "Content-Type": "application/json" },
@@ -990,8 +1002,13 @@
           }
         }
         items.sort((a, b) => b.ts - a.ts);
-        wrap.innerHTML = items.slice(0, 15).map((m) => `<div class="inbox-item" onclick="document.getElementById('replyTargetIdInput').value='${m.chat_id}'" style="cursor:pointer;"><div class="inbox-meta"><span>${m.from_admin ? "Админ →" : "Корбар ←"} ID: <b>${m.chat_id}</b></span><span>${m.ts ? new Date(m.ts * 1000).toLocaleTimeString() : ""}</span></div><div class="inbox-text">${String(m.text).replace(/</g, "&lt;")}</div></div>`).join("") || `<div class="sub">Паём нест</div>`;
+        wrap.innerHTML = items.slice(0, 15).map((m) => `<div class="inbox-item" data-chat-id="${escapeHtml(m.chat_id)}" onclick="selectReplyChat(this)"><div class="inbox-meta"><span>${m.from_admin ? "Админ →" : "Корбар ←"} ID: <b>${escapeHtml(m.chat_id)}</b></span><span>${m.ts ? escapeHtml(new Date(m.ts * 1000).toLocaleTimeString()) : ""}</span></div><div class="inbox-text">${escapeHtml(m.text)}</div></div>`).join("") || `<div class="sub">Паём нест</div>`;
       } catch { wrap.innerHTML = `<div class="sub">Хато</div>`; }
+    }
+
+    function selectReplyChat(el) {
+      const cid = el?.dataset?.chatId || "";
+      if (cid) document.getElementById("replyTargetIdInput").value = cid;
     }
 
     async function adminSendReply() {
@@ -1000,8 +1017,14 @@
       const st = document.getElementById("adminReplyStatus");
       if (!targetId || !replyText) { st.textContent = "ID ва матн?"; st.className = "status err"; return; }
       const res = await sendTelegramAlert(replyText, targetId);
-      if (res.ok) { await logBotInboxMessage(targetId, replyText, true, "Admin"); document.getElementById("replyTextInput").value = ""; st.textContent = "OK"; st.className = "status ok"; loadInboxFromFirebase(); }
-      else { st.textContent = res.err; st.className = "status err"; }
+      await logBotInboxMessage(targetId, replyText, true, "Admin");
+      if (res.ok) {
+        document.getElementById("replyTextInput").value = "";
+        st.textContent = "OK"; st.className = "status ok";
+      } else {
+        st.textContent = "Saved to Firebase (TG token disabled on client)"; st.className = "status warn";
+      }
+      loadInboxFromFirebase();
     }
 
     async function submitTonVerification() {
@@ -1017,7 +1040,7 @@
       if (FIREBASE_DB_URL) {
         try { const r = await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, fullName, wallet, amount, comment, status: "pending_check", createdAt: Date.now() }) }); fbOk = r.ok; } catch {}
       }
-      const tgRes = await sendTelegramAlert(`🔔 <b>TON 0.5</b>\n👤 ${fullName} (<code>${userId}</code>)\n💬 <code>${comment}</code>\n💰 ${amount} ₽`);
+      const tgRes = await sendTelegramAlert(`🔔 <b>TON 0.5</b>\n👤 ${escapeHtml(fullName)} (<code>${userId}</code>)\n💬 <code>${escapeHtml(comment)}</code>\n💰 ${escapeHtml(amount)} ₽`);
       st.textContent = (tgRes.ok || fbOk) ? "Отправлено на проверку." : "Ошибка отправки.";
       st.className = (tgRes.ok || fbOk) ? "status warn" : "status err";
     }
@@ -1026,7 +1049,7 @@
       const uid = document.getElementById("verifyUserIdInput").value.trim();
       const st = document.getElementById("adminVerifyTonStatus");
       if (!uid || !FIREBASE_DB_URL) return;
-      await fetch(`${FIREBASE_DB_URL}/ton_verifications/${uid}/status.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify("verified") });
+      await fetch(`${FIREBASE_DB_URL}/ton_verifications/${encodeURIComponent(uid)}/status.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify("verified") });
       st.textContent = `TON OK: ${uid}`; st.className = "status ok";
       if (String(uid) === String(userId)) { state.tonVerified = true; state.tonVerifyUntil = 0; render(); }
     }
@@ -1036,9 +1059,9 @@
       const addAmt = Number(document.getElementById("restoreAmountInput").value);
       const st = document.getElementById("adminRestoreStatus");
       if (!uid || !Number.isFinite(addAmt) || addAmt <= 0 || !FIREBASE_DB_URL) return;
-      const current = Number((await (await fetch(`${FIREBASE_DB_URL}/users/${uid}/state/balance.json`)).json()) || 0);
+      const current = Number((await (await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(uid)}/state/balance.json`)).json()) || 0);
       const next = Number((current + addAmt).toFixed(2));
-      await fetch(`${FIREBASE_DB_URL}/users/${uid}/state/balance.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+      await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(uid)}/state/balance.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
       st.textContent = `${uid}: ${current} → ${next} ₽`; st.className = "status ok";
       if (String(uid) === String(userId)) { state.balance = next; render(); }
     }
@@ -1092,7 +1115,7 @@
     function renderAdminCryptoHistory() {
       const wrap = document.getElementById("admCryptoHistoryList");
       const t = I18N[lang] || I18N.ru;
-      wrap.innerHTML = state.payouts.map((p) => `<div class="payout-item" onclick="openReceipt('${p.id}')"><div style="min-width:0;"><div class="title">${Number(p.amount).toFixed(2)} ₽ • ${p.network}</div><div class="sub">${p.wallet}</div></div><span class="payout-tag ${p.status === "done" ? "done" : "sending"}">${p.status === "done" ? t.done : t.sending}</span></div>`).join("") || `<div class="sub">—</div>`;
+      wrap.innerHTML = state.payouts.map((p) => `<div class="payout-item" onclick="openReceipt('${escapeHtml(p.id)}')"><div style="min-width:0;"><div class="title">${Number(p.amount).toFixed(2)} ₽ • ${escapeHtml(p.network)}</div><div class="sub">${escapeHtml(p.wallet)}</div></div><span class="payout-tag ${p.status === "done" ? "done" : "sending"}">${p.status === "done" ? t.done : t.sending}</span></div>`).join("") || `<div class="sub">—</div>`;
     }
 
     async function submitAdminCryptoWithdraw() {
@@ -1112,7 +1135,7 @@
       if (deduct) state.balance = Number((state.balance - payout.amount).toFixed(2));
       state.payouts.unshift(payout);
       render(); renderAdminCryptoHistory(); syncFirebase();
-      if (sendTg) await sendTelegramAlert(`🧾 <b>Чек</b> ${id} • ${payout.amount.toFixed(2)} ₽ • <code>${wallet}</code>`);
+      if (sendTg) await sendTelegramAlert(`🧾 <b>Чек</b> ${id} • ${payout.amount.toFixed(2)} ₽ • <code>${escapeHtml(wallet)}</code>`);
       st.textContent = `OK: ${id}`; st.className = "status ok"; openReceipt(id);
     }
 
@@ -1133,12 +1156,12 @@
     async function deleteTask(id) {
       tasksCache = tasksCache.filter((t) => t.id !== id);
       localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
-      if (FIREBASE_DB_URL) try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "DELETE" }); } catch {}
+      if (FIREBASE_DB_URL) try { await fetch(`${FIREBASE_DB_URL}/tasks/${encodeURIComponent(id)}.json`, { method: "DELETE" }); } catch {}
       renderAdminTasks(); renderTasksUI();
     }
 
     function renderAdminTasks() {
-      document.getElementById("adminTaskList").innerHTML = tasksCache.map((t) => `<div class="task-item"><div class="row"><div class="title">${t.url}</div><span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span></div><button class="btn btn-danger" type="button" onclick="deleteTask('${t.id}')">Удалить</button></div>`).join("") || `<div class="sub">—</div>`;
+      document.getElementById("adminTaskList").innerHTML = tasksCache.map((t) => `<div class="task-item"><div class="row"><div class="title">${escapeHtml(t.url)}</div><span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span></div><button class="btn btn-danger" type="button" onclick="deleteTask('${escapeHtml(t.id)}')">Удалить</button></div>`).join("") || `<div class="sub">—</div>`;
     }
 
     async function loadTasksFromFirebase() {
@@ -1152,7 +1175,12 @@
       renderTasksUI();
     }
 
-    function openTaskLink(id, url) { openedTaskAt[id] = Date.now(); tg?.openLink ? tg.openLink(url) : window.open(url, "_blank"); }
+    function openTaskLink(id, url) {
+      if (!/^https?:\/\//i.test(url)) return;
+      openedTaskAt[id] = Date.now();
+      tg?.openLink ? tg.openLink(url) : window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     function verifyTask(id) {
       const t = I18N[lang] || I18N.ru; const st = document.getElementById("tasksStatus");
       if (state.completedTasks.includes(id)) return;
@@ -1167,7 +1195,7 @@
       document.getElementById("tasksCountBadge").textContent = String(tasksCache.length);
       document.getElementById("tasksBox").innerHTML = tasksCache.map((task) => {
         const done = state.completedTasks.includes(task.id);
-        return `<div class="task-item"><div class="row"><div class="title">YouTube</div><span class="task-reward">+${Number(task.reward).toFixed(2)} ₽</span></div><div class="sub">${task.description}</div><div class="btn-row"><button class="btn btn-ghost" type="button" onclick="openTaskLink('${task.id}', '${task.url.replace(/'/g, "&#39;")}')">${t.openLink}</button><button class="btn btn-primary" type="button" ${done ? "disabled" : ""} onclick="verifyTask('${task.id}')">${done ? t.taskDone : t.verifyTask}</button></div></div>`;
+        return `<div class="task-item"><div class="row"><div class="title">YouTube</div><span class="task-reward">+${Number(task.reward).toFixed(2)} ₽</span></div><div class="sub">${escapeHtml(task.description)}</div><div class="btn-row"><button class="btn btn-ghost" type="button" onclick="openTaskLink('${escapeHtml(task.id)}', '${escapeHtml(task.url)}')">${t.openLink}</button><button class="btn btn-primary" type="button" ${done ? "disabled" : ""} onclick="verifyTask('${escapeHtml(task.id)}')">${done ? t.taskDone : t.verifyTask}</button></div></div>`;
       }).join("") || `<div class="sub" style="text-align:center;">${t.tasksEmpty}</div>`;
     }
 
@@ -1271,7 +1299,7 @@
 
     async function handleChannelSubscription() {
       if (state.subBonusClaimed) return; const t = I18N[lang] || I18N.ru;
-      tg?.openTelegramLink ? tg.openTelegramLink(CHANNEL_LINK) : window.open(CHANNEL_LINK, "_blank");
+      tg?.openTelegramLink ? tg.openTelegramLink(CHANNEL_LINK) : window.open(CHANNEL_LINK, "_blank", "noopener,noreferrer");
       const status = document.getElementById("subStatus"); status.textContent = t.subChecking; status.className = "status warn";
       setTimeout(() => { state.subBonusClaimed = true; state.balance = Number((state.balance + SUB_BONUS).toFixed(2)); status.textContent = t.subClaimed; status.className = "status ok"; render(); syncFirebase(); }, 3500);
     }
@@ -1285,8 +1313,8 @@
           if (r.ok) {
             const remote = await r.json();
             const remoteState = remote?.state;
-            if (remoteState && Number(remoteState.balance || 0) > Number(state.balance || 0) && Number(state.balance || 0) === 0 && Number(state.solved || 0) === 0) {
-              state = { ...state, ...remoteState, balance: Number(remoteState.balance) };
+            if (remoteState && Number(remoteState.balance || 0) > Number(state.balance || 0)) {
+              state = { ...state, ...remoteState, balance: Math.max(Number(state.balance || 0), Number(remoteState.balance || 0)) };
               localStorage.setItem("captcha_cash_full_v4", JSON.stringify(state));
               hasHydratedFromRemote = true; render(); badge.textContent = "Restored"; badge.classList.add("on"); await loadFirebaseStats(); return;
             }
@@ -1344,7 +1372,7 @@
       const t = I18N[lang] || I18N.ru;
       document.getElementById("payoutList").innerHTML = state.payouts.map((p) => {
         const isDone = p.status === "done"; const leftSec = Math.max(0, Math.ceil((p.completeAt - Date.now()) / 1000));
-        return `<div class="payout-item" onclick="openReceipt('${p.id}')"><div style="min-width:0;"><div class="title">${p.amount.toFixed(2)} ₽ • ${p.network}</div><div class="sub">${p.wallet}</div></div><span class="payout-tag ${isDone ? "done" : "sending"}">${isDone ? t.done : `${t.sending} 00:${String(leftSec).padStart(2, "0")}`}</span></div>`;
+        return `<div class="payout-item" onclick="openReceipt('${escapeHtml(p.id)}')"><div style="min-width:0;"><div class="title">${p.amount.toFixed(2)} ₽ • ${escapeHtml(p.network)}</div><div class="sub">${escapeHtml(p.wallet)}</div></div><span class="payout-tag ${isDone ? "done" : "sending"}">${isDone ? t.done : `${t.sending} 00:${String(leftSec).padStart(2, "0")}`}</span></div>`;
       }).join("") || `<div class="sub">—</div>`;
     }
 
@@ -1441,6 +1469,7 @@
       if (autoRunning) { stopAuto(); return; }
       const limit = state.apiLimit || 100;
       if (state.autoSolved >= limit) { triggerCooldown(); return; }
+      if (!currentAnswer) generateCaptcha();
       autoRunning = true;
       render();
       stepAuto();
@@ -1462,6 +1491,7 @@
       if (!autoRunning) return;
       const limit = state.apiLimit || 100;
       if (state.autoSolved >= limit) { triggerCooldown(); return; }
+      if (!currentAnswer) generateCaptcha();
       const input = document.getElementById("answerInput"), pill = document.getElementById("inputPill"), sendBtn = document.getElementById("sendBtn");
       input.value = currentAnswer; pill.classList.add("flash"); sendBtn.classList.add("hit");
       autoTimer = setTimeout(() => {
