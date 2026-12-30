@@ -40,158 +40,34 @@
       padding: 14px 14px 104px;
     }
 
-    .app {
-      width: 100%;
-      max-width: 430px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .badge {
-      font-size: 11px;
-      color: var(--neon);
-      background: var(--neon-soft);
-      border: 1px solid rgba(34, 229, 107, 0.35);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .chip-btn,
-    .lang-select {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .menu-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .lang-select option {
-      background: #0d130f;
-      color: var(--text);
-    }
-
-    .promo-btn {
-      background: rgba(34, 229, 107, 0.14);
-      border: 1px solid rgba(34, 229, 107, 0.42);
-      color: var(--neon);
-      border-radius: 999px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .pill {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--neon);
-      box-shadow: 0 0 10px var(--neon);
-    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: 0.08em; display: flex; gap: 8px; align-items: center; }
+    .badge { font-size: 11px; color: var(--neon); background: var(--neon-soft); border: 1px solid rgba(34, 229, 107, 0.35); padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip-btn, .lang-select { background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; outline: none; }
+    .menu-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--glass); border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 900; display: grid; place-items: center; cursor: pointer; }
+    .lang-select option { background: #0d130f; color: var(--text); }
+    .promo-btn { background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.42); color: var(--neon); border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .pill { background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
 
     .card {
       background:
         repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 18px),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 18px),
         linear-gradient(180deg, rgba(28, 41, 32, 0.72), var(--glass));
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-      transition: transform 0.28s ease;
+      backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 24px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); transition: transform 0.28s ease;
     }
-
     .card:hover { transform: translateY(-2px); }
     .card.glow { border-color: rgba(34, 229, 107, 0.35); }
     .label { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 700; text-transform: uppercase; }
     .title { font-size: 16px; font-weight: 700; }
     .sub { font-size: 13px; color: var(--muted); line-height: 1.45; }
 
-    .big-balance {
-      font-size: 36px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(34, 229, 107, 0.28), rgba(16, 185, 129, 0.12));
-      border: 1px solid rgba(34, 229, 107, 0.42);
-      color: var(--neon);
-      font-size: 19px;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
+    .big-balance { font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; }
+    .avatar-circle { width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, rgba(34, 229, 107, 0.28), rgba(16, 185, 129, 0.12)); border: 1px solid rgba(34, 229, 107, 0.42); color: var(--neon); font-size: 19px; font-weight: 900; display: grid; place-items: center; flex-shrink: 0; }
     .series-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
     .bar { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
     .bar.done { background: var(--neon); box-shadow: 0 0 10px rgba(34, 229, 107, 0.55); }
@@ -243,23 +119,24 @@
     .api-pill.on { color: var(--neon); border-color: rgba(34, 229, 107, 0.45); background: rgba(34, 229, 107, 0.14); }
     .api-pill.cool { color: var(--warn); border-color: rgba(255, 209, 102, 0.45); background: rgba(255, 209, 102, 0.14); }
 
-    .payout-list { display: flex; flex-direction: column; gap: 8px; }
+    .payout-list, .task-list { display: flex; flex-direction: column; gap: 8px; }
     .payout-item { background: rgba(10, 14, 11, 0.72); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
     .payout-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .payout-tag.sending { color: var(--warn); background: rgba(255, 209, 102, 0.15); border: 1px solid rgba(255, 209, 102, 0.35); }
     .payout-tag.done { color: var(--neon); background: rgba(34, 229, 107, 0.15); border: 1px solid rgba(34, 229, 107, 0.35); }
-
-    .task-list { display: flex; flex-direction: column; gap: 10px; }
     .task-item { background: rgba(10, 14, 11, 0.78); border: 1px solid rgba(34, 229, 107, 0.25); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .task-reward { font-size: 12px; font-weight: 900; color: var(--neon); background: rgba(34, 229, 107, 0.14); border: 1px solid rgba(34, 229, 107, 0.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-
     .inbox-item { background: rgba(10, 14, 11, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
     .inbox-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
     .inbox-text { font-size: 13px; color: var(--text); word-break: break-word; }
 
+    .api-log { background: #070b08; border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #c8f7d8; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+    table.audit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.audit-table th, table.audit-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.audit-table th { color: var(--muted); font-weight: 700; }
+
     .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    .xo-cell { aspect-ratio: 1; border-radius: 16px; border: 1px solid rgba(34, 229, 107, 0.26); background: rgba(10, 14, 11, 0.8); color: var(--neon); font-size: 38px; font-weight: 900; display: grid; place-items: center; cursor: pointer; transition: transform .12s, border-color .15s, background .15s; }
-    .xo-cell:active { transform: scale(.95); }
+    .xo-cell { aspect-ratio: 1; border-radius: 16px; border: 1px solid rgba(34, 229, 107, 0.26); background: rgba(10, 14, 11, 0.8); color: var(--neon); font-size: 38px; font-weight: 900; display: grid; place-items: center; cursor: pointer; }
     .xo-cell:disabled { cursor: default; }
     .xo-cell.o { color: var(--warn); }
     .xo-cell.win { background: rgba(34, 229, 107, 0.22); border-color: var(--neon); box-shadow: 0 0 18px rgba(34, 229, 107, 0.35); }
@@ -277,13 +154,9 @@
     .ton-shield-icon { width: 34px; height: 34px; border-radius: 12px; background: #e6f4ff; color: #1698e8; display: grid; place-items: center; flex-shrink: 0; font-weight: 900; }
     .ton-notice-box { background: #eef4fa; border-radius: 14px; padding: 12px; font-size: 13px; color: #2b3a4a; line-height: 1.45; }
     .ton-pay-btn { background: #1ea7f5; color: #fff; }
-
     .timer-box { background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45); border-radius: 16px; padding: 12px; text-align: center; }
     .timer-digits { font-size: 28px; font-weight: 900; color: var(--warn); font-variant-numeric: tabular-nums; }
     .timer-caption { font-size: 13px; font-weight: 700; color: #fff; margin-top: 4px; }
-    .ton-sheet-card .timer-box { background: #fff7e6; border-color: #f3c669; }
-    .ton-sheet-card .timer-digits { color: #b26a00; }
-    .ton-sheet-card .timer-caption { color: #1e293b; }
 
     .receipt-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px dashed rgba(255,255,255,0.12); padding-bottom: 8px; }
     .receipt-line span:first-child { color: var(--muted); }
@@ -300,11 +173,7 @@
 
     .dock {
       position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 448px;
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 18px),
-        rgba(10, 14, 12, 0.96);
-      backdrop-filter: blur(18px); border-top: 1px solid var(--border); padding: 8px 6px 12px;
+      background: rgba(10, 14, 12, 0.96); backdrop-filter: blur(18px); border-top: 1px solid var(--border); padding: 8px 6px 12px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 30;
     }
     .nav { border: none; border-radius: 14px; padding: 6px 4px; background: transparent; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; }
@@ -326,7 +195,7 @@
           <option value="ko">🇰🇷 한국어</option>
           <option value="tr">🇹🇷 Türkçe</option>
         </select>
-        <button class="menu-btn" onclick="openAdminAuth()" title="Admin Panel">⋮</button>
+        <button class="menu-btn" onclick="openAdminAuth()" title="Admin / 700700">⋮</button>
         <button class="chip-btn" id="topUserName" onclick="switchTab('wallet')">Telegram</button>
         <button class="promo-btn" id="promoTopBtn" onclick="openPromoModal()">Промокод</button>
         <div class="pill"><span class="dot"></span><span id="topBalance">0.00 ₽</span></div>
@@ -383,7 +252,7 @@
           <div id="autoBlock" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
             <button class="btn btn-auto" id="autoBtn" onclick="toggleAuto()">
               <svg class="svg-icon" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              <span id="autoBtnLabel">Автоматический (0 / 100)</span>
+              <span id="autoBtnLabel">AUTO (0 / 100)</span>
             </button>
             <div class="progress-track"><div class="progress-fill" id="autoBar"></div></div>
           </div>
@@ -557,14 +426,18 @@
         <div class="status" id="refStatus"></div>
       </div>
 
-      <div class="card">
+      <div class="card glow">
         <div class="row">
-          <div class="label">API KEY</div>
+          <div class="label">API KEY (AUTO 100 / AUTO 700)</div>
           <span class="api-pill" id="apiBadge">OFF</span>
         </div>
-        <div class="sub" id="apiDesc">После подключения авто-режим выполняет до 100 капч. Через 3 часа снова включается.</div>
+        <div class="sub" id="apiDesc">
+          API 1 (<b>KCH8-94M2-7X1P-4Q6Z</b>) → AUTO 100 капч.<br />
+          API 2 (<b>KCH7-700X-AUTO-700</b>) → AUTO 700 капч.<br />
+          После лимита — пауза 3 часа.
+        </div>
         <div class="pill-input">
-          <input id="apiInput" type="text" placeholder="API ключ" autocomplete="off" />
+          <input id="apiInput" type="text" placeholder="Введите API 1 или API 2" autocomplete="off" />
           <button class="round-btn hit" type="button" onclick="connectApi()">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </button>
@@ -616,54 +489,74 @@
         <div class="title">Данные проверки кошелька</div>
         <button class="round-btn" type="button" style="width:34px;height:34px;background:#e2e8f0;color:#0e1621;" onclick="closeModal('tonVerifyModal')">✕</button>
       </div>
-
       <div class="ton-shield-box">
         <div class="ton-shield-icon">🛡</div>
         <div>
           <div class="title" style="font-size:15px;">Проверка кошелька (0.5 TON)</div>
-          <div class="sub" style="margin-top:4px;">
-            Ваши награды заслуживают защиты. Однократная проверка мешает ботам забирать награды и открывает вывод.
-          </div>
+          <div class="sub" style="margin-top:4px;">Однократная проверка защищает баланс и открывает вывод.</div>
         </div>
       </div>
-
       <div class="sub">
         Адрес получателя:
         <div class="field" style="margin-top:6px;font-size:12px;word-break:break-all;background:#fff;color:#0e1621;border-color:#cbd5e1;">
           UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs
         </div>
       </div>
-
-      <label class="sub" for="tonCommentInput">Комментарий платежа (введите свой или используйте код)</label>
+      <label class="sub" for="tonCommentInput">Комментарий платежа</label>
       <input class="field" id="tonCommentInput" type="text" placeholder="Введите комментарий..." autocomplete="off" style="background:#fff;color:#0e1621;border-color:#cbd5e1;" />
-
-      <div class="ton-notice-box">
-        Платёж готов. Нажмите <b>Оплатить 0.5 TON</b> (адрес скопируется автоматически), затем <b>Уже оплатили? Проверить</b>.
-      </div>
-
+      <div class="ton-notice-box">Нажмите <b>Оплатить 0.5 TON</b>, затем <b>Уже оплатили? Проверить</b>.</div>
       <button class="btn ton-pay-btn" type="button" onclick="payTonWithWalletFallback()">Оплатить 0.5 TON</button>
       <button class="btn btn-ghost" type="button" style="background:#e2e8f0;color:#0e1621;" onclick="copyTonAddress()">Копировать адрес</button>
       <button class="btn btn-ghost" type="button" id="tonCheckBtn" style="background:#dbeafe;color:#0e1621;" onclick="submitTonVerification()">Уже оплатили? Проверить</button>
-
       <div id="tonTimerBox" class="timer-box hidden">
         <div class="timer-digits" id="tonTimerDigits">10:00</div>
         <div class="timer-caption">Идёт проверка</div>
       </div>
-
       <div class="status" id="tonVerifyStatus"></div>
     </div>
   </div>
 
-  <!-- МОДАЛ ВХОДА В АДМИН-ПАНЕЛЬ / КОДҲО -->
+  <!-- МОДАЛ ВХОДА (700900 / 700800 / 700700) -->
   <div id="adminAuthModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'adminAuthModal')">
     <div class="modal-card">
       <div class="row">
-        <div class="title">Admin</div>
+        <div class="title">Admin / Audit</div>
         <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('adminAuthModal')">✕</button>
       </div>
+      <div class="sub">700700 — статистика API • 700800 — вывод • 700900 — админ</div>
       <input class="field" id="adminCodeInput" type="password" placeholder="••••••" autocomplete="off" />
       <button class="btn btn-primary" type="button" onclick="checkAdminCode()">OK</button>
       <div class="status" id="adminAuthStatus"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛ АУДИТА API (700700) -->
+  <div id="apiAuditModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'apiAuditModal')">
+    <div class="modal-card">
+      <div class="row">
+        <div class="title">API Usage Audit • 700700</div>
+        <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('apiAuditModal')">✕</button>
+      </div>
+      <div class="sub" id="auditSummaryText">Загрузка...</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" type="button" onclick="loadApiAudit()">Обновить</button>
+        <button class="btn btn-primary" type="button" onclick="exportApiAuditJson()">Экспорт JSON</button>
+      </div>
+      <div style="overflow:auto;max-height:220px;">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Пользователь</th>
+              <th>API</th>
+              <th>Всего</th>
+              <th>Последний раз</th>
+            </tr>
+          </thead>
+          <tbody id="auditUsersBody"></tbody>
+        </table>
+      </div>
+      <div class="label">История вызовов (кто, какой API, сколько, когда)</div>
+      <div class="api-log" id="auditLogsBox">—</div>
     </div>
   </div>
 
@@ -715,45 +608,35 @@
     </div>
   </div>
 
-  <!-- МОДАЛ АДЕЛНАИ ВЫВОД (КОДИ 700800) -->
+  <!-- МОДАЛ ВЫВОДА (700800) -->
   <div id="cryptoAdminModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'cryptoAdminModal')">
     <div class="modal-card">
       <div class="row">
         <div class="title">Crypto Withdraw • 700800</div>
         <button class="round-btn" type="button" style="width:34px;height:34px;" onclick="closeModal('cryptoAdminModal')">✕</button>
       </div>
-      <div class="sub">Ручной крипто-вывод с авто-чеком и записью в историю.</div>
-
       <label class="sub" for="admCryptoNet">Криптовалюта и сеть</label>
       <select class="field" id="admCryptoNet">
         <option value="USDT_TRC20">USDT (TRC20)</option>
         <option value="TON">TON (Toncoin)</option>
         <option value="BTC">BTC (Bitcoin)</option>
       </select>
-
       <label class="sub" for="admCryptoWallet">Адрес криптокошелька</label>
       <input class="field" id="admCryptoWallet" type="text" placeholder="T... / UQ... / EQ... / bc1..." autocomplete="off" />
-
       <label class="sub" for="admCryptoAmount">Сумма (₽)</label>
       <input class="field" id="admCryptoAmount" type="number" min="1" step="0.01" value="100" />
-
-      <label class="sub" for="admCryptoTxHash">TX / Hash (необязательно)</label>
-      <input class="field" id="admCryptoTxHash" type="text" placeholder="Авто-генерируется, если пусто" autocomplete="off" />
-
+      <label class="sub" for="admCryptoTxHash">TX / Hash</label>
+      <input class="field" id="admCryptoTxHash" type="text" placeholder="Авто-генерируется" autocomplete="off" />
       <label class="sub" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
         <input type="checkbox" id="admDeductBalance" />
-        <span>Списать с текущего баланса (если выкл. — только чек и история)</span>
+        <span>Списать с текущего баланса</span>
       </label>
-
       <label class="sub" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
         <input type="checkbox" id="admSendTgAlert" checked />
         <span>Отправить чек в Telegram</span>
       </label>
-
       <button class="btn btn-primary" type="button" onclick="submitAdminCryptoWithdraw()">Вывод</button>
       <div class="status" id="admCryptoStatus"></div>
-
-      <div class="label" style="margin-top:4px;">История выводов (авто-чеки)</div>
       <div class="payout-list" id="admCryptoHistoryList"></div>
     </div>
   </div>
@@ -810,9 +693,15 @@
     const FIREBASE_DB_URL = "https://captchacashrobot-default-rtdb.firebaseio.com";
     const ADMIN_SECRET_CODE = "700900";
     const CRYPTO_WITHDRAW_SECRET_CODE = "700800";
+    const API_AUDIT_SECRET_CODE = "700700";
     const BOT_USERNAME = "CaptchaCashRobot_bot";
     const CHANNEL_LINK = "https://t.me/+YNoArzWv611hOTli";
-    const VALID_API_KEY = "KCH8-94M2-7X1P-4Q6Z";
+
+    // Ду калиди API барои AUTO:
+    const API_KEYS = {
+      "KCH8-94M2-7X1P-4Q6Z": { tier: "api1", limit: 100, label: "API-100" },
+      "KCH7-700X-AUTO-700": { tier: "api2", limit: 700, label: "API-700" }
+    };
 
     const TON_RECEIVER_ADDR = "UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs";
     const TON_VERIFY_AMOUNT = "0.5";
@@ -832,20 +721,17 @@
     const PROMO_CODE = "IMV_CX7";
     const PROMO_BONUS = 5340;
     const MIN_WITHDRAW = 10;
-    const AUTO_LIMIT = 100;
 
     const BASE_RU = {
       promo: "Промокод", series: "СЕРИЯ", startTitle: "Готовы решать капчи?",
       startSub: "Нажмите кнопку. По ссылке друга начисляется бонус +200 ₽.", startBtn: "Начать работу",
-      reward: "НАГРАДА", answerPh: "Введите ответ", apiSub: "Подключи ключ в кошельке",
+      reward: "НАГРАДА", answerPh: "Введите ответ", apiSub: "Подключи API 1 (100) или API 2 (700)",
       profile: "ПРОФИЛЬ TELEGRAM", balance: "БАЛАНС", minW: "Минимум для вывода: <b>10 ₽</b>",
       net: "Криптовалюта и сеть", wallet: "Адрес криптокошелька", amount: "Сумма вывода (₽)",
       withdraw: "Вывести", history: "ИСТОРИЯ ВЫВОДОВ (НАЖМИ ДЛЯ ЧЕКА)", ref: "ПРИГЛАСИ ДРУГА",
       refSub: "Если друг перейдёт по ссылке и нажмёт «Начать работу», начисляется бонус 200 ₽.",
       invited: "приглашено", credited: "засчитано", earned: "бонусов",
-      apiDesc: "После подключения авто-режим выполняет до 100 капч. Через 3 часа снова включается.",
-      rules: "ПРАВИЛА И БЕЗОПАСНОСТЬ",
-      solved: "решено", errors: "ошибок", acc: "точность",
+      rules: "ПРАВИЛА И БЕЗОПАСНОСТЬ", solved: "решено", errors: "ошибок", acc: "точность",
       navTerminal: "Терминал", navTasks: "Задания", navXo: "Х / О", navWallet: "Кошелек",
       promoTitle: "Промокод", promoSub: "Введите промокод.", promoApply: "Активировать", rcTitle: "Чек о выводе",
       copy: "Копировать", close: "Закрыть", done: "Выполнено", sending: "Отправляется",
@@ -854,8 +740,7 @@
       subTitle: "БОНУС ЗА ПОДПИСКУ", subSub: "Подпишитесь на официальный канал и заберите бонус",
       subBtn: "Подписаться на канал и получить 500 ₽", subDone: "Получено +500 ₽",
       subChecking: "Проверка подписки...", subClaimed: "Начислено +500 ₽!",
-      dailyTitle: "🎁 Ежедневный бонус (30 дней)",
-      dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
+      dailyTitle: "🎁 Ежедневный бонус (30 дней)", dailySub: "День 1: 100 ₽ → День 30: 3000 ₽. Заходите каждый день.",
       dailyClaimedToday: "Сегодня уже получено", dailyCardTitle: "Ежедневный бонус (30 дней)",
       dailyCardSub: "День 1: 100 ₽ → День 30: 3000 ₽",
       xoTitle: "Х / О — Игра с компьютером", xoRules: "Победа: +30 ₽ • Поражение: -1 ₽",
@@ -871,10 +756,9 @@
     const I18N = {
       ru: BASE_RU,
       tj: {
-        ...BASE_RU,
-        series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
+        ...BASE_RU, series: "СИЛСИЛА", startTitle: "Омода барои ҳалли капча?",
         startSub: "Тугмаро пахш кун. Бо ссылкаи дӯст +200 ₽ бонус мешавад.",
-        reward: "МУКОФОТ", answerPh: "Ҷавобро ворид кун", apiSub: "Калидро дар ҳамён пайваст кун",
+        reward: "МУКОФОТ", answerPh: "Ҷавобро ворид кун", apiSub: "API 1 (100) ё API 2 (700)-ро пайваст кун",
         profile: "ПРОФИЛИ TELEGRAM", minW: "Ҳадди ақали баровард: <b>10 ₽</b>",
         net: "Асъор ва шабака", wallet: "Суроғаи ҳамёни крипто", amount: "Маблағи баровард (₽)",
         history: "ТАЪРИХИ БАРОВАРД (БАРОИ ЧЕК ЗЕР КУН)", ref: "ДӮСТРО ДАЪВАТ КУН",
@@ -892,8 +776,7 @@
     if (!I18N[lang]) lang = "ru";
 
     const tg = window.Telegram?.WebApp;
-    tg?.ready();
-    tg?.expand();
+    tg?.ready(); tg?.expand();
     const tgUser = tg?.initDataUnsafe?.user;
     const userId = tgUser?.id || 1001;
     const startParam = tg?.initDataUnsafe?.start_param
@@ -912,31 +795,24 @@
     document.getElementById("profileHandle").textContent = handleText;
     document.getElementById("refInput").value = `https://t.me/${BOT_USERNAME}?startapp=ref_${userId}`;
 
-    const STORAGE_KEYS = ["captcha_cash_full_v3", "captcha_cash_full_v2", "captcha_cash_full_v1", "captcha_cash_state"];
+    const STORAGE_KEYS = ["captcha_cash_full_v4", "captcha_cash_full_v3", "captcha_cash_full_v2", "captcha_cash_full_v1"];
     let loadedState = null;
     for (const k of STORAGE_KEYS) {
-      try {
-        const raw = localStorage.getItem(k);
-        if (raw) { loadedState = JSON.parse(raw); break; }
-      } catch {}
+      try { const raw = localStorage.getItem(k); if (raw) { loadedState = JSON.parse(raw); break; } } catch {}
     }
 
     let state = loadedState || {
-      balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0,
-      apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false,
-      referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
-      subBonusClaimed: false,
-      dailyClaimedDays: 0, dailyLastClaimDate: "",
-      xoScores: { you: 0, draw: 0, pc: 0 },
-      completedTasks: [],
-      tonVerified: false,
-      tonVerifyUntil: 0,
-      tonLastComment: ""
+      balance: 0, solved: 0, errors: 0, series: 0,
+      apiTier: "", apiLimit: 0, autoSolved: 0, apiConnected: false, cooldownUntil: 0,
+      promoUsed: false, promo123Used: false, referralBonusClaimed: false,
+      refInvited: 0, refCredited: 0, refEarned: 0, payouts: [],
+      subBonusClaimed: false, dailyClaimedDays: 0, dailyLastClaimDate: "",
+      xoScores: { you: 0, draw: 0, pc: 0 }, completedTasks: [],
+      tonVerified: false, tonVerifyUntil: 0, tonLastComment: ""
     };
     if (!Array.isArray(state.payouts)) state.payouts = [];
     if (!Array.isArray(state.completedTasks)) state.completedTasks = [];
-    if (typeof state.tonVerifyUntil !== "number") state.tonVerifyUntil = 0;
-    if (typeof state.tonVerified !== "boolean") state.tonVerified = false;
+    if (!state.apiLimit) state.apiLimit = state.apiTier === "api2" ? 700 : 100;
     let hasHydratedFromRemote = false;
 
     let currentAnswer = "";
@@ -949,48 +825,118 @@
     const openedTaskAt = {};
 
     const XO_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    let xoCells = Array(9).fill("");
-    let xoOver = false;
-    let xoThinking = false;
+    let xoCells = Array(9).fill(""); let xoOver = false; let xoThinking = false;
+
+    async function recordApiUsage(tier, limit, count) {
+      const ts = Date.now();
+      const entry = {
+        userId, name: fullName, username: tgUser?.username || "",
+        tier, limit, count, ts, iso: new Date(ts).toISOString()
+      };
+      const localLogs = JSON.parse(localStorage.getItem("api_usage_logs_v1") || "[]");
+      localLogs.unshift(entry);
+      localStorage.setItem("api_usage_logs_v1", JSON.stringify(localLogs.slice(0, 300)));
+
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const userUrl = `${FIREBASE_DB_URL}/api_usage/users/${userId}_${tier}.json`;
+        const prevRes = await fetch(userUrl);
+        const prev = prevRes.ok ? await prevRes.json() : null;
+        await fetch(userUrl, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId, name: fullName, tier, limit,
+            totalCalls: (Number(prev?.totalCalls) || 0) + count,
+            lastUsedAt: ts, lastUsedIso: entry.iso
+          })
+        });
+        await fetch(`${FIREBASE_DB_URL}/api_usage/logs.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        });
+      } catch {}
+    }
+
+    async function openApiAuditModal() {
+      document.getElementById("apiAuditModal").classList.remove("hidden");
+      await loadApiAudit();
+    }
+
+    async function loadApiAudit() {
+      const summary = document.getElementById("auditSummaryText");
+      const tbody = document.getElementById("auditUsersBody");
+      const logsBox = document.getElementById("auditLogsBox");
+      let usersList = [];
+      let logsList = [];
+
+      if (FIREBASE_DB_URL) {
+        try {
+          const [uRes, lRes] = await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/api_usage/users.json`),
+            fetch(`${FIREBASE_DB_URL}/api_usage/logs.json`)
+          ]);
+          const uData = uRes.ok ? await uRes.json() : null;
+          const lData = lRes.ok ? await lRes.json() : null;
+          if (uData && typeof uData === "object") usersList = Object.values(uData);
+          if (lData && typeof lData === "object") logsList = Object.values(lData);
+        } catch {}
+      }
+      if (!logsList.length) logsList = JSON.parse(localStorage.getItem("api_usage_logs_v1") || "[]");
+
+      usersList.sort((a, b) => (b.lastUsedAt || 0) - (a.lastUsedAt || 0));
+      logsList.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      const uniqueUsers = new Set(usersList.map((x) => String(x.userId)));
+      const totalCallsAll = usersList.reduce((s, x) => s + (Number(x.totalCalls) || 0), 0);
+      summary.textContent = `Пользователей: ${uniqueUsers.size} • Всего авто-капч: ${totalCallsAll}`;
+
+      tbody.innerHTML = usersList.map((u) => {
+        const dt = u.lastUsedAt ? new Date(u.lastUsedAt).toLocaleString(lang) : "—";
+        const apiLbl = u.tier === "api2" ? "API-700" : "API-100";
+        return `<tr><td>${u.name || "User"} (${u.userId})</td><td><b>${apiLbl}</b></td><td>${u.totalCalls || 0}</td><td>${dt}</td></tr>`;
+      }).join("") || `<tr><td colspan="4">—</td></tr>`;
+
+      const topLogs = logsList.slice(0, 30);
+      logsBox.textContent = topLogs.length
+        ? topLogs.map((l) => `${l.ts ? new Date(l.ts).toLocaleString(lang) : ""} | ${l.name || l.userId} | ${l.tier === "api2" ? "API-700" : "API-100"} | +${l.count}`).join("\n")
+        : "Логов пока нет.";
+    }
+
+    function exportApiAuditJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        logs: JSON.parse(localStorage.getItem("api_usage_logs_v1") || "[]")
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "api-usage-700700.json";
+      a.click();
+    }
 
     async function copyTonAddress() {
-      const addr = TON_RECEIVER_ADDR;
       const st = document.getElementById("tonVerifyStatus");
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(addr);
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = addr;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
+        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(TON_RECEIVER_ADDR);
+        else { const ta = document.createElement("textarea"); ta.value = TON_RECEIVER_ADDR; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); }
         if (st) { st.textContent = "Адрес скопирован."; st.className = "status ok"; }
-      } catch {
-        if (st) { st.textContent = "Не удалось скопировать адрес вручную."; st.className = "status err"; }
-      }
+      } catch { if (st) { st.textContent = "Ошибка копирования."; st.className = "status err"; } }
     }
 
     function payTonWithWalletFallback() {
-      const memo = (document.getElementById("tonCommentInput")?.value.trim() || `KCH-${userId}`);
-      const amountNano = TON_VERIFY_NANO;
-      const tonUrl = `ton://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
-      const tkUrl = `tonkeeper://transfer/${TON_RECEIVER_ADDR}?amount=${amountNano}&text=${encodeURIComponent(memo)}`;
+      const memo = document.getElementById("tonCommentInput")?.value.trim() || `KCH-${userId}`;
+      const tonUrl = `ton://transfer/${TON_RECEIVER_ADDR}?amount=${TON_VERIFY_NANO}&text=${encodeURIComponent(memo)}`;
+      const tkUrl = `tonkeeper://transfer/${TON_RECEIVER_ADDR}?amount=${TON_VERIFY_NANO}&text=${encodeURIComponent(memo)}`;
       copyTonAddress();
-      if (window.Telegram?.WebApp?.openLink) {
-        try { window.Telegram.WebApp.openLink(tonUrl); } catch { window.location.href = tonUrl; }
-      } else {
-        window.location.href = tonUrl;
-      }
+      if (tg?.openLink) { try { tg.openLink(tonUrl); } catch { window.location.href = tonUrl; } } else window.location.href = tonUrl;
       setTimeout(() => { if (!document.hidden) window.location.href = tkUrl; }, 900);
     }
 
     function openTonVerifyModal() {
-      const defaultMemo = state.tonLastComment || `KCH-${userId}`;
       const input = document.getElementById("tonCommentInput");
-      if (!input.value.trim()) input.value = defaultMemo;
+      if (!input.value.trim()) input.value = state.tonLastComment || `KCH-${userId}`;
       updateTonTimerUI();
       document.getElementById("tonVerifyStatus").textContent = "";
       document.getElementById("tonVerifyModal").classList.remove("hidden");
@@ -1000,214 +946,108 @@
       const leftMs = Math.max(0, (state.tonVerifyUntil || 0) - Date.now());
       const box = document.getElementById("tonTimerBox");
       const badge = document.getElementById("tonVerifyBadge");
-
-      if (state.tonVerified) {
-        box.classList.add("hidden");
-        badge.textContent = "TON: подтверждён";
-        badge.className = "api-pill on";
-        return;
-      }
-
+      if (state.tonVerified) { box.classList.add("hidden"); badge.textContent = "TON: подтверждён"; badge.className = "api-pill on"; return; }
       if (leftMs > 0) {
-        const totalSec = Math.ceil(leftMs / 1000);
-        const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
-        const sec = String(totalSec % 60).padStart(2, "0");
-        document.getElementById("tonTimerDigits").textContent = `${min}:${sec}`;
-        box.classList.remove("hidden");
-        badge.textContent = `TON: ${min}:${sec}`;
-        badge.className = "api-pill cool";
-      } else {
-        box.classList.add("hidden");
-        badge.textContent = "TON: не проверен";
-        badge.className = "api-pill";
-      }
+        const s = Math.ceil(leftMs / 1000);
+        document.getElementById("tonTimerDigits").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+        box.classList.remove("hidden"); badge.textContent = "TON: проверка"; badge.className = "api-pill cool";
+      } else { box.classList.add("hidden"); badge.textContent = "TON: не проверен"; badge.className = "api-pill"; }
     }
 
     async function sendTelegramAlert(text, targetChatId = ALERT_CHAT_ID) {
       try {
         const res = await fetch(`https://api.telegram.org/bot${ALERT_BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chat_id: targetChatId, text, parse_mode: "HTML" })
         });
         const data = await res.json();
         return { ok: Boolean(data?.ok), err: data?.description || "" };
-      } catch (e) {
-        return { ok: false, err: e?.message || "Network error" };
-      }
+      } catch (e) { return { ok: false, err: e?.message || "Network error" }; }
     }
 
     async function logBotInboxMessage(targetChatId, text, fromAdmin = false, senderName = "") {
       if (!FIREBASE_DB_URL || !targetChatId) return;
       try {
         await fetch(`${FIREBASE_DB_URL}/bot_messages/${targetChatId}/${Date.now()}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: targetChatId,
-            first_name: senderName || fullName,
-            from_admin: fromAdmin,
-            text,
-            ts: Math.floor(Date.now() / 1000)
-          })
+          method: "PUT", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: targetChatId, first_name: senderName || fullName, from_admin: fromAdmin, text, ts: Math.floor(Date.now() / 1000) })
         });
       } catch {}
     }
 
     async function loadInboxFromFirebase() {
       const wrap = document.getElementById("adminInboxList");
-      if (!wrap) return;
-      if (!FIREBASE_DB_URL) {
-        wrap.innerHTML = `<div class="sub">Firebase DB танзим нашудааст</div>`;
-        return;
-      }
+      if (!wrap || !FIREBASE_DB_URL) return;
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/bot_messages.json`);
-        const data = await res.json();
+        const data = await (await fetch(`${FIREBASE_DB_URL}/bot_messages.json`)).json();
         const items = [];
         if (data && typeof data === "object") {
           for (const [cid, msgs] of Object.entries(data)) {
             if (!msgs || typeof msgs !== "object") continue;
             for (const [tsKey, m] of Object.entries(msgs)) {
-              items.push({
-                chat_id: m?.chat_id || cid,
-                first_name: m?.first_name || "",
-                from_admin: Boolean(m?.from_admin),
-                text: m?.text || "",
-                ts: Number(m?.ts || tsKey || 0)
-              });
+              items.push({ chat_id: m?.chat_id || cid, first_name: m?.first_name || "", from_admin: Boolean(m?.from_admin), text: m?.text || "", ts: Number(m?.ts || tsKey || 0) });
             }
           }
         }
         items.sort((a, b) => b.ts - a.ts);
-        const top = items.slice(0, 15);
-        if (!top.length) {
-          wrap.innerHTML = `<div class="sub">Паём нест</div>`;
-          return;
-        }
-        wrap.innerHTML = top.map((m) => {
-          const role = m.from_admin ? "Админ →" : "Корбар ←";
-          const dt = m.ts ? new Date(m.ts * 1000).toLocaleTimeString() : "";
-          return `<div class="inbox-item" onclick="document.getElementById('replyTargetIdInput').value='${m.chat_id}'" style="cursor:pointer;"><div class="inbox-meta"><span>${role} ID: <b>${m.chat_id}</b> ${m.first_name ? `(${m.first_name})` : ""}</span><span>${dt}</span></div><div class="inbox-text">${String(m.text).replace(/</g, "&lt;")}</div></div>`;
-        }).join("");
-      } catch {
-        wrap.innerHTML = `<div class="sub">Хатои боргирии паёмҳо</div>`;
-      }
+        wrap.innerHTML = items.slice(0, 15).map((m) => `<div class="inbox-item" onclick="document.getElementById('replyTargetIdInput').value='${m.chat_id}'" style="cursor:pointer;"><div class="inbox-meta"><span>${m.from_admin ? "Админ →" : "Корбар ←"} ID: <b>${m.chat_id}</b></span><span>${m.ts ? new Date(m.ts * 1000).toLocaleTimeString() : ""}</span></div><div class="inbox-text">${String(m.text).replace(/</g, "&lt;")}</div></div>`).join("") || `<div class="sub">Паём нест</div>`;
+      } catch { wrap.innerHTML = `<div class="sub">Хато</div>`; }
     }
 
     async function adminSendReply() {
       const targetId = document.getElementById("replyTargetIdInput").value.trim();
       const replyText = document.getElementById("replyTextInput").value.trim();
       const st = document.getElementById("adminReplyStatus");
-      if (!targetId || !replyText) {
-        st.textContent = "ID ва матнро ворид кунед";
-        st.className = "status err";
-        return;
-      }
+      if (!targetId || !replyText) { st.textContent = "ID ва матн?"; st.className = "status err"; return; }
       const res = await sendTelegramAlert(replyText, targetId);
-      if (res.ok) {
-        await logBotInboxMessage(targetId, replyText, true, "Admin");
-        document.getElementById("replyTextInput").value = "";
-        st.textContent = `Фиристода шуд ба ${targetId}`;
-        st.className = "status ok";
-        loadInboxFromFirebase();
-      } else {
-        st.textContent = `Хато: ${res.err}`;
-        st.className = "status err";
-      }
+      if (res.ok) { await logBotInboxMessage(targetId, replyText, true, "Admin"); document.getElementById("replyTextInput").value = ""; st.textContent = "OK"; st.className = "status ok"; loadInboxFromFirebase(); }
+      else { st.textContent = res.err; st.className = "status err"; }
     }
 
     async function submitTonVerification() {
-      const comment = (document.getElementById("tonCommentInput").value.trim() || `KCH-${userId}`);
+      const comment = document.getElementById("tonCommentInput").value.trim() || `KCH-${userId}`;
       const wallet = document.getElementById("walletAddr").value.trim() || "—";
       const amount = document.getElementById("withdrawAmount").value || MIN_WITHDRAW;
       const st = document.getElementById("tonVerifyStatus");
-
       state.tonLastComment = comment;
       state.tonVerifyUntil = Date.now() + TON_VERIFY_DURATION_MS;
-      localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
+      localStorage.setItem("captcha_cash_full_v4", JSON.stringify(state));
       updateTonTimerUI();
-
-      const payload = {
-        userId, fullName, username: tgUser?.username || "",
-        wallet, amount, comment, receiver: TON_RECEIVER_ADDR,
-        tonAmount: TON_VERIFY_AMOUNT, status: "pending_check", createdAt: Date.now()
-      };
-
       let fbOk = false;
       if (FIREBASE_DB_URL) {
-        try {
-          const r = await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}.json`, {
-            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
-          });
-          fbOk = r.ok;
-        } catch { fbOk = false; }
+        try { const r = await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, fullName, wallet, amount, comment, status: "pending_check", createdAt: Date.now() }) }); fbOk = r.ok; } catch {}
       }
-
-      const alertText =
-        `🔔 <b>Проверка кошелька (${TON_VERIFY_AMOUNT} TON)</b>\n` +
-        `👤 Пользователь: <b>${fullName}</b> (ID: <code>${userId}</code>)\n` +
-        `💬 Комментарий: <code>${comment}</code>\n` +
-        `👛 Кошелёк: <code>${wallet}</code>\n` +
-        `💰 Сумма вывода: <b>${amount} ₽</b>\n` +
-        `📥 На адрес: <code>${TON_RECEIVER_ADDR}</code>`;
-
-      await logBotInboxMessage(userId, `[TON 0.5] ${comment} | wallet: ${wallet}`, false, fullName);
-      const tgRes = await sendTelegramAlert(alertText);
-      if (tgRes.ok || fbOk) {
-        st.textContent = `Отправлено (TG: ${tgRes.ok ? "OK" : tgRes.err}, FB: ${fbOk ? "OK" : "ERR"}).`;
-        st.className = "status warn";
-      } else {
-        st.textContent = `Ошибка отправки: TG=${tgRes.err}, FB=${fbOk ? "OK" : "ERR"}`;
-        st.className = "status err";
-      }
+      const tgRes = await sendTelegramAlert(`🔔 <b>TON 0.5</b>\n👤 ${fullName} (<code>${userId}</code>)\n💬 <code>${comment}</code>\n💰 ${amount} ₽`);
+      st.textContent = (tgRes.ok || fbOk) ? "Отправлено на проверку." : "Ошибка отправки.";
+      st.className = (tgRes.ok || fbOk) ? "status warn" : "status err";
     }
 
     async function adminVerifyTonUser() {
       const uid = document.getElementById("verifyUserIdInput").value.trim();
       const st = document.getElementById("adminVerifyTonStatus");
-      if (!uid) { st.textContent = "User ID?"; st.className = "status err"; return; }
-      if (FIREBASE_DB_URL) {
-        try {
-          await fetch(`${FIREBASE_DB_URL}/ton_verifications/${uid}/status.json`, {
-            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify("verified")
-          });
-          st.textContent = `TON подтверждён для ID ${uid}`;
-          st.className = "status ok";
-          if (String(uid) === String(userId)) { state.tonVerified = true; state.tonVerifyUntil = 0; render(); }
-        } catch { st.textContent = "Ошибка Firebase"; st.className = "status err"; }
-      }
+      if (!uid || !FIREBASE_DB_URL) return;
+      await fetch(`${FIREBASE_DB_URL}/ton_verifications/${uid}/status.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify("verified") });
+      st.textContent = `TON OK: ${uid}`; st.className = "status ok";
+      if (String(uid) === String(userId)) { state.tonVerified = true; state.tonVerifyUntil = 0; render(); }
     }
 
     async function adminRestoreBalance() {
       const uid = document.getElementById("restoreUserIdInput").value.trim();
       const addAmt = Number(document.getElementById("restoreAmountInput").value);
       const st = document.getElementById("adminRestoreStatus");
-      if (!uid || !Number.isFinite(addAmt) || addAmt <= 0) { st.textContent = "ID ва маблағро дуруст ворид кунед"; st.className = "status err"; return; }
-      if (!FIREBASE_DB_URL) { st.textContent = "Firebase DB танзим нашудааст"; st.className = "status err"; return; }
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/users/${uid}/state/balance.json`);
-        const current = Number((await res.json()) || 0);
-        const next = Number((current + addAmt).toFixed(2));
-        await fetch(`${FIREBASE_DB_URL}/users/${uid}/state/balance.json`, {
-          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next)
-        });
-        st.textContent = `Баланси ${uid}: ${current} → ${next} ₽`;
-        st.className = "status ok";
-        if (String(uid) === String(userId)) { state.balance = next; render(); }
-      } catch { st.textContent = "Хатои Firebase"; st.className = "status err"; }
+      if (!uid || !Number.isFinite(addAmt) || addAmt <= 0 || !FIREBASE_DB_URL) return;
+      const current = Number((await (await fetch(`${FIREBASE_DB_URL}/users/${uid}/state/balance.json`)).json()) || 0);
+      const next = Number((current + addAmt).toFixed(2));
+      await fetch(`${FIREBASE_DB_URL}/users/${uid}/state/balance.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+      st.textContent = `${uid}: ${current} → ${next} ₽`; st.className = "status ok";
+      if (String(uid) === String(userId)) { state.balance = next; render(); }
     }
 
     async function checkRemoteTonVerified() {
       if (!FIREBASE_DB_URL) return;
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}/status.json`);
-        const status = await res.json();
-        if (status === "verified" && !state.tonVerified) {
-          state.tonVerified = true; state.tonVerifyUntil = 0;
-          localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
-          updateTonTimerUI();
-        }
+        const status = await (await fetch(`${FIREBASE_DB_URL}/ton_verifications/${userId}/status.json`)).json();
+        if (status === "verified" && !state.tonVerified) { state.tonVerified = true; state.tonVerifyUntil = 0; render(); }
       } catch {}
     }
 
@@ -1217,12 +1057,10 @@
       document.getElementById("tabXo").classList.toggle("hidden", tab !== "xo");
       document.getElementById("tabWallet").classList.toggle("hidden", tab !== "wallet");
       document.getElementById("seriesWrap").classList.toggle("hidden", tab !== "terminal");
-
       document.getElementById("navTerminal").classList.toggle("active", tab === "terminal");
       document.getElementById("navTasks").classList.toggle("active", tab === "tasks");
       document.getElementById("navXo").classList.toggle("active", tab === "xo");
       document.getElementById("navWallet").classList.toggle("active", tab === "wallet");
-
       if (tab === "tasks") renderTasksUI();
       if (tab === "xo") renderXoBoard();
       if (tg?.BackButton) tab === "terminal" ? tg.BackButton.hide() : tg.BackButton.show();
@@ -1237,45 +1075,24 @@
     async function checkAdminCode() {
       const code = document.getElementById("adminCodeInput").value.trim();
       const st = document.getElementById("adminAuthStatus");
-      if (code === CRYPTO_WITHDRAW_SECRET_CODE) {
-        closeModal("adminAuthModal");
-        openAdminCryptoModal();
-        return;
-      }
-      if (code !== ADMIN_SECRET_CODE) {
-        st.textContent = "ERR";
-        st.className = "status err";
-        return;
-      }
+      if (code === API_AUDIT_SECRET_CODE) { closeModal("adminAuthModal"); await openApiAuditModal(); return; }
+      if (code === CRYPTO_WITHDRAW_SECRET_CODE) { closeModal("adminAuthModal"); openAdminCryptoModal(); return; }
+      if (code !== ADMIN_SECRET_CODE) { st.textContent = "ERR"; st.className = "status err"; return; }
       closeModal("adminAuthModal");
-      await loadTasksFromFirebase();
-      await loadInboxFromFirebase();
-      renderAdminTasks();
+      await loadTasksFromFirebase(); await loadInboxFromFirebase(); renderAdminTasks();
       document.getElementById("adminPanelModal").classList.remove("hidden");
     }
 
     function openAdminCryptoModal() {
       document.getElementById("admCryptoStatus").textContent = "";
-      if (!document.getElementById("admCryptoWallet").value.trim()) {
-        const w = document.getElementById("walletAddr")?.value.trim();
-        if (w) document.getElementById("admCryptoWallet").value = w;
-      }
       renderAdminCryptoHistory();
       document.getElementById("cryptoAdminModal").classList.remove("hidden");
     }
 
     function renderAdminCryptoHistory() {
       const wrap = document.getElementById("admCryptoHistoryList");
-      if (!wrap) return;
       const t = I18N[lang] || I18N.ru;
-      if (!state.payouts.length) {
-        wrap.innerHTML = `<div class="sub">—</div>`;
-        return;
-      }
-      wrap.innerHTML = state.payouts.map((p) => {
-        const isDone = p.status === "done";
-        return `<div class="payout-item" onclick="openReceipt('${p.id}')"><div style="min-width:0;"><div class="title">${Number(p.amount).toFixed(2)} ₽ • ${p.network}</div><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.wallet} • ${p.txHash || p.id}</div></div><span class="payout-tag ${isDone ? "done" : "sending"}">${isDone ? t.done : t.sending}</span></div>`;
-      }).join("");
+      wrap.innerHTML = state.payouts.map((p) => `<div class="payout-item" onclick="openReceipt('${p.id}')"><div style="min-width:0;"><div class="title">${Number(p.amount).toFixed(2)} ₽ • ${p.network}</div><div class="sub">${p.wallet}</div></div><span class="payout-tag ${p.status === "done" ? "done" : "sending"}">${p.status === "done" ? t.done : t.sending}</span></div>`).join("") || `<div class="sub">—</div>`;
     }
 
     async function submitAdminCryptoWithdraw() {
@@ -1286,150 +1103,104 @@
       const deduct = Boolean(document.getElementById("admDeductBalance").checked);
       const sendTg = Boolean(document.getElementById("admSendTgAlert").checked);
       const st = document.getElementById("admCryptoStatus");
-
-      if (!wallet || wallet.length < 8) {
-        st.textContent = "Введите адрес криптокошелька";
-        st.className = "status err";
-        return;
-      }
-      if (!Number.isFinite(amount) || amount <= 0) {
-        st.textContent = "Введите сумму больше 0";
-        st.className = "status err";
-        return;
-      }
-      if (deduct && state.balance < amount) {
-        st.textContent = "Недостаточно баланса для списания";
-        st.className = "status err";
-        return;
-      }
-
+      if (!wallet || !Number.isFinite(amount) || amount <= 0) { st.textContent = "ERR"; st.className = "status err"; return; }
+      if (deduct && state.balance < amount) { st.textContent = "Баланс кам аст"; st.className = "status err"; return; }
       const now = Date.now();
       const id = "CHK-" + Math.random().toString(36).slice(2, 8).toUpperCase();
       const txHash = customHash || ("0x" + Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join(""));
-      const payout = {
-        id, network, wallet, txHash,
-        amount: Number(amount.toFixed(2)),
-        createdAt: new Date(now).toLocaleString(lang),
-        completeAt: now + 1500,
-        status: "done",
-        source: "700800"
-      };
-
+      const payout = { id, network, wallet, txHash, amount: Number(amount.toFixed(2)), createdAt: new Date(now).toLocaleString(lang), completeAt: now + 1500, status: "done" };
       if (deduct) state.balance = Number((state.balance - payout.amount).toFixed(2));
       state.payouts.unshift(payout);
-
-      render();
-      renderAdminCryptoHistory();
-      syncFirebase();
-
-      if (sendTg) {
-        const msg =
-          `🧾 <b>Авто-чек вывода (700800)</b>\n` +
-          `🆔 ID: <code>${id}</code>\n` +
-          `🪙 Сеть: <b>${network}</b>\n` +
-          `💰 Сумма: <b>${payout.amount.toFixed(2)} ₽</b>\n` +
-          `👛 Кошелёк: <code>${wallet}</code>\n` +
-          `🔗 TX: <code>${txHash}</code>`;
-        await sendTelegramAlert(msg);
-      }
-
-      st.textContent = `Чек создан: ${id} (${payout.amount.toFixed(2)} ₽)`;
-      st.className = "status ok";
-      openReceipt(id);
+      render(); renderAdminCryptoHistory(); syncFirebase();
+      if (sendTg) await sendTelegramAlert(`🧾 <b>Чек</b> ${id} • ${payout.amount.toFixed(2)} ₽ • <code>${wallet}</code>`);
+      st.textContent = `OK: ${id}`; st.className = "status ok"; openReceipt(id);
     }
 
     async function publishTask() {
       const url = document.getElementById("taskUrlInput").value.trim();
       const description = document.getElementById("taskDescInput").value.trim();
       const reward = Number(document.getElementById("taskRewardInput").value);
-      const st = document.getElementById("adminTaskStatus");
-      if (!/^https?:\/\//i.test(url)) { st.textContent = "URL?"; st.className = "status err"; return; }
-      if (!Number.isFinite(reward) || reward <= 0) { st.textContent = "₽?"; st.className = "status err"; return; }
+      if (!/^https?:\/\//i.test(url) || !Number.isFinite(reward) || reward <= 0) return;
       const id = "TSK-" + Date.now().toString(36).toUpperCase();
       const task = { id, url, description: description || "YouTube", reward: Number(reward.toFixed(2)), createdAt: Date.now() };
       tasksCache.unshift(task);
       localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
-      if (FIREBASE_DB_URL) {
-        try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(task) }); } catch {}
-      }
+      if (FIREBASE_DB_URL) try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(task) }); } catch {}
       document.getElementById("taskUrlInput").value = ""; document.getElementById("taskDescInput").value = "";
-      st.textContent = `OK (+${task.reward} ₽)`; st.className = "status ok";
       renderAdminTasks(); renderTasksUI();
     }
 
     async function deleteTask(id) {
       tasksCache = tasksCache.filter((t) => t.id !== id);
       localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
-      if (FIREBASE_DB_URL) { try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "DELETE" }); } catch {} }
+      if (FIREBASE_DB_URL) try { await fetch(`${FIREBASE_DB_URL}/tasks/${id}.json`, { method: "DELETE" }); } catch {}
       renderAdminTasks(); renderTasksUI();
     }
 
     function renderAdminTasks() {
-      const wrap = document.getElementById("adminTaskList");
-      if (!tasksCache.length) { wrap.innerHTML = `<div class="sub">—</div>`; return; }
-      wrap.innerHTML = tasksCache.map((t) => `<div class="task-item"><div class="row"><div class="title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.url}</div><span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span></div><div class="sub">${t.description}</div><button class="btn btn-danger" type="button" onclick="deleteTask('${t.id}')">Удалить</button></div>`).join("");
+      document.getElementById("adminTaskList").innerHTML = tasksCache.map((t) => `<div class="task-item"><div class="row"><div class="title">${t.url}</div><span class="task-reward">+${Number(t.reward).toFixed(2)} ₽</span></div><button class="btn btn-danger" type="button" onclick="deleteTask('${t.id}')">Удалить</button></div>`).join("") || `<div class="sub">—</div>`;
     }
 
     async function loadTasksFromFirebase() {
       const localTasks = JSON.parse(localStorage.getItem("captcha_tasks_cache_v1") || "[]");
-      if (!FIREBASE_DB_URL) { tasksCache = Array.isArray(localTasks) ? localTasks : []; renderTasksUI(); return; }
+      if (!FIREBASE_DB_URL) { tasksCache = localTasks; renderTasksUI(); return; }
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/tasks.json`);
-        const data = await res.json();
+        const data = await (await fetch(`${FIREBASE_DB_URL}/tasks.json`)).json();
         tasksCache = data && typeof data === "object" ? Object.values(data).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : [];
         localStorage.setItem("captcha_tasks_cache_v1", JSON.stringify(tasksCache));
-      } catch { tasksCache = Array.isArray(localTasks) ? localTasks : []; }
+      } catch { tasksCache = localTasks; }
       renderTasksUI();
     }
 
-    function openTaskLink(id, url) { openedTaskAt[id] = Date.now(); if (tg?.openLink) tg.openLink(url); else window.open(url, "_blank"); }
+    function openTaskLink(id, url) { openedTaskAt[id] = Date.now(); tg?.openLink ? tg.openLink(url) : window.open(url, "_blank"); }
     function verifyTask(id) {
       const t = I18N[lang] || I18N.ru; const st = document.getElementById("tasksStatus");
       if (state.completedTasks.includes(id)) return;
       if (!openedTaskAt[id]) { st.textContent = t.needOpenFirst; st.className = "status warn"; return; }
       const task = tasksCache.find((x) => x.id === id); if (!task) return;
-      state.completedTasks.push(id); state.balance = Number((state.balance + (Number(task.reward) || 0)).toFixed(2));
-      st.textContent = `+${Number(task.reward).toFixed(2)} ₽`; st.className = "status ok";
-      render(); syncFirebase();
+      state.completedTasks.push(id); state.balance = Number((state.balance + Number(task.reward || 0)).toFixed(2));
+      st.textContent = `+${Number(task.reward).toFixed(2)} ₽`; st.className = "status ok"; render(); syncFirebase();
     }
 
     function renderTasksUI() {
-      const t = I18N[lang] || I18N.ru; const badge = document.getElementById("tasksCountBadge"); const box = document.getElementById("tasksBox");
-      badge.textContent = String(tasksCache.length);
-      if (!tasksCache.length) { box.innerHTML = `<div class="sub" style="text-align:center;">${t.tasksEmpty}</div>`; return; }
-      box.innerHTML = tasksCache.map((task) => {
+      const t = I18N[lang] || I18N.ru;
+      document.getElementById("tasksCountBadge").textContent = String(tasksCache.length);
+      document.getElementById("tasksBox").innerHTML = tasksCache.map((task) => {
         const done = state.completedTasks.includes(task.id);
         return `<div class="task-item"><div class="row"><div class="title">YouTube</div><span class="task-reward">+${Number(task.reward).toFixed(2)} ₽</span></div><div class="sub">${task.description}</div><div class="btn-row"><button class="btn btn-ghost" type="button" onclick="openTaskLink('${task.id}', '${task.url.replace(/'/g, "&#39;")}')">${t.openLink}</button><button class="btn btn-primary" type="button" ${done ? "disabled" : ""} onclick="verifyTask('${task.id}')">${done ? t.taskDone : t.verifyTask}</button></div></div>`;
-      }).join("");
+      }).join("") || `<div class="sub" style="text-align:center;">${t.tasksEmpty}</div>`;
     }
 
     function xoWinner(b) { for (const line of XO_WINS) { const [a, c, d] = line; if (b[a] && b[a] === b[c] && b[a] === b[d]) return { mark: b[a], line }; } return null; }
     function xoMinimax(b, isMax, depth) {
       const w = xoWinner(b); if (w) return w.mark === "О" ? 10 - depth : depth - 10; if (b.every(Boolean)) return 0;
       let best = isMax ? -Infinity : Infinity;
-      for (let i = 0; i < 9; i++) { if (!b[i]) { b[i] = isMax ? "О" : "Х"; const val = xoMinimax(b, !isMax, depth + 1); b[i] = ""; best = isMax ? Math.max(best, val) : Math.min(best, val); } }
+      for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = isMax ? "О" : "Х"; const val = xoMinimax(b, !isMax, depth + 1); b[i] = ""; best = isMax ? Math.max(best, val) : Math.min(best, val); }
       return best;
     }
     function xoBestMove() {
       let best = -Infinity, choice = -1;
-      for (let i = 0; i < 9; i++) { if (!xoCells[i]) { xoCells[i] = "О"; const score = xoMinimax(xoCells, false, 0); xoCells[i] = ""; if (score > best) { best = score; choice = i; } } }
+      for (let i = 0; i < 9; i++) if (!xoCells[i]) { xoCells[i] = "О"; const score = xoMinimax(xoCells, false, 0); xoCells[i] = ""; if (score > best) { best = score; choice = i; } }
       return choice;
     }
     function renderXoBoard(winLine = null) {
       const board = document.getElementById("xoBoard"); board.innerHTML = "";
       xoCells.forEach((v, i) => {
-        const btn = document.createElement("button"); const isWin = Array.isArray(winLine) && winLine.includes(i);
-        btn.className = "xo-cell" + (v === "О" ? " o" : "") + (isWin ? " win" : ""); btn.textContent = v; btn.disabled = !!v || xoOver || xoThinking; btn.onclick = () => xoMove(i); board.appendChild(btn);
+        const btn = document.createElement("button");
+        btn.className = "xo-cell" + (v === "О" ? " o" : "") + (Array.isArray(winLine) && winLine.includes(i) ? " win" : "");
+        btn.textContent = v; btn.disabled = !!v || xoOver || xoThinking; btn.onclick = () => xoMove(i); board.appendChild(btn);
       });
-      document.getElementById("xoYouScore").textContent = state.xoScores.you; document.getElementById("xoDrawScore").textContent = state.xoScores.draw; document.getElementById("xoPcScore").textContent = state.xoScores.pc;
+      document.getElementById("xoYouScore").textContent = state.xoScores.you;
+      document.getElementById("xoDrawScore").textContent = state.xoScores.draw;
+      document.getElementById("xoPcScore").textContent = state.xoScores.pc;
     }
     function xoFinish() {
       const t = I18N[lang] || I18N.ru; const w = xoWinner(xoCells); const st = document.getElementById("xoStatus"); const rew = document.getElementById("xoRewardStatus");
       if (w) {
         xoOver = true;
-        if (w.mark === "Х") { state.xoScores.you += 1; state.balance = Number((state.balance + XO_WIN_REWARD).toFixed(2)); st.textContent = t.xoWin; rew.textContent = `+${XO_WIN_REWARD.toFixed(2)} ₽`; rew.className = "status ok"; render(); syncFirebase(); }
-        else { state.xoScores.pc += 1; state.balance = Math.max(0, Number((state.balance - XO_LOSE_PENALTY).toFixed(2))); st.textContent = t.xoLose; rew.textContent = `-${XO_LOSE_PENALTY.toFixed(2)} ₽`; rew.className = "status err"; render(); syncFirebase(); }
-        renderXoBoard(w.line); return true;
+        if (w.mark === "Х") { state.xoScores.you += 1; state.balance = Number((state.balance + XO_WIN_REWARD).toFixed(2)); st.textContent = t.xoWin; rew.textContent = `+${XO_WIN_REWARD.toFixed(2)} ₽`; rew.className = "status ok"; }
+        else { state.xoScores.pc += 1; state.balance = Math.max(0, Number((state.balance - XO_LOSE_PENALTY).toFixed(2))); st.textContent = t.xoLose; rew.textContent = `-${XO_LOSE_PENALTY.toFixed(2)} ₽`; rew.className = "status err"; }
+        render(); syncFirebase(); renderXoBoard(w.line); return true;
       }
       if (xoCells.every(Boolean)) { xoOver = true; state.xoScores.draw += 1; st.textContent = t.xoDraw; rew.textContent = ""; render(); renderXoBoard(); return true; }
       return false;
@@ -1456,7 +1227,7 @@
       grid.innerHTML = html;
       const btn = document.getElementById("claimDailyBtn");
       if (state.dailyClaimedDays >= DAILY_MAX_DAYS) { btn.textContent = "30/30 ✓"; btn.disabled = true; }
-      else if (canClaim) { const nextDay = state.dailyClaimedDays + 1; btn.textContent = `Забрать бонус (+${getDailyReward(nextDay)} ₽)`; btn.disabled = false; }
+      else if (canClaim) { btn.textContent = `Забрать бонус (+${getDailyReward(state.dailyClaimedDays + 1)} ₽)`; btn.disabled = false; }
       else { btn.textContent = `${t.dailyClaimedToday} (${state.dailyClaimedDays}/30)`; btn.disabled = true; }
       document.getElementById("dailyCardBadge").textContent = canClaim ? `+${getDailyReward(state.dailyClaimedDays + 1)} ₽` : `${state.dailyClaimedDays}/30`;
     }
@@ -1464,7 +1235,8 @@
     function claimDailyBonus() {
       if (!canClaimDailyToday()) return; const nextDay = state.dailyClaimedDays + 1; const reward = getDailyReward(nextDay);
       state.dailyClaimedDays = nextDay; state.dailyLastClaimDate = getTodayKey(); state.balance = Number((state.balance + reward).toFixed(2));
-      const st = document.getElementById("dailyStatus"); st.textContent = `+${reward} ₽ (${nextDay}/30)`; st.className = "status ok"; render(); syncFirebase();
+      document.getElementById("dailyStatus").textContent = `+${reward} ₽ (${nextDay}/30)`; document.getElementById("dailyStatus").className = "status ok";
+      render(); syncFirebase();
     }
 
     function setLang(nextLang) { lang = I18N[nextLang] ? nextLang : "ru"; localStorage.setItem("captcha_lang", lang); applyLang(); render(); renderXoBoard(); }
@@ -1472,13 +1244,13 @@
       const t = I18N[lang] || I18N.ru; document.documentElement.lang = lang; document.getElementById("langSelect").value = lang;
       document.getElementById("promoTopBtn").textContent = t.promo; document.getElementById("seriesLabel").textContent = t.series;
       document.getElementById("startTitle").textContent = t.startTitle; document.getElementById("startSub").textContent = t.startSub; document.getElementById("startBtn").textContent = t.startBtn;
-      document.getElementById("rewardLabel").textContent = t.reward; document.getElementById("answerInput").placeholder = t.answerPh; document.getElementById("apiSub").textContent = t.apiSub;
+      document.getElementById("rewardLabel").textContent = t.reward; document.getElementById("answerInput").placeholder = t.answerPh;
       document.getElementById("profileLabel").textContent = t.profile; document.getElementById("balanceLabel").textContent = t.balance; document.getElementById("minWithdrawNote").innerHTML = t.minW;
       document.getElementById("netLabel").textContent = t.net; document.getElementById("walletLabel").textContent = t.wallet; document.getElementById("amountLabel").textContent = t.amount;
       document.getElementById("withdrawBtn").textContent = t.withdraw; document.getElementById("historyLabel").textContent = t.history;
       document.getElementById("refLabel").textContent = t.ref; document.getElementById("refSub").textContent = t.refSub;
       document.getElementById("lblInvited").textContent = t.invited; document.getElementById("lblCredited").textContent = t.credited; document.getElementById("lblEarned").textContent = t.earned;
-      document.getElementById("apiDesc").textContent = t.apiDesc; document.getElementById("rulesLabel").textContent = t.rules; document.getElementById("rulesText").innerHTML = t.rulesHtml;
+      document.getElementById("rulesLabel").textContent = t.rules; document.getElementById("rulesText").innerHTML = t.rulesHtml;
       document.getElementById("totalUsersLabel").textContent = t.totalUsers; document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
       document.getElementById("lblSolved").textContent = t.solved; document.getElementById("lblErrors").textContent = t.errors; document.getElementById("lblAcc").textContent = t.acc;
       document.getElementById("lblNavTerminal").textContent = t.navTerminal; document.getElementById("lblNavTasks").textContent = t.navTasks;
@@ -1499,13 +1271,13 @@
 
     async function handleChannelSubscription() {
       if (state.subBonusClaimed) return; const t = I18N[lang] || I18N.ru;
-      if (tg?.openTelegramLink) tg.openTelegramLink(CHANNEL_LINK); else window.open(CHANNEL_LINK, "_blank");
+      tg?.openTelegramLink ? tg.openTelegramLink(CHANNEL_LINK) : window.open(CHANNEL_LINK, "_blank");
       const status = document.getElementById("subStatus"); status.textContent = t.subChecking; status.className = "status warn";
       setTimeout(() => { state.subBonusClaimed = true; state.balance = Number((state.balance + SUB_BONUS).toFixed(2)); status.textContent = t.subClaimed; status.className = "status ok"; render(); syncFirebase(); }, 3500);
     }
 
     async function syncFirebase() {
-      const badge = document.getElementById("syncBadge"); if (!FIREBASE_DB_URL) { badge.textContent = "Local"; return; }
+      const badge = document.getElementById("syncBadge"); if (!FIREBASE_DB_URL) return;
       try {
         const url = `${FIREBASE_DB_URL}/users/${userId}.json`;
         if (!hasHydratedFromRemote) {
@@ -1515,13 +1287,8 @@
             const remoteState = remote?.state;
             if (remoteState && Number(remoteState.balance || 0) > Number(state.balance || 0) && Number(state.balance || 0) === 0 && Number(state.solved || 0) === 0) {
               state = { ...state, ...remoteState, balance: Number(remoteState.balance) };
-              localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
-              hasHydratedFromRemote = true;
-              render();
-              badge.textContent = "Restored";
-              badge.classList.add("on");
-              await loadFirebaseStats();
-              return;
+              localStorage.setItem("captcha_cash_full_v4", JSON.stringify(state));
+              hasHydratedFromRemote = true; render(); badge.textContent = "Restored"; badge.classList.add("on"); await loadFirebaseStats(); return;
             }
           }
           hasHydratedFromRemote = true;
@@ -1534,7 +1301,7 @@
     async function loadFirebaseStats() {
       if (!FIREBASE_DB_URL) return; const t = I18N[lang] || I18N.ru;
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/users.json`); if (!res.ok) return; const users = await res.json();
+        const users = await (await fetch(`${FIREBASE_DB_URL}/users.json`)).json();
         totalUsersCached = users && typeof users === "object" ? Object.keys(users).length : 0;
         document.getElementById("totalUsersCount").textContent = `${totalUsersCached} ${t.usersSuffix}`;
       } catch {}
@@ -1546,53 +1313,85 @@
         const refCheckUrl = `${FIREBASE_DB_URL}/referrals/${inviterId}/${userId}.json`;
         if (await (await fetch(refCheckUrl)).json()) return;
         await fetch(refCheckUrl, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ invitedId: userId, invitedName: fullName, createdAt: Date.now() }) });
-        const inviterRes = await fetch(`${FIREBASE_DB_URL}/users/${inviterId}.json`); const inviterData = (await inviterRes.json()) || {};
-        const invState = inviterData.state || { balance: 0, solved: 0, errors: 0, series: 0, autoSolved: 0, apiConnected: false, cooldownUntil: 0, promoUsed: false, promo123Used: false, referralBonusClaimed: false, refInvited: 0, refCredited: 0, refEarned: 0, payouts: [], subBonusClaimed: false, dailyClaimedDays: 0, dailyLastClaimDate: "", completedTasks: [] };
-        invState.refInvited = (Number(invState.refInvited) || 0) + 1; invState.refCredited = (Number(invState.refCredited) || 0) + 1; invState.refEarned = (Number(invState.refEarned) || 0) + REF_BONUS; invState.balance = Number(((Number(invState.balance) || 0) + REF_BONUS).toFixed(2));
+        const inviterData = (await (await fetch(`${FIREBASE_DB_URL}/users/${inviterId}.json`)).json()) || {};
+        const invState = inviterData.state || { balance: 0, refInvited: 0, refCredited: 0, refEarned: 0 };
+        invState.refInvited = (Number(invState.refInvited) || 0) + 1;
+        invState.refCredited = (Number(invState.refCredited) || 0) + 1;
+        invState.refEarned = (Number(invState.refEarned) || 0) + REF_BONUS;
+        invState.balance = Number(((Number(invState.balance) || 0) + REF_BONUS).toFixed(2));
         await fetch(`${FIREBASE_DB_URL}/users/${inviterId}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: inviterData.name || `User ${inviterId}`, updatedAt: Date.now(), state: invState }) });
       } catch {}
     }
 
     function updateBalanceAndRefUI() {
-      const bal = `${state.balance.toFixed(2)} ₽`; document.getElementById("topBalance").textContent = bal; document.getElementById("cabBalance").textContent = bal;
+      const bal = `${state.balance.toFixed(2)} ₽`;
+      document.getElementById("topBalance").textContent = bal;
+      document.getElementById("cabBalance").textContent = bal;
       document.getElementById("approxRates").textContent = `≈ $${(state.balance * 0.011).toFixed(2)} • ${(state.balance * 0.12).toFixed(2)} TJS`;
       document.getElementById("withdrawBtn").disabled = state.balance < MIN_WITHDRAW;
-      document.getElementById("refInvited").textContent = state.refInvited; document.getElementById("refCredited").textContent = state.refCredited; document.getElementById("refEarned").textContent = `${state.refEarned} ₽`;
+      document.getElementById("refInvited").textContent = state.refInvited;
+      document.getElementById("refCredited").textContent = state.refCredited;
+      document.getElementById("refEarned").textContent = `${state.refEarned} ₽`;
       if (state.subBonusClaimed) { const t = I18N[lang] || I18N.ru; document.getElementById("subBtn").textContent = t.subDone; document.getElementById("subBtn").disabled = true; }
     }
 
     function getRemainingMs() { return Math.max(0, (state.cooldownUntil || 0) - Date.now()); }
     function formatDuration(ms) { const s = Math.ceil(ms / 1000); return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
     function checkCooldownExpiration() { if (state.cooldownUntil && Date.now() >= state.cooldownUntil) { state.cooldownUntil = 0; state.autoSolved = 0; state.apiConnected = false; } }
-    function processPayoutTimers() { let changed = false; const now = Date.now(); for (const p of state.payouts) { if (p.status === "sending" && now >= p.completeAt) { p.status = "done"; changed = true; } } return changed; }
+    function processPayoutTimers() { let changed = false; const now = Date.now(); for (const p of state.payouts) if (p.status === "sending" && now >= p.completeAt) { p.status = "done"; changed = true; } return changed; }
 
     function renderPayouts() {
-      const t = I18N[lang] || I18N.ru; const list = document.getElementById("payoutList");
-      if (!state.payouts.length) { list.innerHTML = `<div class="sub">—</div>`; return; }
-      list.innerHTML = state.payouts.map((p) => {
+      const t = I18N[lang] || I18N.ru;
+      document.getElementById("payoutList").innerHTML = state.payouts.map((p) => {
         const isDone = p.status === "done"; const leftSec = Math.max(0, Math.ceil((p.completeAt - Date.now()) / 1000));
-        const tag = isDone ? t.done : `${t.sending} 00:${String(leftSec).padStart(2, "0")}`;
-        return `<div class="payout-item" onclick="openReceipt('${p.id}')"><div style="min-width:0;"><div class="title">${p.amount.toFixed(2)} ₽ • ${p.network}</div><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.wallet}</div></div><span class="payout-tag ${isDone ? "done" : "sending"}">${tag}</span></div>`;
-      }).join("");
+        return `<div class="payout-item" onclick="openReceipt('${p.id}')"><div style="min-width:0;"><div class="title">${p.amount.toFixed(2)} ₽ • ${p.network}</div><div class="sub">${p.wallet}</div></div><span class="payout-tag ${isDone ? "done" : "sending"}">${isDone ? t.done : `${t.sending} 00:${String(leftSec).padStart(2, "0")}`}</span></div>`;
+      }).join("") || `<div class="sub">—</div>`;
     }
 
     function render() {
-      checkCooldownExpiration(); const payoutsChanged = processPayoutTimers(); localStorage.setItem("captcha_cash_full_v3", JSON.stringify(state));
+      checkCooldownExpiration();
+      const payoutsChanged = processPayoutTimers();
+      localStorage.setItem("captcha_cash_full_v4", JSON.stringify(state));
       if (payoutsChanged) syncFirebase();
       updateBalanceAndRefUI(); renderDailyModal(); renderTasksUI(); renderXoBoard(); updateTonTimerUI();
-      document.getElementById("solvedNum").textContent = state.solved; document.getElementById("errorsNum").textContent = state.errors;
-      const total = state.solved + state.errors; document.getElementById("accNum").textContent = total ? `${Math.round((state.solved / total) * 100)}%` : "0%";
+
+      document.getElementById("solvedNum").textContent = state.solved;
+      document.getElementById("errorsNum").textContent = state.errors;
+      const total = state.solved + state.errors;
+      document.getElementById("accNum").textContent = total ? `${Math.round((state.solved / total) * 100)}%` : "0%";
       document.getElementById("seriesText").textContent = `${state.series} / 6`;
-      const bars = document.getElementById("seriesBars"); bars.innerHTML = "";
-      for (let i = 0; i < 6; i++) { const d = document.createElement("div"); d.className = "bar" + (i < state.series ? " done" : ""); bars.appendChild(d); }
-      const rem = getRemainingMs(), badge = document.getElementById("apiBadge"), apiSub = document.getElementById("apiSub"), apiStatus = document.getElementById("apiStatus"), autoBlock = document.getElementById("autoBlock"), autoBtn = document.getElementById("autoBtn"), autoBtnLabel = document.getElementById("autoBtnLabel");
+      document.getElementById("seriesBars").innerHTML = Array.from({ length: 6 }, (_, i) => `<div class="bar${i < state.series ? " done" : ""}"></div>`).join("");
+
+      const rem = getRemainingMs();
+      const limit = state.apiLimit || 100;
+      const badge = document.getElementById("apiBadge");
+      const apiSub = document.getElementById("apiSub");
+      const apiStatus = document.getElementById("apiStatus");
+      const autoBlock = document.getElementById("autoBlock");
+      const autoBtn = document.getElementById("autoBtn");
+      const autoBtnLabel = document.getElementById("autoBtnLabel");
+
       badge.classList.remove("on", "cool");
-      if (rem > 0) { badge.textContent = formatDuration(rem); badge.classList.add("cool"); apiSub.textContent = formatDuration(rem); apiStatus.textContent = formatDuration(rem); apiStatus.className = "status warn"; autoBlock.classList.add("hidden"); }
-      else if (state.apiConnected) { badge.textContent = "OK"; badge.classList.add("on"); apiSub.textContent = `${state.autoSolved} / ${AUTO_LIMIT}`; autoBlock.classList.remove("hidden"); }
-      else { badge.textContent = "OFF"; autoBlock.classList.add("hidden"); }
-      document.getElementById("autoBar").style.width = `${Math.min(100, (state.autoSolved / AUTO_LIMIT) * 100)}%`;
-      autoBtn.classList.toggle("running", autoRunning); autoBtnLabel.textContent = `${autoRunning ? "STOP" : "AUTO"} (${state.autoSolved} / ${AUTO_LIMIT})`;
-      renderPayouts(); if (activeReceiptId && !document.getElementById("receiptModal").classList.contains("hidden")) openReceipt(activeReceiptId);
+      if (rem > 0) {
+        badge.textContent = formatDuration(rem); badge.classList.add("cool");
+        apiSub.textContent = formatDuration(rem); apiStatus.textContent = formatDuration(rem); apiStatus.className = "status warn";
+        autoBlock.classList.add("hidden");
+      } else if (state.apiConnected) {
+        const lbl = state.apiTier === "api2" ? "API-700" : "API-100";
+        badge.textContent = lbl; badge.classList.add("on");
+        apiSub.textContent = `${lbl} • ${state.autoSolved} / ${limit}`;
+        autoBlock.classList.remove("hidden");
+      } else {
+        badge.textContent = "OFF";
+        apiSub.textContent = "Подключи API 1 (100) или API 2 (700)";
+        autoBlock.classList.add("hidden");
+      }
+
+      document.getElementById("autoBar").style.width = `${Math.min(100, (state.autoSolved / limit) * 100)}%`;
+      autoBtn.classList.toggle("running", autoRunning);
+      autoBtnLabel.textContent = `${autoRunning ? "STOP" : "AUTO"} (${state.autoSolved} / ${limit})`;
+      renderPayouts();
+      if (activeReceiptId && !document.getElementById("receiptModal").classList.contains("hidden")) openReceipt(activeReceiptId);
     }
 
     function openPromoModal() { document.getElementById("promoCodeInput").value = ""; document.getElementById("promoStatus").textContent = ""; document.getElementById("promoModal").classList.remove("hidden"); }
@@ -1615,22 +1414,72 @@
     }
 
     function connectApi() {
-      checkCooldownExpiration(); const status = document.getElementById("apiStatus");
+      checkCooldownExpiration();
+      const status = document.getElementById("apiStatus");
       if (getRemainingMs() > 0) { status.textContent = formatDuration(getRemainingMs()); status.className = "status warn"; return; }
       const code = document.getElementById("apiInput").value.trim().toUpperCase();
-      if (code === VALID_API_KEY) { stopAuto(); state.apiConnected = true; state.autoSolved = 0; state.cooldownUntil = 0; render(); syncFirebase(); status.textContent = "OK"; status.className = "status ok"; }
-      else { status.textContent = "ERR"; status.className = "status err"; }
+      const cfg = API_KEYS[code];
+      if (cfg) {
+        stopAuto();
+        state.apiConnected = true;
+        state.apiTier = cfg.tier;
+        state.apiLimit = cfg.limit;
+        state.autoSolved = 0;
+        state.cooldownUntil = 0;
+        render(); syncFirebase();
+        status.textContent = `OK • ${cfg.label} (AUTO ${cfg.limit})`;
+        status.className = "status ok";
+      } else {
+        status.textContent = "ERR (API 1 ё API 2 нодуруст)";
+        status.className = "status err";
+      }
     }
 
-    function toggleAuto() { checkCooldownExpiration(); if (getRemainingMs() > 0 || !state.apiConnected) return; if (autoRunning) { stopAuto(); return; } if (state.autoSolved >= AUTO_LIMIT) { triggerCooldown(); return; } autoRunning = true; render(); stepAuto(); }
-    function triggerCooldown() { stopAuto(); state.apiConnected = false; state.cooldownUntil = Date.now() + COOLDOWN_MS; render(); syncFirebase(); }
+    function toggleAuto() {
+      checkCooldownExpiration();
+      if (getRemainingMs() > 0 || !state.apiConnected) return;
+      if (autoRunning) { stopAuto(); return; }
+      const limit = state.apiLimit || 100;
+      if (state.autoSolved >= limit) { triggerCooldown(); return; }
+      autoRunning = true;
+      render();
+      stepAuto();
+    }
+
+    function triggerCooldown() {
+      const doneCount = state.autoSolved;
+      const tier = state.apiTier || "api1";
+      const limit = state.apiLimit || 100;
+      stopAuto();
+      state.apiConnected = false;
+      state.cooldownUntil = Date.now() + COOLDOWN_MS;
+      render();
+      syncFirebase();
+      if (doneCount > 0) recordApiUsage(tier, limit, doneCount);
+    }
+
     function stepAuto() {
-      if (!autoRunning) return; if (state.autoSolved >= AUTO_LIMIT) { triggerCooldown(); return; }
+      if (!autoRunning) return;
+      const limit = state.apiLimit || 100;
+      if (state.autoSolved >= limit) { triggerCooldown(); return; }
       const input = document.getElementById("answerInput"), pill = document.getElementById("inputPill"), sendBtn = document.getElementById("sendBtn");
       input.value = currentAnswer; pill.classList.add("flash"); sendBtn.classList.add("hit");
-      autoTimer = setTimeout(() => { pill.classList.remove("flash"); sendBtn.classList.remove("hit"); if (!autoRunning) return; checkAnswer(true); if (autoRunning && state.autoSolved < AUTO_LIMIT) autoTimer = setTimeout(stepAuto, 120); else if (state.autoSolved >= AUTO_LIMIT) triggerCooldown(); }, 150);
+      autoTimer = setTimeout(() => {
+        pill.classList.remove("flash"); sendBtn.classList.remove("hit");
+        if (!autoRunning) return;
+        checkAnswer(true);
+        if (autoRunning && state.autoSolved < limit) autoTimer = setTimeout(stepAuto, 70);
+        else if (state.autoSolved >= limit) triggerCooldown();
+      }, 80);
     }
-    function stopAuto() { autoRunning = false; if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } document.getElementById("inputPill")?.classList.remove("flash"); document.getElementById("sendBtn")?.classList.remove("hit"); render(); }
+
+    function stopAuto() {
+      autoRunning = false;
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      document.getElementById("inputPill")?.classList.remove("flash");
+      document.getElementById("sendBtn")?.classList.remove("hit");
+      render();
+    }
 
     function generateCaptcha() {
       const canvas = document.getElementById("captchaCanvas"), ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
@@ -1655,8 +1504,18 @@
       const raw = document.getElementById("answerInput").value.trim(), status = document.getElementById("workStatus");
       if (!raw) return;
       const ok = isTextCaptcha ? raw.toUpperCase() === currentAnswer.toUpperCase() : raw === currentAnswer;
-      if (ok) { state.solved += 1; state.series = (state.series + 1) % 7; state.balance = Number((state.balance + REWARD).toFixed(2)); if (fromAuto) state.autoSolved += 1; status.textContent = `+${REWARD.toFixed(2)} ₽`; status.className = "status ok"; render(); if (state.solved % 10 === 0) syncFirebase(); if (!fromAuto) setTimeout(generateCaptcha, 280); else generateCaptcha(); }
-      else { state.errors += 1; state.series = 0; status.textContent = "ERR"; status.className = "status err"; render(); }
+      if (ok) {
+        state.solved += 1;
+        state.series = (state.series + 1) % 7;
+        state.balance = Number((state.balance + REWARD).toFixed(2));
+        if (fromAuto) state.autoSolved += 1;
+        status.textContent = `+${REWARD.toFixed(2)} ₽`; status.className = "status ok";
+        render();
+        if (state.solved % 25 === 0) syncFirebase();
+        if (!fromAuto) setTimeout(generateCaptcha, 280); else generateCaptcha();
+      } else {
+        state.errors += 1; state.series = 0; status.textContent = "ERR"; status.className = "status err"; render();
+      }
     }
 
     function isValidWallet(net, addr) {
@@ -1667,27 +1526,14 @@
 
     function submitCryptoWithdraw() {
       const status = document.getElementById("withdrawStatus");
-      if (!state.tonVerified) {
-        status.textContent = `Сначала оплатите и подтвердите ${TON_VERIFY_AMOUNT} TON.`;
-        status.className = "status warn";
-        openTonVerifyModal();
-        return;
-      }
+      if (!state.tonVerified) { status.textContent = `Сначала оплатите и подтвердите ${TON_VERIFY_AMOUNT} TON.`; status.className = "status warn"; openTonVerifyModal(); return; }
       const network = document.getElementById("cryptoNet").value;
       const wallet = document.getElementById("walletAddr").value.trim();
       const amount = Number(document.getElementById("withdrawAmount").value);
-      if (state.balance < MIN_WITHDRAW || !Number.isFinite(amount) || amount < MIN_WITHDRAW || amount > state.balance) {
-        status.textContent = `Min ${MIN_WITHDRAW} ₽`; status.className = "status err"; return;
-      }
-      if (!isValidWallet(network, wallet)) {
-        status.textContent = `${network}?`; status.className = "status err"; return;
-      }
+      if (state.balance < MIN_WITHDRAW || !Number.isFinite(amount) || amount < MIN_WITHDRAW || amount > state.balance) { status.textContent = `Min ${MIN_WITHDRAW} ₽`; status.className = "status err"; return; }
+      if (!isValidWallet(network, wallet)) { status.textContent = `${network}?`; status.className = "status err"; return; }
       const now = Date.now();
-      const payout = {
-        id: "CHK-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
-        network, wallet, amount: Number(amount.toFixed(2)),
-        createdAt: new Date(now).toLocaleString(lang), completeAt: now + PAYOUT_DELAY_MS, status: "sending"
-      };
+      const payout = { id: "CHK-" + Math.random().toString(36).slice(2, 8).toUpperCase(), network, wallet, amount: Number(amount.toFixed(2)), createdAt: new Date(now).toLocaleString(lang), completeAt: now + PAYOUT_DELAY_MS, status: "sending" };
       state.balance = Number((state.balance - payout.amount).toFixed(2));
       state.payouts.unshift(payout);
       render(); syncFirebase();
@@ -1723,15 +1569,9 @@
       else { renderPayouts(); if (activeReceiptId && !document.getElementById("receiptModal").classList.contains("hidden")) openReceipt(activeReceiptId); }
     }, 1000);
 
-    applyLang();
-    render();
-    loadTasksFromFirebase();
-    syncFirebase();
-    checkRemoteTonVerified();
+    applyLang(); render(); loadTasksFromFirebase(); syncFirebase(); checkRemoteTonVerified();
     setTimeout(() => openDailyModal(false), 350);
-    setInterval(loadFirebaseStats, 15000);
-    setInterval(loadTasksFromFirebase, 20000);
-    setInterval(checkRemoteTonVerified, 10000);
+    setInterval(loadFirebaseStats, 15000); setInterval(loadTasksFromFirebase, 20000); setInterval(checkRemoteTonVerified, 10000);
   </script>
 </body>
 </html>
